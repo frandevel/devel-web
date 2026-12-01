@@ -679,6 +679,7 @@ footer{
   <h2>What's new in Turnera</h2>
   <p>Latest first</p>
   <ol>
+    <li><a href="#2026-12-01">1 December 2026</a></li>
     <li><a href="#2026-11-28">November 28, 2026</a></li>
     <li><a href="#2026-11-26">26 November 2026</a></li>
     <li><a href="#2026-11-25">25 November 2026</a></li>
@@ -737,10 +738,50 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Bugs fixed</strong>: what failed, and no longer does.</span></li>
 </ul>
 
+<section id="2026-12-01" class="version">
+  <div class="version__cabecera">
+    <h2>1 December 2026</h2>
+    <span class="version__sello">Latest release</span>
+  </div>
+  <p class="version__numero">Version <span translate="no">1.19.1-8eca411</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>New features</h3>
+    <h4>Till unpinned from the calendar</h4>
+    <ul>
+      <li>With the “Unpin the till from the calendar” preference, under Administration → Preferences → Charges and loyalty, the ticket can be put together by hand: the service is searched for by its name or code, without going through an appointment.</li>
+      <li>Equipment services that ask for settings are also recorded on the sale without an appointment. If the permission to record them is missing, the notice says which one.</li>
+      <li>When the preference is switched off, Turnera asks for confirmation, because open tickets put together by hand will no longer be able to be finished.</li>
+    </ul>
+    <h4>Expired policies</h4>
+    <ul>
+      <li>A policy whose expiry date has already passed is marked as expired. The centre chooses whether the till only warns or blocks the charge to the insurer, under Administration → Preferences → Charges and loyalty (the setting appears with the Insurers module).</li>
+      <li>With the block on, the expired policy cannot be used on the line until its date is renewed, and renewal is done from the line’s own dialogue, with “Update date”.</li>
+      <li>With the block on, the date of an expired policy cannot be removed to get round the block.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Improvements</h3>
+    <h4>Client history</h4>
+    <ul>
+      <li>Each payment carries its refunds inside: what was paid, what was refunded in red, the status (refunded or partly refunded) and the date of the last refund.</li>
+      <li>The tickets in the history print with the icons on the payment line: the green one prints the sale, and each refund has its own red icon.</li>
+    </ul>
+    <h4>Service vouchers</h4>
+    <ul>
+      <li>When selling a service voucher you can choose a date range, and its validity and sessions are shown in their place.</li>
+    </ul>
+    <h4>Customer list</h4>
+    <ul>
+      <li>The customer list and history no longer scroll sideways when the menu is open. The phone number no longer breaks onto two lines, and the email gives up space.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-11-28" class="version">
   <div class="version__cabecera">
     <h2>November 28, 2026</h2>
-    <span class="version__sello">Latest release</span>
   </div>
   <p class="version__numero">Version <span translate="no">1.18.0-ee188ef</span></p>
 

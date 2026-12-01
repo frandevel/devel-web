@@ -679,6 +679,7 @@ footer{
   <h2>Neuigkeiten in Turnera</h2>
   <p>Das Neueste zuerst</p>
   <ol>
+    <li><a href="#2026-12-01">1. Dezember 2026</a></li>
     <li><a href="#2026-11-28">28. November 2026</a></li>
     <li><a href="#2026-11-26">26. November 2026</a></li>
     <li><a href="#2026-11-25">25. November 2026</a></li>
@@ -737,10 +738,50 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Behobene Fehler</strong>: was nicht funktionierte und jetzt funktioniert.</span></li>
 </ul>
 
+<section id="2026-12-01" class="version">
+  <div class="version__cabecera">
+    <h2>1. Dezember 2026</h2>
+    <span class="version__sello">Neueste Version</span>
+  </div>
+  <p class="version__numero">Version <span translate="no">1.19.1-8eca411</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>Neue Funktionen</h3>
+    <h4>Kasse von der Agenda gelöst</h4>
+    <ul>
+      <li>Mit der Einstellung „Kasse von der Agenda lösen“ unter Verwaltung → Einstellungen → Kassierung und Treue lässt sich der Beleg von Hand zusammenstellen: Die Leistung wird nach Name oder Code gesucht, ohne einen Termin zu brauchen.</li>
+      <li>Leistungen der Gerätebehandlung, die Werte verlangen, werden auch im Verkauf ohne Termin erfasst. Fehlt die Berechtigung dafür, nennt der Hinweis, welche.</li>
+      <li>Beim Ausschalten bittet Turnera um Bestätigung, denn offene, von Hand zusammengestellte Belege lassen sich dann nicht mehr abschließen.</li>
+    </ul>
+    <h4>Abgelaufene Policen</h4>
+    <ul>
+      <li>Eine Police, deren Ablaufdatum schon vorbei ist, wird als abgelaufen markiert. Das Zentrum wählt, ob die Kasse nur warnt oder die Abrechnung mit der Versicherung sperrt, unter Verwaltung → Einstellungen → Kassierung und Treue (die Einstellung erscheint mit dem Modul Versicherer).</li>
+      <li>Mit der Sperre lässt sich die abgelaufene Police in der Zeile nicht verwenden, bis ihr Datum erneuert ist. Die Erneuerung erfolgt im eigenen Dialog der Zeile mit „Datum aktualisieren“.</li>
+      <li>Mit eingeschalteter Sperre lässt sich das Datum einer abgelaufenen Police nicht entfernen, um die Sperre zu umgehen.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Verbesserungen</h3>
+    <h4>Kundenverlauf</h4>
+    <ul>
+      <li>Jede Zahlung enthält ihre Erstattungen: das Bezahlte, das in Rot Erstattete, den Status (erstattet oder teilweise erstattet) und das Datum der letzten Erstattung.</li>
+      <li>Die Belege im Verlauf werden mit den Symbolen der Zahlungszeile gedruckt: Das grüne druckt den Verkauf, und jede Erstattung hat ihr eigenes rotes Symbol.</li>
+    </ul>
+    <h4>Wertkarten für eine Leistung</h4>
+    <ul>
+      <li>Beim Verkauf der Wertkarte einer Leistung lässt sich ein Datumsbereich wählen; Gültigkeit und Sitzungen werden an ihrem Platz angezeigt.</li>
+    </ul>
+    <h4>Kundenliste</h4>
+    <ul>
+      <li>Die Kundenliste und der Kundenverlauf scrollen bei geöffnetem Menü nicht mehr seitlich. Die Telefonnummer bricht nicht mehr in zwei Zeilen, und die E-Mail gibt Platz ab.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-11-28" class="version">
   <div class="version__cabecera">
     <h2>28. November 2026</h2>
-    <span class="version__sello">Neueste Version</span>
   </div>
   <p class="version__numero">Version <span translate="no">1.18.0-ee188ef</span></p>
 

@@ -711,6 +711,7 @@ footer{
     <li><a href="#promociones" class="sub">Promotions</a></li>
     <li><a href="#cobrar-bono" class="sub">Paying with a voucher</a></li>
     <li><a href="#cobrar-partido" class="sub">Paying by two methods</a></li>
+    <li><a href="#cobrar-aseguradora" class="sub">Charge to insurer</a></li>
     <li><a href="#cobrar-parcial" class="sub">Charging only part</a></li>
     <li><a href="#cobrar-deudas" class="sub">Unpaid visits</a></li>
     <li><a href="#cobrar-plazos" class="sub">Pay in instalments</a></li>
@@ -1745,7 +1746,22 @@ footer{
   <span class="ruta">Menu → Point of sale</span>
 
   <p>
-    You choose the client and the professional, and from there products, vouchers and packages are added to the ticket, in the three tabs at the top: <em>Products</em>, <em>Vouchers</em> and <em>Packages</em>. Services are not searched for in the POS: they come with the appointment, when you press <em>Charge</em> in the agenda. In <em>Products</em> only those that are sold appear; what the centre uses up in sessions (consumables) does not appear. The payment method comes from the list of those the centre has active.
+    You choose the client and the professional, and from there services, products, vouchers and packages are added to the ticket, in the tabs at the top: <em>Services</em>, <em>Products</em>, <em>Vouchers</em> and <em>Packages</em>. The tab <em>Services</em>, with its search box, only appears if the till is unpinned from the calendar (below); with the till pinned, services are not searched for at the till: they come with the appointment, when you press <em>Charge</em> in the calendar. In <em>Products</em> only those that are sold come out; what the centre uses up in the sessions (the consumables) does not appear. The payment method comes from the list of those the centre has active.
+  </p>
+
+  <p>
+    <strong>Till unpinned from the calendar.</strong> With this preference switched on, the ticket can be put together by hand in the till itself: the <em>Services</em> searches by words (in the service name or code) and no appointment is needed. Press <em>Charge</em> in the calendar still takes you to the till with the appointment and its services already loaded. Switched off, services only enter the ticket through an appointment, and the till will not charge a service that does not come from one: the notice explains what to do. Vouchers, packages and products do not depend on the appointment. It is switched on and off in
+    <em>Administration → Preferences → Charges and loyalty → Unpin the till from the calendar</em>. When it is switched off, Turnera asks for confirmation, because any open tickets put together by hand will no longer be able to be finished; tills that are already open see the change when the page is reloaded.
+  </p>
+
+  <p>
+    Careful: anything added by hand from <em>Services</em> is charged even if no appointment is recorded as done, because
+    <em>Charge only what was done</em> applies only to what comes by appointment. And it uses up one session of the customer’s voucher, if they have one, just as if the service came from an appointment.
+  </p>
+
+  <p>
+    <strong>Device settings on a ticket without an appointment.</strong> A device service carries the <em>Needs device parameters</em>. Once on the ticket, its line says <em>Missing: …</em> and the button
+    <em>Record settings</em> opens the device fields, with the mandatory ones marked and, for reference, what was set for the customer last time. Until the mandatory ones are recorded, <em>Charge</em> stays disabled. What is recorded is saved with the sale and appears in the customer’s history just like that of an appointment. To record them you need the same permission as for the appointment, <em>Record the equipment session</em>; whoever does not have it does not see those services in the tab and charges them from their appointment. If the ticket comes from an appointment, its settings are recorded in the appointment: a service with mandatory settings that is not part of the appointment cannot be charged on that ticket, and the line says it must be removed or added to the appointment. If an appointment is joined to a ticket that already had services added by hand, the same happens.
   </p>
 
   <p>
@@ -2026,6 +2042,26 @@ footer{
     between the two methods, it does not put it all into one.
   </p>
 
+  <h3 id="cobrar-aseguradora">Charge with an insurer policy</h3>
+  <span class="ruta">Menu → Point of sale</span>
+
+  <p>
+    With the Insurers module, each service line on the ticket has the <em>Insurer</em>: you choose the customer’s policy and see what that company’s tariff says (the amount of the act, what the patient pays and what the company pays). The portal numbers are noted (authorisation, locator and operation) and the charge is split between the patient and the payment method <em>Insurer</em>. <em>Charge as private</em> returns the line to the patient.
+  </p>
+
+  <p>
+    <strong>Expired policies.</strong> A policy whose expiry date has already passed is marked as expired (the last day is still valid). What happens to it is chosen by the centre in
+    <em>Administration → Preferences → Charges and loyalty → Expired policies</em>, which only appears with the Insurers module:
+  </p>
+  <ul>
+    <li><strong>Only warn:</strong> the till warns that the policy has expired and the charge to the company goes ahead. If the company rejects the act, the centre is left without charging that part.</li>
+    <li><strong>Block the charge to the insurer:</strong> the till does not let that policy be used on the line and says «The policy of … expired on …». There is no way to charge it anyway: you must update the date or charge the service as private. Whoever can edit customers renews the date from the line’s own dialogue, with
+      <em>Update date</em>; everyone else, on the customer’s record, under <em>Policies</em>. An expired policy cannot have its date removed: the date of the renewed card has to be entered instead.</li>
+  </ul>
+  <p>
+    A policy without an expiry date is always valid, in both modes.
+  </p>
+
   <h3 id="cobrar-parcial">Charge only part now</h3>
 
   <p>
@@ -2171,11 +2207,12 @@ footer{
   </p>
 
   <div class="ojo">
-    <p><strong>The original ticket is not touched.</strong> The refund is a new ticket, with the lines in negative, marked in the history as <em>Refund of the</em> ticket it undoes; in the original, the refunded lines carry the mark <em>refunded</em>, and once none are left to refund it no longer offers the button. That way the day's takings match the cash: what left today is taken off today, not on the day of the sale. And a coupon used in the sale is not recovered.</p>
+    <p><strong>The original ticket is not touched.</strong> The refund is a new ticket, with the lines in negative. In the customer record’s history it does not appear as a separate line: it goes inside the payment line, which shows what was paid, below it what was refunded in red, and the status <em>Refunded</em> or <em>Partly refunded</em> with the date of the last refund. The refunded lines carry the mark <em>refunded</em>, and once none is left to refund the ticket no longer offers the button. That way the day’s till matches the cash: what left today is deducted today, not on the day of the sale. And a voucher used in the sale is not recovered.</p>
   </div>
 
   <p>
-    The ticket of a refund prints like any other, from the history, and says at the top
+    A refund ticket is printed like any other, from the history, with the printer icons on the payment line: the <strong>green</strong> prints the sale ticket and a <strong>red</strong>
+    for each refund prints its own (hovering over it says <em>Print the refund of the</em> and the date, which tells them apart if there are several). The refund ticket says at the top
     <em>Refund of ticket</em> and the number of the one it undoes. A product that did not go back to stock has it noted on its line.
   </p>
 

@@ -1,4 +1,4 @@
-<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-11-27 -->
+<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-12-01 -->
 
 # Manual de Turnera
 
@@ -514,7 +514,13 @@ Pasa en todos los centros: la misma persona dada de alta dos veces, con el apell
 
 Menú → TPV
 
-Se elige el cliente y el profesional, y a partir de ahí se van añadiendo al ticket productos, bonos y paquetes, en las tres pestañas de arriba: *Productos*, *Bonos* y *Paquetes*. Los servicios no se buscan en el TPV: llegan con la cita, cuando se pulsa *Cobrar* en la agenda. En *Productos* salen solo los que se venden; lo que el centro gasta en las sesiones (los consumibles) no aparece. La forma de pago sale de la lista de las que el centro tiene activas.
+Se elige el cliente y el profesional, y a partir de ahí se van añadiendo al ticket servicios, productos, bonos y paquetes, en las pestañas de arriba: *Servicios*, *Productos*, *Bonos* y *Paquetes*. La pestaña *Servicios*, con su buscador, solo sale si el TPV está desanclado de la agenda (más abajo); con el TPV anclado, los servicios no se buscan en el TPV: llegan con la cita, cuando se pulsa *Cobrar* en la agenda. En *Productos* salen solo los que se venden; lo que el centro gasta en las sesiones (los consumibles) no aparece. La forma de pago sale de la lista de las que el centro tiene activas.
+
+**TPV desanclado de la agenda.** Con esta preferencia encendida, el ticket se puede montar a mano en el propio TPV: la pestaña *Servicios* busca por palabras (en el nombre o en el código del servicio) y no hace falta una cita. Pulsar *Cobrar* en la agenda sigue llevando al TPV con la cita y sus servicios ya cargados. Apagada, los servicios solo entran en el ticket a través de una cita, y el TPV no deja cobrar un servicio que no venga de una: el aviso explica qué hacer. Los bonos, los paquetes y los productos no dependen de la cita. Se enciende y se apaga en *Administración → Preferencias → Cobros y fidelización → Desanclar el TPV de la agenda*. Al apagarla, Turnera pide confirmar, porque los tickets montados a mano que haya abiertos no se podrán terminar; los TPV que ya estén abiertos ven el cambio al recargar la página.
+
+Ojo: lo que se añade a mano desde *Servicios* se cobra aunque ninguna cita conste como atendida, porque *Cobrar solo lo atendido* solo se aplica a lo que llega por cita. Y gasta una sesión del bono del cliente, si lo tiene, igual que si el servicio viniera de una cita.
+
+**Parámetros del aparato en un ticket sin cita.** Un servicio de aparatología lleva en la pestaña la marca *Pide parámetros del aparato*. Ya en el ticket, su línea dice *Faltan: …* y el botón *Anotar parámetros* abre los campos del aparato, con los obligatorios marcados y, como referencia, lo que se le puso al cliente la vez anterior. Hasta anotar los obligatorios, *Cobrar* queda desactivado. Lo anotado se guarda con la venta y sale en el historial del cliente igual que lo de una cita. Para anotarlos hace falta el mismo permiso que en la cita, *Anotar la sesión del aparato*; quien no lo tiene no ve esos servicios en la pestaña y los cobra desde su cita. Si el ticket viene de una cita, sus parámetros se anotan en la cita: un servicio con parámetros obligatorios que no es de la cita no se puede cobrar en ese ticket, y la línea dice que hay que quitarlo o añadirlo a la cita. Si se junta una cita a un ticket que ya llevaba servicios añadidos a mano, pasa lo mismo.
 
 **Volver a la cita.** Si el ticket viene de una cita, la tarjeta del ticket lleva arriba el botón *Volver a la cita*, que lleva a la agenda y abre esa misma cita, por si hay que cambiarle algo antes de cobrar.
 
@@ -662,6 +668,19 @@ Mientras se reparte, **el TPV hace las cuentas por quien cobra**. Debajo de las 
 
 El ticket sale con el desglose: cuánto se puso con cada cosa. Y el cierre de caja reparte ese cobro entre las dos formas, no lo mete entero en una.
 
+### Cobrar con la póliza de una aseguradora
+
+Menú → TPV
+
+Con el módulo Aseguradoras, cada línea de servicio del ticket tiene el botón *Aseguradora*: se elige la póliza del cliente y se ve lo que dice la tarifa de esa compañía (importe del acto, lo que paga el paciente y lo que paga la compañía). Se apuntan los números del portal —autorización, localizador y operación— y el cobro se reparte entre el paciente y la forma de pago *Aseguradora*. *Cobrar como privado* devuelve la línea al paciente.
+
+**Pólizas caducadas.** Una póliza cuya fecha de caducidad ya pasó se marca como caducada (el último día todavía vale). Qué pasa con ella lo elige el centro en *Administración → Preferencias → Cobros y fidelización → Pólizas caducadas*, que solo sale con el módulo Aseguradoras:
+
+- **Solo avisar:** el TPV avisa de que la póliza está caducada y el cobro a la compañía sigue. Si la compañía rechaza el acto, el centro se queda sin cobrar esa parte.
+- **Bloquear el cobro a la aseguradora:** el TPV no deja usar esa póliza en la línea y dice «La póliza de … caducó el …». No hay forma de cobrarla igualmente: hay que actualizar la fecha o cobrar el servicio como privado. Quien puede editar clientes renueva la fecha desde el propio diálogo de la línea, con *Actualizar fecha*; los demás, en la ficha del cliente, en *Pólizas*. A una póliza caducada no se le puede quitar la fecha: hay que poner la de la tarjeta renovada.
+
+Una póliza sin fecha de caducidad vale siempre, en los dos modos.
+
 ### Cobrar solo una parte ahora
 
 El cliente paga algo grande y deja un servicio pequeño porque no lleva suficiente efectivo o el límite de su tarjeta no se lo permite. En lugar de dejarlo todo a deber, marque **«Cobrar solo una parte ahora»**, junto a *Cobrar ahora*, y escriba el importe que se cobra. Debajo verá el resumen: *se cobran tantos euros ahora y quedan tantos a deber*. El importe tiene que ser mayor que cero y menor que el total; mientras no lo sea, el botón de cobrar no se enciende.
@@ -737,9 +756,9 @@ Lo que se pagó con puntos vuelve siempre en puntos, y lo que se pagó con saldo
 
 **Devolver deshace todo lo que movió la venta.** El producto vuelve al almacén —salvo que llegue abierto o roto: al marcar la línea aparece la casilla *Vuelve al almacén*, y si se desmarca se devuelve el dinero pero el producto no se repone—, la sesión que pagó un bono vuelve a ese bono, y se le quitan al cliente los puntos que le dio la compra (si ya los gastó, se le quitan los que le queden, sin dejarle en negativo). Si lo que se devuelve es un bono vendido, el bono desaparece de su ficha, pero solo si está sin estrenar: de uno con sesiones gastadas no se sabe qué parte devolver, y la aplicación no lo deja.
 
-**El ticket original no se toca.** La devolución es un ticket nuevo, con las líneas en negativo, que en el historial sale marcado como *Devolución del* ticket que deshace; en el original, las líneas devueltas llevan la marca *devuelta*, y cuando ya no le queda ninguna por devolver deja de ofrecer el botón. Así la caja del día cuadra con el efectivo: lo que salió hoy resta hoy, no el día de la venta. Y un cupón usado en la venta no se recupera.
+**El ticket original no se toca.** La devolución es un ticket nuevo, con las líneas en negativo. En el historial de la ficha del cliente no sale como una línea aparte: va dentro de la línea del pago, que muestra lo pagado, debajo lo devuelto en rojo y el estado *Devuelta* o *Devuelta en parte* con la fecha de la última devolución. Las líneas devueltas llevan la marca *devuelta*, y cuando ya no le queda ninguna por devolver el ticket deja de ofrecer el botón. Así la caja del día cuadra con el efectivo: lo que salió hoy resta hoy, no el día de la venta. Y un cupón usado en la venta no se recupera.
 
-El ticket de una devolución se imprime como cualquier otro, desde el historial, y dice arriba *Devolución del ticket* y el número del que deshace. Un producto que no volvió al almacén lo lleva anotado en su línea.
+El ticket de una devolución se imprime como cualquier otro, desde el historial, con los iconos de la impresora de la línea del pago: el **verde** imprime el ticket de la venta y un icono **rojo** por cada devolución imprime la suya (al pasar el ratón por encima dice *Imprimir la devolución del* y la fecha, que las distingue si hay varias). El ticket de la devolución dice arriba *Devolución del ticket* y el número del que deshace. Un producto que no volvió al almacén lo lleva anotado en su línea.
 
 Si el cliente tiene saldo a favor, su ficha lo avisa arriba, y el TPV dice cuánto le queda al elegir la forma de pago. Si el saldo no llega para toda la cuenta, se reparte el cobro: una parte con el saldo y el resto con otra forma de pago. Devolver es un permiso aparte, *Devolver un ticket*, que de fábrica solo trae el rol de dirección.
 

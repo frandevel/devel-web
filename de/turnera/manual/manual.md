@@ -1,4 +1,4 @@
-<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-11-27 -->
+<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-12-01 -->
 
 # Turnera-Handbuch
 
@@ -514,7 +514,13 @@ Das passiert in jedem Betrieb: dieselbe Person zweimal angelegt, bei einer davon
 
 Menü → Kasse
 
-Man wählt Kunde und Fachkraft, und von da an werden dem Beleg Produkte, Wertkarten und Pakete hinzugefügt, in den drei Reitern oben: *Produkte*, *Wertkarten* und *Pakete*. Leistungen werden nicht in der Kasse gesucht: Sie kommen mit dem Termin, wenn Sie auf *Kassieren* in der Agenda drücken. Unter *Produkte* erscheint nur, was verkauft wird; was das Zentrum bei den Sitzungen verbraucht (die Verbrauchsmaterialien), erscheint nicht. Die Zahlungsart stammt aus der Liste der Zahlungsarten, die das Zentrum aktiviert hat.
+Man wählt Kunde und Fachkraft, und von da an werden dem Beleg Leistungen, Produkte, Wertkarten und Pakete hinzugefügt, in den Reitern oben: *Leistungen*, *Produkte*, *Wertkarten* und *Pakete*. Der Reiter *Leistungen*, mit ihrer Suche, erscheint nur, wenn die Kasse von der Agenda gelöst ist (weiter unten); bei angebundener Kasse werden Leistungen nicht an der Kasse gesucht: Sie kommen mit dem Termin, wenn man *Kassieren* in der Agenda. Im *Produkte* erscheinen nur die, die verkauft werden; was das Zentrum bei den Sitzungen verbraucht (die Verbrauchsmaterialien), erscheint nicht. Die Zahlungsart kommt aus der Liste der Zahlungsarten, die das Zentrum aktiv hat.
+
+**Kasse von der Agenda gelöst.** Mit dieser eingeschalteten Einstellung kann der Beleg von Hand an der Kasse selbst zusammengestellt werden: der Reiter *Leistungen* sucht nach Wörtern (im Namen oder im Code der Leistung), und es braucht keinen Termin. Auf *Kassieren* in der Agenda bringt weiterhin zur Kasse, mit dem Termin und dessen Leistungen bereits geladen. Ausgeschaltet kommen Leistungen nur über einen Termin in den Beleg, und die Kasse kassiert keine Leistung, die nicht von einem Termin kommt: Der Hinweis erklärt, was zu tun ist. Wertkarten, Pakete und Produkte hängen nicht vom Termin ab. Ein- und ausgeschaltet wird unter *Verwaltung → Einstellungen → Kassierung und Treue → Kasse von der Agenda lösen*. Beim Ausschalten bittet Turnera um Bestätigung, denn offene, von Hand zusammengestellte Belege lassen sich dann nicht mehr abschließen; bereits geöffnete Kassen sehen die Änderung nach dem Neuladen der Seite.
+
+Achtung: Was von Hand über *Leistungen* wird kassiert, auch wenn kein Termin als erledigt eingetragen ist, weil *Nur Erledigtes kassieren* gilt nur für das, was über einen Termin kommt. Und es verbraucht eine Sitzung aus der Wertkarte des Kunden, falls vorhanden, genau wie wenn die Leistung von einem Termin käme.
+
+**Gerätewerte auf einem Beleg ohne Termin.** Eine Gerätebehandlung trägt im Reiter die *Braucht Gerätewerte*. Im Beleg sagt seine Zeile *Fehlen: …* und der Schaltfläche *Werte erfassen* öffnet die Gerätefelder; die Pflichtfelder sind markiert, und zur Orientierung steht daneben, was dem Kunden beim letzten Mal eingestellt wurde. Bis die Pflichtfelder erfasst sind, *Kassieren* bleibt „Kassieren“ deaktiviert. Das Erfasste wird mit dem Verkauf gespeichert und erscheint im Verlauf des Kunden genau wie das eines Termins. Zum Erfassen braucht man dieselbe Berechtigung wie beim Termin, *Gerätesitzung erfassen*; wer sie nicht hat, sieht diese Leistungen im Reiter nicht und kassiert sie über seinen Termin. Wenn der Beleg von einem Termin kommt, werden seine Werte im Termin erfasst: Eine Leistung mit Pflichtwerten, die nicht zum Termin gehört, kann auf diesem Beleg nicht kassiert werden, und die Zeile sagt, dass sie entfernt oder dem Termin hinzugefügt werden muss. Wenn ein Termin mit einem Beleg zusammengeführt wird, der bereits von Hand hinzugefügte Leistungen enthielt, passiert dasselbe.
 
 **Zurück zum Termin.** Stammt der Beleg aus einem Termin, hat die Belegkarte oben die Schaltfläche *Zurück zum Termin*, die zur Agenda führt und genau diesen Termin öffnet, falls vor dem Kassieren etwas zu ändern ist.
 
@@ -662,6 +668,19 @@ Während der Aufteilung **die Kasse rechnet für den, der kassiert**. Unter den 
 
 Der Bon wird mit der Aufschlüsselung gedruckt: wie viel mit was bezahlt wurde. Und der Kassenabschluss teilt diese Zahlung auf die beiden Zahlungsarten auf, statt sie ganz einer zuzuschlagen.
 
+### Mit der Police einer Versicherung abrechnen
+
+Menü → Kasse
+
+Mit dem Modul Versicherer hat jede Leistungszeile des Belegs die Schaltfläche *Versicherung*: man wählt die Police des Kunden und sieht, was der Tarif dieser Gesellschaft sagt (Betrag des Eingriffs, was der Patient zahlt und was die Gesellschaft zahlt). Die Nummern aus dem Portal werden eingetragen (Genehmigung, Referenz und Vorgang), und die Zahlung wird auf Patient und Zahlungsart verteilt *Versicherung*. *Als Selbstzahler abrechnen* gibt die Zeile an den Patienten zurück.
+
+**Abgelaufene Policen.** Eine Police, deren Ablaufdatum schon vorbei ist, wird als abgelaufen markiert (der letzte Tag gilt noch). Was damit geschieht, entscheidet das Zentrum unter *Verwaltung → Einstellungen → Kassierung und Treue → Abgelaufene Policen*, das nur mit dem Modul Versicherer erscheint:
+
+- **Nur warnen:** die Kasse warnt, dass die Police abgelaufen ist, und die Abrechnung mit der Gesellschaft läuft weiter. Lehnt die Gesellschaft den Eingriff ab, bleibt das Zentrum auf diesem Anteil sitzen.
+- **Die Abrechnung mit der Versicherung sperren:** die Kasse lässt diese Police in der Zeile nicht zu und zeigt «Die Police von … ist am … abgelaufen». Man kann sie trotzdem nicht abrechnen: Man muss das Datum aktualisieren oder die Leistung als Selbstzahler abrechnen. Wer Kunden bearbeiten darf, erneuert das Datum im eigenen Dialog der Zeile, mit *Datum aktualisieren*; alle anderen in der Kundenakte unter *Policen*. Einer abgelaufenen Police kann das Datum nicht entfernt werden: Man muss das Datum der erneuerten Karte eintragen.
+
+Eine Police ohne Ablaufdatum gilt immer, in beiden Modi.
+
 ### Jetzt nur einen Teil kassieren
 
 Die Person bezahlt etwas Größeres und lässt eine kleine Leistung offen, weil sie nicht genug Bargeld dabei hat oder ihr Kartenlimit es nicht zulässt. Statt alles offen zu lassen, haken Sie **„Jetzt nur einen Teil kassieren“**an, neben *Jetzt kassieren*an und geben den Betrag ein, der kassiert wird. Darunter sehen Sie die Zusammenfassung: *so viele Euro werden jetzt kassiert und so viele bleiben offen*. Der Betrag muss größer als null und kleiner als der Gesamtbetrag sein; solange er es nicht ist, bleibt die Schaltfläche zum Kassieren ausgeschaltet.
@@ -737,9 +756,9 @@ Mit Punkten Bezahltes geht immer als Punkte zurück, und mit Guthaben Bezahltes 
 
 **Eine Erstattung macht alles rückgängig, was der Verkauf bewegt hat.** Das Produkt geht zurück ins Lager (außer es kommt geöffnet oder beschädigt zurück: Beim Markieren der Position erscheint das Kästchen *Zurück ins Lager*, und wird es abgewählt, wird das Geld erstattet, das Produkt aber nicht wieder eingelagert), die Sitzung, die eine Zehnerkarte bezahlt hat, geht zurück auf diese Karte, und der Kundin werden die Punkte abgezogen, die ihr der Kauf gebracht hat (hat sie sie schon ausgegeben, werden ihr die verbleibenden abgezogen, ohne ins Minus zu gehen). Wird eine verkaufte Zehnerkarte erstattet, verschwindet sie aus der Kundenkarte, aber nur, wenn sie noch unbenutzt ist: Bei einer mit verbrauchten Sitzungen ist nicht klar, welcher Teil zu erstatten wäre, und die Anwendung lässt es nicht zu.
 
-**Der ursprüngliche Beleg bleibt unverändert.** Die Erstattung ist ein neuer Beleg mit negativen Positionen, der im Verlauf markiert ist als *Erstattung zum* Beleg, den sie rückgängig macht; im ursprünglichen Beleg tragen die erstatteten Positionen die Markierung *erstattet*, und wenn keine mehr zu erstatten ist, bietet er die Schaltfläche nicht mehr an. So stimmt die Tageskasse mit dem Bargeld überein: Was heute hinausging, wird heute abgezogen, nicht am Tag des Verkaufs. Und ein beim Verkauf eingelöster Gutscheincode wird nicht zurückgegeben.
+**Der ursprüngliche Beleg bleibt unverändert.** Die Erstattung ist ein neuer Beleg mit negativen Positionen. Im Verlauf der Kundenakte erscheint sie nicht als eigene Zeile: Sie steht in der Zeile der Zahlung, die das Bezahlte zeigt, darunter das in Rot Erstattete und den Status *Erstattet* oder *Teilweise erstattet* mit dem Datum der letzten Erstattung. Die erstatteten Positionen tragen die Markierung *erstattet*, und wenn keine mehr zu erstatten ist, bietet der Beleg die Schaltfläche nicht mehr an. So stimmt die Tageskasse mit dem Bargeld überein: Was heute hinausging, wird heute abgezogen, nicht am Tag des Verkaufs. Und ein Gutschein, der beim Verkauf benutzt wurde, wird nicht zurückerstattet.
 
-Der Beleg einer Erstattung wird wie jeder andere aus dem Verlauf gedruckt und trägt oben *Erstattung zum Beleg* und die Nummer des Belegs, den sie rückgängig macht. Ein Produkt, das nicht ins Lager zurückging, ist in seiner Position vermerkt.
+Der Beleg einer Erstattung wird wie jeder andere aus dem Verlauf gedruckt, mit den Druckersymbolen in der Zeile der Zahlung: das **grün** druckt den Beleg des Verkaufs, und ein **rot** Symbol druckt je Erstattung eine eigene (beim Darüberfahren steht *Erstattung vom drucken* und dem Datum, so sind sie auseinanderzuhalten, wenn es mehrere gibt). Der Beleg der Erstattung nennt oben *Erstattung zum Beleg* und die Nummer des Belegs, den sie rückgängig macht. Ein Produkt, das nicht ins Lager zurückging, ist in seiner Position vermerkt.
 
 Hat die Kundin Guthaben, weist ihre Kundenkarte oben darauf hin, und die Kasse zeigt bei der Wahl der Zahlungsart, wie viel übrig ist. Reicht das Guthaben nicht für die ganze Rechnung, wird der Betrag aufgeteilt: ein Teil mit dem Guthaben, der Rest mit einer anderen Zahlungsart. Erstatten ist eine eigene Berechtigung, *Einen Beleg erstatten*, die ab Werk nur die Rolle der Leitung hat.
 

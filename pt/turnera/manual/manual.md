@@ -1,4 +1,4 @@
-<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-11-27 -->
+<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-12-01 -->
 
 # Manual do Turnera
 
@@ -514,7 +514,13 @@ Acontece em todos os centros: a mesma pessoa registada duas vezes, com o apelido
 
 Menu → TPV
 
-Escolhe-se o cliente e o profissional, e a partir daí vão-se juntando ao talão produtos, pacotes de sessões e pacotes, nos três separadores de cima: *Produtos*, *Pacotes de sessões* e *Pacotes*. Os serviços não se procuram no TPV: chegam com a marcação, quando se carrega em *Cobrar* na agenda. Em *Produtos* só aparecem os que se vendem; o que o centro gasta nas sessões (os consumíveis) não aparece. A forma de pagamento sai da lista das que o centro tem ativas.
+Escolhe-se o cliente e o profissional, e a partir daí vão-se juntando ao talão serviços, produtos, cartões e pacotes, nos separadores de cima: *Serviços*, *Produtos*, *Pacotes de sessões* e *Pacotes*. O separador *Serviços*, com o seu buscador, só aparece se o TPV estiver desancorado da agenda (mais abaixo); com o TPV ancorado, os serviços não se procuram no TPV: chegam com a marcação, quando se carrega em *Cobrar* na agenda. Em *Produtos* saem só os que se vendem; o que o centro gasta nas sessões (os consumíveis) não aparece. A forma de pagamento sai da lista das que o centro tem ativas.
+
+**TPV desancorado da agenda.** Com esta preferência ligada, o talão pode montar-se à mão no próprio TPV: o separador *Serviços* procura por palavras (no nome ou no código do serviço) e não é preciso uma marcação. Carregar em *Cobrar* na agenda continua a levar ao TPV com a marcação e os seus serviços já carregados. Desligada, os serviços só entram no talão através de uma marcação, e o TPV não deixa cobrar um serviço que não venha de uma: o aviso explica o que fazer. Os cartões, os pacotes e os produtos não dependem da marcação. Liga-se e desliga-se em *Administração → Preferências → Cobranças e fidelização → Desancorar o TPV da agenda*. Ao desligá-la, o Turnera pede confirmação, porque os talões montados à mão que fiquem abertos já não se poderão terminar; os TPV que já estejam abertos veem a mudança ao recarregar a página.
+
+Atenção: o que se junta à mão desde *Serviços* cobra-se mesmo que nenhuma marcação conste como atendida, porque *Cobrar só o que foi atendido* só se aplica ao que chega por marcação. E gasta uma sessão do cartão do cliente, se o tiver, tal como se o serviço viesse de uma marcação.
+
+**Parâmetros do aparelho num talão sem marcação.** Um serviço de aparelho leva no separador a *Pede parâmetros do aparelho*. Já no talão, a sua linha diz *Faltam: …* e o botão *Registar parâmetros* abre os campos do aparelho, com os obrigatórios assinalados e, como referência, o que foi posto ao cliente na vez anterior. Até registar os obrigatórios, *Cobrar* fica desativado. O registado guarda-se com a venda e sai no histórico do cliente igual ao de uma marcação. Para os registar é preciso a mesma permissão que na marcação, *Registar a sessão do aparelho*; quem não o tem não vê esses serviços no separador e cobra-os pela sua marcação. Se o talão vem de uma marcação, os seus parâmetros registam-se na marcação: um serviço com parâmetros obrigatórios que não é da marcação não se pode cobrar nesse talão, e a linha diz que é preciso tirá-lo ou juntá-lo à marcação. Se se junta uma marcação a um talão que já levava serviços juntados à mão, acontece o mesmo.
 
 **Voltar à marcação.** Se o talão vem de uma marcação, o cartão do talão tem em cima o botão *Voltar à marcação*, que leva à agenda e abre essa mesma marcação, caso seja preciso mudar-lhe algo antes de cobrar.
 
@@ -662,6 +668,19 @@ Enquanto se reparte, **o TPV faz as contas por quem cobra**. Debaixo das linhas 
 
 O talão sai com o detalhe: quanto se pôs com cada coisa. E o fecho de caixa reparte essa cobrança pelas duas formas, não a mete inteira numa.
 
+### Cobrar com a apólice de uma seguradora
+
+Menu → TPV
+
+Com o módulo Seguradoras, cada linha de serviço do talão tem o botão *Seguradora*: escolhe-se a apólice do cliente e vê-se o que diz a tarifa dessa companhia (valor do ato, o que paga o doente e o que paga a companhia). Apontam-se os números do portal (autorização, localizador e operação) e a cobrança reparte-se entre o doente e a forma de pagamento *Seguradora*. *Cobrar como particular* devolve a linha ao doente.
+
+**Apólices caducadas.** Uma apólice cuja data de validade já passou marca-se como caducada (o último dia ainda vale). O que lhe acontece escolhe-o o centro em *Administração → Preferências → Cobranças e fidelização → Apólices caducadas*, que só aparece com o módulo Seguradoras:
+
+- **Só avisar:** o TPV avisa de que a apólice está caducada e a cobrança à companhia segue. Se a companhia recusar o ato, o centro fica sem cobrar essa parte.
+- **Bloquear a cobrança à seguradora:** o TPV não deixa usar essa apólice na linha e diz «A apólice de … caducou a …». Não há forma de a cobrar na mesma: é preciso atualizar a data ou cobrar o serviço como particular. Quem pode editar clientes renova a data a partir do próprio diálogo da linha, com *Atualizar data*; os restantes, na ficha do cliente, em *Apólices*. A uma apólice caducada não se lhe pode tirar a data: é preciso pôr a do cartão renovado.
+
+Uma apólice sem data de validade vale sempre, nos dois modos.
+
 ### Cobrar só uma parte agora
 
 O cliente paga algo grande e deixa um serviço pequeno porque não leva dinheiro suficiente ou o limite do cartão não lho permite. Em vez de deixar tudo em dívida, marque **«Cobrar só uma parte agora»**, junto a *Cobrar agora*, e escreva o valor que se cobra. Por baixo verá o resumo: *cobram-se tantos euros agora e ficam tantos em dívida*. O valor tem de ser maior que zero e menor que o total; enquanto não for, o botão de cobrar não se acende.
@@ -737,9 +756,9 @@ O que se pagou com pontos volta sempre em pontos, e o que se pagou com saldo a f
 
 **Reembolsar desfaz tudo o que a venda moveu.** O produto volta ao armazém —salvo se chegar aberto ou partido: ao marcar a linha aparece a caixa *Volta ao armazém*, e se se desmarcar reembolsa-se o dinheiro mas o produto não se repõe—, a sessão que pagou um pacote de sessões volta a esse pacote, e retiram-se ao cliente os pontos que a compra lhe deu (se já os gastou, retiram-se os que lhe restarem, sem o deixar em negativo). Se o que se reembolsa é um pacote de sessões vendido, o pacote desaparece da sua ficha, mas só se estiver por estrear: de um com sessões gastas não se sabe que parte reembolsar, e a aplicação não o permite.
 
-**O talão original não é alterado.** O reembolso é um talão novo, com as linhas em negativo, que no histórico aparece marcado como *Reembolso do* talão que desfaz; no original, as linhas reembolsadas levam a marca *reembolsada*, e quando já não lhe resta nenhuma por reembolsar deixa de oferecer o botão. Assim a caixa do dia acerta com o dinheiro: o que saiu hoje subtrai hoje, não no dia da venda. E um cupão usado na venda não se recupera.
+**O talão original não é alterado.** A devolução é um talão novo, com as linhas em negativo. No histórico da ficha do cliente não sai como linha à parte: vai dentro da linha do pagamento, que mostra o que se pagou, por baixo o devolvido a vermelho e o estado *Reembolsada* ou *Parcialmente devolvido* com a data da última devolução. As linhas devolvidas levam a marca *reembolsada*, e quando já não lhe resta nenhuma por devolver o talão deixa de oferecer o botão. Assim a caixa do dia acerta com o dinheiro: o que saiu hoje desconta-se hoje, não no dia da venda. E um cupão usado na venda não se recupera.
 
-O talão de um reembolso imprime-se como qualquer outro, a partir do histórico, e diz no topo *Reembolso do talão* e o número do que desfaz. Um produto que não voltou ao armazém tem-no anotado na sua linha.
+O talão de uma devolução imprime-se como qualquer outro, a partir do histórico, com os ícones da impressora na linha do pagamento: o **verde** imprime o talão da venda e um **vermelho** ícone vermelho imprime o seu por cada devolução (ao passar por cima diz *Imprimir a devolução de* e a data, que as distingue se houver várias). O talão da devolução diz no topo *Reembolso do talão* e o número do que desfaz. Um produto que não voltou ao armazém tem-no anotado na sua linha.
 
 Se o cliente tem saldo a favor, a sua ficha avisa-o no topo, e o TPV diz quanto lhe resta ao escolher a forma de pagamento. Se o saldo não chega para toda a conta, reparte-se a cobrança: uma parte com o saldo e o resto com outra forma de pagamento. Reembolsar é uma permissão à parte, *Reembolsar um talão*, que de origem só tem a função de direção.
 

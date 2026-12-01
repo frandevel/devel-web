@@ -1,4 +1,4 @@
-<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-11-27 -->
+<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-01 -->
 
 # The Turnera manual
 
@@ -514,7 +514,13 @@ It happens in every centre: the same person added twice, with the surname misspe
 
 Menu → Point of sale
 
-You choose the client and the professional, and from there products, vouchers and packages are added to the ticket, in the three tabs at the top: *Products*, *Vouchers* and *Packages*. Services are not searched for in the POS: they come with the appointment, when you press *Charge* in the agenda. In *Products* only those that are sold appear; what the centre uses up in sessions (consumables) does not appear. The payment method comes from the list of those the centre has active.
+You choose the client and the professional, and from there services, products, vouchers and packages are added to the ticket, in the tabs at the top: *Services*, *Products*, *Vouchers* and *Packages*. The tab *Services*, with its search box, only appears if the till is unpinned from the calendar (below); with the till pinned, services are not searched for at the till: they come with the appointment, when you press *Charge* in the calendar. In *Products* only those that are sold come out; what the centre uses up in the sessions (the consumables) does not appear. The payment method comes from the list of those the centre has active.
+
+**Till unpinned from the calendar.** With this preference switched on, the ticket can be put together by hand in the till itself: the *Services* searches by words (in the service name or code) and no appointment is needed. Press *Charge* in the calendar still takes you to the till with the appointment and its services already loaded. Switched off, services only enter the ticket through an appointment, and the till will not charge a service that does not come from one: the notice explains what to do. Vouchers, packages and products do not depend on the appointment. It is switched on and off in *Administration → Preferences → Charges and loyalty → Unpin the till from the calendar*. When it is switched off, Turnera asks for confirmation, because any open tickets put together by hand will no longer be able to be finished; tills that are already open see the change when the page is reloaded.
+
+Careful: anything added by hand from *Services* is charged even if no appointment is recorded as done, because *Charge only what was done* applies only to what comes by appointment. And it uses up one session of the customer’s voucher, if they have one, just as if the service came from an appointment.
+
+**Device settings on a ticket without an appointment.** A device service carries the *Needs device parameters*. Once on the ticket, its line says *Missing: …* and the button *Record settings* opens the device fields, with the mandatory ones marked and, for reference, what was set for the customer last time. Until the mandatory ones are recorded, *Charge* stays disabled. What is recorded is saved with the sale and appears in the customer’s history just like that of an appointment. To record them you need the same permission as for the appointment, *Record the equipment session*; whoever does not have it does not see those services in the tab and charges them from their appointment. If the ticket comes from an appointment, its settings are recorded in the appointment: a service with mandatory settings that is not part of the appointment cannot be charged on that ticket, and the line says it must be removed or added to the appointment. If an appointment is joined to a ticket that already had services added by hand, the same happens.
 
 **Back to the appointment.** If the ticket comes from an appointment, the ticket card has at the top the button *Back to the appointment*, which goes to the agenda and opens that same appointment, in case something needs changing before charging.
 
@@ -662,6 +668,19 @@ While splitting, **the POS does the sums for whoever is charging**. Below the li
 
 The ticket comes out with the breakdown: how much went on each one. And the end-of-day till splits that payment between the two methods, it does not put it all into one.
 
+### Charge with an insurer policy
+
+Menu → Point of sale
+
+With the Insurers module, each service line on the ticket has the *Insurer*: you choose the customer’s policy and see what that company’s tariff says (the amount of the act, what the patient pays and what the company pays). The portal numbers are noted (authorisation, locator and operation) and the charge is split between the patient and the payment method *Insurer*. *Charge as private* returns the line to the patient.
+
+**Expired policies.** A policy whose expiry date has already passed is marked as expired (the last day is still valid). What happens to it is chosen by the centre in *Administration → Preferences → Charges and loyalty → Expired policies*, which only appears with the Insurers module:
+
+- **Only warn:** the till warns that the policy has expired and the charge to the company goes ahead. If the company rejects the act, the centre is left without charging that part.
+- **Block the charge to the insurer:** the till does not let that policy be used on the line and says «The policy of … expired on …». There is no way to charge it anyway: you must update the date or charge the service as private. Whoever can edit customers renews the date from the line’s own dialogue, with *Update date*; everyone else, on the customer’s record, under *Policies*. An expired policy cannot have its date removed: the date of the renewed card has to be entered instead.
+
+A policy without an expiry date is always valid, in both modes.
+
 ### Charge only part now
 
 The customer pays for something big and leaves a small service because they do not have enough cash or their card limit does not allow it. Instead of leaving everything owing, tick **“Charge only part now”**, next to *Take payment now*, and type the amount to be charged. Below you will see the summary: *so many euros are charged now and so many are left owing*. The amount has to be greater than zero and less than the total; until it is, the charge button stays off.
@@ -737,9 +756,9 @@ What was paid with points always goes back as points, and what was paid with sto
 
 **Refunding undoes everything the sale moved.** The product goes back to stock (unless it comes back opened or broken: when the line is ticked, the box *Back to stock*appears, and if it is unticked the money is refunded but the product is not restocked), the session a voucher paid goes back to that voucher, and the customer loses the points the purchase gave them (if they already spent them, they lose whatever they have left, never going negative). If what is refunded is a voucher that was sold, the voucher disappears from their record, but only if it is untouched: with one that has sessions used it is not known which part to refund, and the application does not allow it.
 
-**The original ticket is not touched.** The refund is a new ticket, with the lines in negative, marked in the history as *Refund of the* ticket it undoes; in the original, the refunded lines carry the mark *refunded*, and once none are left to refund it no longer offers the button. That way the day's takings match the cash: what left today is taken off today, not on the day of the sale. And a coupon used in the sale is not recovered.
+**The original ticket is not touched.** The refund is a new ticket, with the lines in negative. In the customer record’s history it does not appear as a separate line: it goes inside the payment line, which shows what was paid, below it what was refunded in red, and the status *Refunded* or *Partly refunded* with the date of the last refund. The refunded lines carry the mark *refunded*, and once none is left to refund the ticket no longer offers the button. That way the day’s till matches the cash: what left today is deducted today, not on the day of the sale. And a voucher used in the sale is not recovered.
 
-The ticket of a refund prints like any other, from the history, and says at the top *Refund of ticket* and the number of the one it undoes. A product that did not go back to stock has it noted on its line.
+A refund ticket is printed like any other, from the history, with the printer icons on the payment line: the **green** prints the sale ticket and a **red** for each refund prints its own (hovering over it says *Print the refund of the* and the date, which tells them apart if there are several). The refund ticket says at the top *Refund of ticket* and the number of the one it undoes. A product that did not go back to stock has it noted on its line.
 
 If the customer has store credit, their record warns about it at the top, and the till says how much is left when choosing the payment method. If the credit does not cover the whole bill, split the charge: one part with the credit and the rest with another payment method. Refunding is a separate permission, *Refunding a ticket*, which out of the box only the management role has.
 
