@@ -32,8 +32,8 @@
 :root{
   --navy:#10283F;
   --brand:#265786;
-  --accent:#4B4DE0;
-  --accent-lift:#7173FF;
+  --accent:#2F55D4;
+  --accent-lift:#6089FF;
   --steel:#6789AB;
   --mist:#A8BCCF;
   --haze:#D4DDE7;
@@ -45,13 +45,14 @@
   --text:#152C42;
   --text-dim:#4F6883;
   --link:var(--accent);
+  --accent-text:var(--accent);
 
   --display:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 
-  --tg-aspa:#4B4DE0;
-  --tg-check:#4B4DE0;
+  --tg-aspa:#2F55D4;
+  --tg-check:#2F55D4;
   --tu-anillo:#0E6E62;
   --tu-sobre-anillo:#FFFFFF;
   --tu-turno:#E08154;
@@ -68,9 +69,10 @@
     --text:#E6EEF6;
     --text-dim:#9DB4CA;
     --link:var(--accent-lift);
-    --accent:#6264F0;
-    --tg-aspa:#A5A7FF;
-    --tg-check:#A5A7FF;
+    --accent-text:var(--accent-lift);
+    --accent:#3F67E6;
+    --tg-aspa:#A3BBFF;
+    --tg-check:#A3BBFF;
     --tu-anillo:#54BFAE;
     --tu-sobre-anillo:#06231F;
     --tu-turno:#EFA37B;
@@ -84,9 +86,10 @@
   --text:#E6EEF6;
   --text-dim:#9DB4CA;
   --link:var(--accent-lift);
-  --accent:#6264F0;
-  --tg-aspa:#A5A7FF;
-  --tg-check:#A5A7FF;
+  --accent-text:var(--accent-lift);
+  --accent:#3F67E6;
+  --tg-aspa:#A3BBFF;
+  --tg-check:#A3BBFF;
   --tu-anillo:#54BFAE;
   --tu-sobre-anillo:#06231F;
   --tu-turno:#EFA37B;
@@ -150,7 +153,7 @@ a{color:var(--link)}
 /* ---------- hero ---------- */
 .hero{
   background:
-    radial-gradient(120% 90% at 88% 12%,#1C4468 0%,transparent 58%),
+    radial-gradient(120% 90% at 88% 12%,#1B4A7A 0%,transparent 58%),
     linear-gradient(168deg,#10283F 0%,#0A1B2B 100%);
   color:#E8F0F8;
   border-bottom:1px solid var(--line);
@@ -188,7 +191,7 @@ a{color:var(--link)}
   transition:background .18s ease,border-color .18s ease,transform .18s ease;
 }
 .btn--solid{background:var(--accent);color:#FFFFFF}
-.btn--solid:hover{background:#5C5EEC}
+.btn--solid:hover{background:#3D63E3}
 .btn--ghost{border-color:#3C6486;color:#D6E4F0}
 .btn--ghost:hover{border-color:var(--accent-lift);color:#FFFFFF}
 .hero__mark{display:flex;justify-content:center}
@@ -265,8 +268,8 @@ section{padding-block:clamp(3.2rem,6vw,5.5rem)}
   border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
   border-radius:100px;padding:.3rem .8rem;
 }
-:root[data-theme="dark"] .tag{color:var(--accent-lift);border-color:#4B4DB0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:var(--accent-lift);border-color:#4B4DB0}}
+:root[data-theme="dark"] .tag{color:var(--accent-lift);border-color:#3A5BC0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:var(--accent-lift);border-color:#3A5BC0}}
 
 /* ---------- contacto ---------- */
 .contact{

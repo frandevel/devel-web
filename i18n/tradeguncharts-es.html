@@ -37,8 +37,8 @@
 :root{
   --navy:#10283F;
   --brand:#265786;
-  --accent:#4B4DE0;
-  --accent-lift:#7173FF;
+  --accent:#2F55D4;
+  --accent-lift:#6089FF;
   --steel:#6789AB;
   --mist:#A8BCCF;
   --haze:#D4DDE7;
@@ -50,13 +50,14 @@
   --text:#152C42;
   --text-dim:#4F6883;
   --link:var(--accent);
+  --accent-text:var(--accent);
 
   --display:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 
-  --tg-aspa:#4B4DE0;
-  --tg-check:#4B4DE0;
+  --tg-aspa:#2F55D4;
+  --tg-check:#2F55D4;
   --tu-anillo:#0E6E62;
   --tu-turno:#E08154;
 
@@ -72,9 +73,10 @@
     --text:#E6EEF6;
     --text-dim:#9DB4CA;
     --link:var(--accent-lift);
-    --accent:#6264F0;
-    --tg-aspa:#A5A7FF;
-    --tg-check:#A5A7FF;
+    --accent-text:var(--accent-lift);
+    --accent:#3F67E6;
+    --tg-aspa:#A3BBFF;
+    --tg-check:#A3BBFF;
     --tu-anillo:#54BFAE;
     --tu-turno:#EFA37B;
   }
@@ -87,9 +89,10 @@
   --text:#E6EEF6;
   --text-dim:#9DB4CA;
   --link:var(--accent-lift);
-  --accent:#6264F0;
-  --tg-aspa:#A5A7FF;
-  --tg-check:#A5A7FF;
+  --accent-text:var(--accent-lift);
+  --accent:#3F67E6;
+  --tg-aspa:#A3BBFF;
+  --tg-check:#A3BBFF;
   --tu-anillo:#54BFAE;
   --tu-turno:#EFA37B;
 }
@@ -152,7 +155,7 @@ a{color:var(--link)}
 /* ---------- hero ---------- */
 .hero{
   background:
-    radial-gradient(120% 90% at 88% 12%,#1C4468 0%,transparent 58%),
+    radial-gradient(120% 90% at 88% 12%,#1B4A7A 0%,transparent 58%),
     linear-gradient(168deg,#10283F 0%,#0A1B2B 100%);
   color:#E8F0F8;
   border-bottom:1px solid var(--line);
@@ -191,7 +194,7 @@ a{color:var(--link)}
   transition:background .18s ease,border-color .18s ease,transform .18s ease;
 }
 .btn--solid{background:var(--accent);color:#FFFFFF}
-.btn--solid:hover{background:#5C5EEC}
+.btn--solid:hover{background:#3D63E3}
 .btn--ghost{border-color:#3C6486;color:#D6E4F0}
 .btn--ghost:hover{border-color:var(--accent-lift);color:#FFFFFF}
 .hero__mark{display:flex;justify-content:center}
@@ -274,8 +277,8 @@ section{padding-block:clamp(3.2rem,6vw,5.5rem)}
   border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
   border-radius:100px;padding:.3rem .8rem;
 }
-:root[data-theme="dark"] .tag{color:var(--accent-lift);border-color:#4B4DB0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:var(--accent-lift);border-color:#4B4DB0}}
+:root[data-theme="dark"] .tag{color:var(--accent-lift);border-color:#3A5BC0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:var(--accent-lift);border-color:#3A5BC0}}
 
 .subproduct{
   display:flex;gap:1.1rem;align-items:flex-start;
@@ -452,7 +455,7 @@ footer{
 .comparativa__pro,.comparativa td:nth-child(3){background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .comparativa__grupo th{background:var(--surface-sunk);font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);font-weight:500;padding:.55rem 1rem}
 .comparativa tbody tr:last-child th,.comparativa tbody tr:last-child td{border-bottom:0}
-.comparativa .si{color:var(--accent);font-weight:700;font-size:1.05rem}
+.comparativa .si{color:var(--accent-text);font-weight:700;font-size:1.05rem}
 .comparativa .no{color:var(--mist)}
 .precios__pie{list-style:none;padding:0;margin:2rem 0 0;display:flex;flex-direction:column;gap:.35rem;font-size:.9rem;color:var(--text-dim)}
 #precios .actions{margin-top:1.8rem}
@@ -531,7 +534,7 @@ footer{
         <svg viewBox="100 100 824 824" role="img" aria-label="Logotipo de TradegunCharts">
         <defs>
           <linearGradient id="bgA2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#1C2236"/><stop offset="1" stop-color="#090B12"/>
+            <stop offset="0" stop-color="#182540"/><stop offset="1" stop-color="#080C14"/>
           </linearGradient>
           <linearGradient id="hlA2" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#FFFFFF" stop-opacity=".14"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".03"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/>
@@ -540,16 +543,16 @@ footer{
         <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bgA2)"/>
         <rect x="102" y="102" width="820" height="820" rx="183" fill="none" stroke="url(#hlA2)" stroke-width="4"/>
         <defs><linearGradient id="gA2A2" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#A5A7FF"/><stop offset="1" stop-color="#7173FF"/></linearGradient></defs>
-        <rect x="502" y="226" width="20" height="572" rx="10" fill="#A5A7FF"/>
+        <stop offset="0" stop-color="#A3BBFF"/><stop offset="1" stop-color="#6089FF"/></linearGradient></defs>
+        <rect x="502" y="226" width="20" height="572" rx="10" fill="#A3BBFF"/>
         <rect x="396" y="316" width="96" height="40" rx="8" fill="url(#gA2A2)" fill-opacity="0.72"/>
         <rect x="532" y="316" width="124" height="40" rx="8" fill="url(#gA2A2)"/>
         <rect x="342" y="372" width="150" height="40" rx="8" fill="url(#gA2A2)" fill-opacity="0.72"/>
         <rect x="532" y="372" width="182" height="40" rx="8" fill="url(#gA2A2)"/>
         <rect x="286" y="428" width="206" height="40" rx="8" fill="url(#gA2A2)" fill-opacity="0.72"/>
         <rect x="532" y="428" width="236" height="40" rx="8" fill="url(#gA2A2)"/>
-        <rect x="192" y="484" width="300" height="56" rx="8" fill="#E3B341" fill-opacity="1"/>
-        <rect x="532" y="484" width="300" height="56" rx="8" fill="#E3B341"/>
+        <rect x="192" y="484" width="300" height="56" rx="8" fill="#4CC9F0" fill-opacity="1"/>
+        <rect x="532" y="484" width="300" height="56" rx="8" fill="#4CC9F0"/>
         <rect x="278" y="556" width="214" height="40" rx="8" fill="url(#gA2A2)" fill-opacity="0.72"/>
         <rect x="532" y="556" width="226" height="40" rx="8" fill="url(#gA2A2)"/>
         <rect x="342" y="612" width="150" height="40" rx="8" fill="url(#gA2A2)" fill-opacity="0.72"/>
