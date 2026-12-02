@@ -663,7 +663,25 @@ footer{
     <h2>2 de diciembre de 2026</h2>
     <span class="version__sello">Última versión</span>
   </div>
-  <p class="version__numero">Versión <span translate="no">2.8.1</span></p>
+  <p class="version__numero">Versión <span translate="no">2.10.0</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"/></svg></span>Nuevas características</h3>
+    <h4>Dibujos por temporalidad</h4>
+    <ul>
+      <li>Cada dibujo se ve en la temporalidad donde lo hiciste y en las inferiores, no en las superiores: una línea de M5 ya no ensucia el D1, y una de D1 sí orienta en M5. Viene activado, también al actualizar, y se cambia en Preferencias → Gráfico, con «Ver cada dibujo solo en su temporalidad y en las inferiores».</li>
+      <li>Los dibujos que ya tenías se siguen viendo en todas las temporalidades.</li>
+      <li>Un dibujo oculto conserva su alarma: avisa aunque no lo estés viendo. «Borrar todos los dibujos» borra solo los que muestra el gráfico; los ocultos se conservan, y el menú te dice cuántos.</li>
+    </ul>
+    <h4>Avisos de los niveles de Valhalla, por grupos</h4>
+    <ul>
+      <li>En los ajustes de Valhalla, cada grupo de niveles (diario, semanal, overnight, liquidez y perfil de volumen) tiene dos casillas nuevas: «Avisar con sonido al tocar» y «Avisar también por correo». Vienen apagadas.</li>
+      <li>Avisa en cuanto el precio toca el nivel, en tiempo real, una vez por nivel y vela. El aviso sale en pantalla y queda anotado en la pestaña Alertas, con el símbolo, el nivel y el precio.</li>
+      <li>Cada grupo tiene su sonido en Preferencias → Sonidos.</li>
+      <li>El correo usa el SMTP de Preferencias. Para no llenar el buzón, manda un correo por nivel mientras la aplicación está abierta, y los toques seguidos dentro del minuto siguiente se juntan en uno.</li>
+      <li>Lo que ya tocaba al abrir el gráfico no suena. Solo avisa el gráfico principal.</li>
+    </ul>
+  </div>
 
   <div class="grupo grupo--mejora">
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Mejoras</h3>
@@ -671,6 +689,10 @@ footer{
     <ul>
       <li>El índigo de la marca pasa a un azul cobalto, con una fila en cian en el icono. Lo ves en el icono y el logotipo, en la pantalla de arranque y en las ventanas, y en los botones, las selecciones, los enlaces y el foco de la interfaz. Los colores de compra, venta e indicadores no cambian.</li>
       <li>La cuenta Simulado pasa a violeta, para que no se confunda con los botones azules: el aviso del panel de operativa, la etiqueta SIMULADO del gráfico y las entradas simuladas se ven ahora en violeta. REAL sigue en rojo y PAPER en naranja.</li>
+    </ul>
+    <h4>Indicadores, Cross-trading y Auto en el panel de operativa</h4>
+    <ul>
+      <li>Los botones Indicadores, Cross-trading y Auto están junto a «Contratos» en el panel de operativa de cada gráfico, mientras ese panel se ve (con T). Si el panel está oculto o no hay conexión, siguen en la cabecera de la leyenda, donde el botón de indicadores ahora dice «Añadir».</li>
     </ul>
     <h4>Botones activados más legibles</h4>
     <ul>
@@ -681,6 +703,8 @@ footer{
   <div class="grupo grupo--arreglo">
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"/></svg></span>Errores corregidos</h3>
     <ul>
+      <li>Los single prints del perfil de rango, en un rango vivo, se encogían cuando el precio volvía a pisarlos, y la zona perdía esa parte. Ahora se ponen grises desde el toque y terminan ahí.</li>
+      <li>Con varias ventanas abiertas, cambiar el cross-trading en una ventana no llegaba a las demás: seguían operando el contrato anterior aunque su botón se viera activado. Ahora se aplica en todas al momento.</li>
       <li>En Interactive Brokers, el «PnL cerrado» de la cuenta en el panel izquierdo se quedaba con el valor anterior al cerrarse una operación (por ejemplo, por un stop), aunque las comisiones sí se actualizaban. Ahora se actualiza al cerrar.</li>
     </ul>
   </div>
