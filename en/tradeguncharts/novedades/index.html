@@ -707,7 +707,7 @@ footer{
     <h2>2 December 2026</h2>
     <span class="version__sello">Latest release</span>
   </div>
-  <p class="version__numero">Version <span translate="no">2.10.0</span></p>
+  <p class="version__numero">Version <span translate="no">2.10.1</span></p>
 
   <div class="grupo grupo--nuevo">
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>New features</h3>
@@ -738,6 +738,11 @@ footer{
     <ul>
       <li>The Indicators, Cross-trading and Auto buttons sit next to «Contracts» in each chart's trading panel, while that panel is visible (with T). If the panel is hidden or there is no connection, they stay in the legend header, where the indicators button now says «Add».</li>
     </ul>
+    <h4>Cross-trading and preferences across windows</h4>
+    <ul>
+      <li>If you change cross-trading while a panel has an open position or orders, that panel keeps its contract and tells you; the change applies once it is flat with no orders.</li>
+      <li>Preferences you change in one window apply straight away in the other open windows.</li>
+    </ul>
     <h4>Easier-to-read active buttons</h4>
     <ul>
       <li>Buttons that stay pressed, such as "Order sending: ENABLED", turn a darker blue with a light border, and their white text is much easier to read.</li>
@@ -748,7 +753,7 @@ footer{
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Bugs fixed</h3>
     <ul>
       <li>Single prints in a range profile, on a live range, used to shrink when the price touched them again, and the area lost that part. Now they turn grey from the touch and end there.</li>
-      <li>With several windows open, changing cross-trading in one window did not reach the others: they kept trading the previous contract even though their button showed as active. Now it applies in all of them at once.</li>
+      <li>With several windows open, changing cross-trading in one window did not reach the others: they kept trading the previous contract even though their button showed as active. Now the other windows receive it and their buttons update straight away.</li>
       <li>On Interactive Brokers, the account's "Closed PnL" in the left panel kept its previous value when a trade was closed (for example, by a stop), even though commissions did update. It now updates on close.</li>
     </ul>
   </div>
