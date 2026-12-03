@@ -1162,7 +1162,7 @@ Menu → Reports and settings → Master report
 
 It is used to produce a listing that the other reports do not provide: *“the people admitted with their room and admission date, sorted by floor”*, *“the staff with expired training”* or *“the customers who have not come in the last year”*. It is not a free-form generator: there are **three sources** (the centre's customers, the Stays residents and the staff) and, for each one, a closed list of fields. You choose which ones you want and in what order, filter and sort; you never write queries or cross-reference data your own way. It is visible only to those who have the permission *Using the Master report* (by default, Management).
 
-**Which sources appear.** Each source appears only if your user can open the records of those people: *Customers* with the permission to view customers, *Residents* with the one to view stays (and with the Stays module), *Staff* with the one to view staff. Within a source, each field also requires the permission of the screen it comes from (diets, rates, debts, vouchers, consents, contract; and for customers, all contact details: phones, email, address and communications require *See phones and emails*, like their record): without it, the field appears with a **padlock** saying which permission is missing. Fields of a module that the centre does not have do not appear.
+**Which sources appear.** Each source appears only if your user can open the records of those people: *Customers* with the permission to view customers, *Residents* with the one to view stays (and with the Stays module; with its *zone*, that of their room), *Staff* with the one to view staff (with their *team*, the internal Incidents label). Within a source, each field also requires the permission of the screen it comes from (diets, rates, debts, vouchers, consents, contract; and for customers, all contact details: phones, email, address and communications require *See phones and emails*, like their record): without it, the field appears with a **padlock** saying which permission is missing. Fields of a module that the centre does not have do not appear.
 
 **The four steps.**
 
@@ -3371,7 +3371,11 @@ A room that has ever been occupied **is never deleted**: it is retired and stops
 
 **Reservations** (in *Stays → Rooms*, at the top, between *Rooms* and *Reservations*; seen by whoever handles admissions): who is going to be admitted and when, with their phone number. A reservation can **hold a place**: meanwhile nobody else can occupy it, and when that person is admitted the reservation is considered fulfilled. Those that should already have arrived are marked; a reservation is cancelled by saying why the person is not coming.
 
-**Absences**: if a person goes away for a few days (hospital, with family), it is recorded from their stay with the reason, the first day and, if known, the last. While they are away they are marked as such in the lists and do not count as a meal that day. When they return, press *Has returned*; an absence recorded by mistake is annulled. The **temporary stays** are those with an expected end: you can see which ones end within the next 30 days.
+**Absences**: if a person goes away for a few days (hospital, with family), it is recorded from their stay with the reason, the first day and, if known, the last. While they are away they are marked as such in the lists and, if they are away all day, they do not count as a meal that day (the Kitchen report handles this separately, see below). When they return, press *Has returned*; an absence recorded by mistake is annulled. A **leisure outing** (a meal with the family, a walk) can also carry the **time out** and the **time back** (the latter only if the last day away is already known), whether they **eat at the residence** —*not stated*, *yes* or *no*: what is not recorded is not assumed — and **who takes them out**, chosen from the resident's contact people or typed in by name.
+
+*[Captura] A leisure outing recorded with its times, the meal and who takes the resident out.*
+
+The **temporary stays** are those with an expected end: you can see which ones end within the next 30 days.
 
 ### Rates and figures of the care home
 
@@ -3381,7 +3385,17 @@ The **rates** are named monthly amounts (in *Administration › Stays*). Each st
 
 ### Stays reports
 
-In *Reports*, in its section **Stays**, for management and administration, on screen, in CSV and in PDF: **Invoicing** (what each resident owes for the month, with their rate prorated by days; only with the rates permission), **Admissions and discharges** (every admission, change of place, absence, return and discharge in the period, with its reason and who recorded it), **Occupancy** (month by month: places, average occupancy, admissions, discharges, turnover and average stay) and **Records** (per resident, the floor records expected in the period and those that were made, up to 62 days).
+In *Reports*, in its section **Stays**, for management and administration, on screen, in CSV and in PDF: **Invoicing** (what each resident owes for the month, with their rate prorated by days; only with the rates permission), **Admissions and discharges** (every admission, change of place, absence, return and discharge in the period, with its reason and who recorded it), **Occupancy** (month by month: places, average occupancy, admissions, discharges, turnover and average stay) and **Records** (per resident, the floor records expected and those that were made, up to 62 days), **Reference professionals** and the three daily ones, which open on the day you choose (tomorrow by default):
+
+- **Kitchen**: the residents of that day grouped by **zone** (the work location of their room), with their diet and note. Whoever *leaves or comes back that day* stays in their zone with the mark «Out 10:00 / Back 18:00» and whether they **eat here** (yes, no or *Not stated*, clearly visible: the kitchen does not guess). Whoever is away **all day** (the middle days of an absence, without times, or a transfer of several days) goes at the end, under «Away that day», with the reason. Anyone who can see diets can open it, even without access to the other reports.
+- **Outings of the day**: the *outings* (absences that leave or come back that day, with times, meal and who takes the resident out, with their relationship and phone) and the *medical* ones, which are the transfers (with companion and destination). Whoever neither leaves nor comes back that day (a holiday, a hospital stay) goes at the foot, under «Away that day».
+- **Incidents**: the Stays incidents of the period, with their status; anyone who can close them can open it.
+
+On screen there is no sideways scroll bar (long text wraps) and the resident's name opens their record; Excel and PDF carry every column. The old addresses of the Stays reports lead to *Reports*.
+
+*[Captura] Kitchen: by zone, with the diet; whoever leaves or comes back that day shows their time and *Not stated* if it is not known whether they eat; whoever is away that day, at the foot.*
+
+*[Captura] Outings of the day: leisure ones (with time, meal and companion) and medical ones (with destination and companion).*
 
 *[Captura] The Stays section of the scorecard: occupancy, revenue, incidents, floor records and more.*
 
@@ -3427,7 +3441,13 @@ In the record of the person staying, and in their customer record, **Contact peo
 
 The **key staff** are the people who know the resident best and whom the family turns to: their care assistant, their nurse, their psychologist. They are not the same as the contact people, who are their family. On the resident's record, **Add** lets you pick a professional of the centre from the list or, if it is someone from outside, type their name; the role (care assistant, nursing…) is optional. There can be several. It goes with the admission: in another admission it can be someone else. Removing someone does not delete them; who removed them and when is kept. It is changed by whoever handles admissions and seen by whoever sees stays.
 
-When typing the role, the ones already used in the centre are suggested, so as not to have «Physio» and «Physiotherapy» as if they were two different things. In the **agenda**, when booking an appointment for a resident, the professional field shows their reference professionals first with their role («Miguel · Doctor») and then the rest; any of them can be chosen. The report **Reference professionals** (Reports → Stays) lists, as of today, who looks after each resident and in what role, and also who has nobody assigned; it can be downloaded as CSV or PDF.
+When typing the role, the ones already used in the centre are suggested, so as not to have «Physio» and «Physiotherapy» as if they were two different things. In the **agenda**, when booking an appointment for a resident, the professional field shows their reference professionals first with their role («Miguel · Doctor») and then the rest; any of them can be chosen. The report **Reference professionals** (Reports → Stays) lists, as of today, who looks after each resident, in what role and on which shift, and also who has nobody assigned; it can be downloaded as CSV or PDF.
+
+**Shift.** Each reference professional can have their **shift** (those of Staff). If a resident's two reference professionals are on the same shift, or one has no shift, the record warns that a shift may be left without a reference professional; it is a warning and does not prevent saving.
+
+**When a professional leaves the centre.** When a professional is removed, or given an end date for their employment period, and they are the reference professional of residents, a warning appears («will leave on dd/mm: N residents in their care») with their list and a link to each record to reassign them. It does not prevent the removal. With a future end date they remain valid until that day; from the next day (or when disabled) they show as *no valid reference professional* on the record and the report does not count them as assigned. The reason for leaving is never shown.
+
+*[Captura] The warning when removing a reference professional: it lists their residents and does not prevent the removal.*
 
 ### Allergies
 

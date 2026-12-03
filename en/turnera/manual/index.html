@@ -2880,7 +2880,7 @@ footer{
     (the centre's customers, the Stays residents and the staff) and, for each one, a closed list of fields. You choose which ones you want and in what order, filter and sort; you never write queries or cross-reference data your own way. It is visible only to those who have the permission <em>Using the Master report</em> (by default, Management).
   </p>
   <p>
-    <strong>Which sources appear.</strong> Each source appears only if your user can open the records of those people: <em>Customers</em> with the permission to view customers, <em>Residents</em> with the one to view stays (and with the Stays module), <em>Staff</em> with the one to view staff. Within a source, each field also requires the permission of the screen it comes from (diets, rates, debts, vouchers, consents, contract; and for customers, all contact details: phones, email, address and communications require <em>See phones and emails</em>, like their record): without it, the field appears with a <strong>padlock</strong> saying which permission is missing. Fields of a module that the centre does not have do not appear.
+    <strong>Which sources appear.</strong> Each source appears only if your user can open the records of those people: <em>Customers</em> with the permission to view customers, <em>Residents</em> with the one to view stays (and with the Stays module; with its <em>zone</em>, that of their room), <em>Staff</em> with the one to view staff (with their <em>team</em>, the internal Incidents label). Within a source, each field also requires the permission of the screen it comes from (diets, rates, debts, vouchers, consents, contract; and for customers, all contact details: phones, email, address and communications require <em>See phones and emails</em>, like their record): without it, the field appears with a <strong>padlock</strong> saying which permission is missing. Fields of a module that the centre does not have do not appear.
   </p>
   <p>
     <strong>The four steps.</strong>
@@ -6071,7 +6071,17 @@ footer{
     <em>Reservations</em>; seen by whoever handles admissions): who is going to be admitted and when, with their phone number. A reservation can <strong>hold a place</strong>: meanwhile nobody else can occupy it, and when that person is admitted the reservation is considered fulfilled. Those that should already have arrived are marked; a reservation is cancelled by saying why the person is not coming.
   </p>
   <p>
-    <strong>Absences</strong>: if a person goes away for a few days (hospital, with family), it is recorded from their stay with the reason, the first day and, if known, the last. While they are away they are marked as such in the lists and do not count as a meal that day. When they return, press <em>Has returned</em>; an absence recorded by mistake is annulled. The <strong>temporary stays</strong> are those with an expected end: you can see which ones end within the next 30 days.
+    <strong>Absences</strong>: if a person goes away for a few days (hospital, with family), it is recorded from their stay with the reason, the first day and, if known, the last. While they are away they are marked as such in the lists and, if they are away all day, they do not count as a meal that day (the Kitchen report handles this separately, see below). When they return, press <em>Has returned</em>; an absence recorded by mistake is annulled. A <strong>leisure outing</strong> (a meal with the family, a walk) can also carry the <strong>time out</strong>
+    and the <strong>time back</strong> (the latter only if the last day away is already known), whether they <strong>eat at the residence</strong>
+    —<em>not stated</em>, <em>yes</em> or <em>no</em>: what is not recorded is not assumed — and
+    <strong>who takes them out</strong>, chosen from the resident's contact people or typed in by name.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-salida-con-horas.png" alt="The resident's record with an absence that has a time out and back, meal and companion" loading="lazy">
+    <figcaption>A leisure outing recorded with its times, the meal and who takes the resident out.</figcaption>
+  </figure>
+  <p>
+    The <strong>temporary stays</strong> are those with an expected end: you can see which ones end within the next 30 days.
   </p>
 
   <h3 id="estancias-tarifas">Rates and figures of the care home</h3>
@@ -6085,8 +6095,26 @@ footer{
 
   <h3 id="estancias-informes">Stays reports</h3>
   <p>
-    In <em>Reports</em>, in its section <strong>Stays</strong>, for management and administration, on screen, in CSV and in PDF: <strong>Invoicing</strong> (what each resident owes for the month, with their rate prorated by days; only with the rates permission), <strong>Admissions and discharges</strong> (every admission, change of place, absence, return and discharge in the period, with its reason and who recorded it), <strong>Occupancy</strong> (month by month: places, average occupancy, admissions, discharges, turnover and average stay) and <strong>Records</strong> (per resident, the floor records expected in the period and those that were made, up to 62 days).
+    In <em>Reports</em>, in its section <strong>Stays</strong>, for management and administration, on screen, in CSV and in PDF: <strong>Invoicing</strong> (what each resident owes for the month, with their rate prorated by days; only with the rates permission), <strong>Admissions and discharges</strong> (every admission, change of place, absence, return and discharge in the period, with its reason and who recorded it), <strong>Occupancy</strong> (month by month: places, average occupancy, admissions, discharges, turnover and average stay) and <strong>Records</strong> (per resident, the floor records expected and those that were made, up to 62 days), <strong>Reference professionals</strong> and the three daily ones, which open on the day you choose (tomorrow by default):
   </p>
+  <ul>
+    <li><strong>Kitchen</strong>: the residents of that day grouped by <strong>zone</strong> (the work location of their room), with their diet and note. Whoever <em>leaves or comes back that day</em> stays in their zone with the mark «Out 10:00 / Back 18:00» and whether they <strong>eat here</strong> (yes, no or <em>Not stated</em>, clearly visible: the kitchen does not guess). Whoever is away <strong>all day</strong> (the middle days of an absence, without times, or a transfer of several days) goes at the end, under «Away that day», with the reason. Anyone who can see diets can open it, even without access to the other reports.</li>
+    <li><strong>Outings of the day</strong>: the <em>outings</em> (absences that leave or come back that day, with times, meal and who takes the resident out, with their relationship and phone) and the <em>medical</em> ones, which are the transfers (with companion and destination). Whoever neither leaves nor comes back that day (a holiday, a hospital stay) goes at the foot, under «Away that day».</li>
+    <li><strong>Incidents</strong>: the Stays incidents of the period, with their status; anyone who can close them can open it.</li>
+  </ul>
+  <p>
+    On screen there is no sideways scroll bar (long text wraps) and the resident's name opens their record; Excel and PDF carry every column. The old addresses of the Stays reports lead to
+    <em>Reports</em>.
+  </p>
+
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-cocina.png" alt="The Kitchen report: residents by zone with their diet and note, the outing mark with its time and who eats here; below, whoever is away that day" loading="lazy">
+    <figcaption>Kitchen: by zone, with the diet; whoever leaves or comes back that day shows their time and <em>Not stated</em> if it is not known whether they eat; whoever is away that day, at the foot.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-salidas.png" alt="The Outings of the day report with leisure and medical outings" loading="lazy">
+    <figcaption>Outings of the day: leisure ones (with time, meal and companion) and medical ones (with destination and companion).</figcaption>
+  </figure>
 
   <figure>
     <img src="/turnera/manual/imagenes/en/93-estancias-cuadro.png" alt="The Stays section of the scorecard with its cards and traffic lights" loading="lazy">
@@ -6163,8 +6191,18 @@ footer{
     The <strong>key staff</strong> are the people who know the resident best and whom the family turns to: their care assistant, their nurse, their psychologist. They are not the same as the contact people, who are their family. On the resident's record, <strong>Add</strong> lets you pick a professional of the centre from the list or, if it is someone from outside, type their name; the role (care assistant, nursing…) is optional. There can be several. It goes with the admission: in another admission it can be someone else. Removing someone does not delete them; who removed them and when is kept. It is changed by whoever handles admissions and seen by whoever sees stays.
   </p>
   <p>
-    When typing the role, the ones already used in the centre are suggested, so as not to have «Physio» and «Physiotherapy» as if they were two different things. In the <strong>agenda</strong>, when booking an appointment for a resident, the professional field shows their reference professionals first with their role («Miguel · Doctor») and then the rest; any of them can be chosen. The report <strong>Reference professionals</strong> (Reports → Stays) lists, as of today, who looks after each resident and in what role, and also who has nobody assigned; it can be downloaded as CSV or PDF.
+    When typing the role, the ones already used in the centre are suggested, so as not to have «Physio» and «Physiotherapy» as if they were two different things. In the <strong>agenda</strong>, when booking an appointment for a resident, the professional field shows their reference professionals first with their role («Miguel · Doctor») and then the rest; any of them can be chosen. The report <strong>Reference professionals</strong> (Reports → Stays) lists, as of today, who looks after each resident, in what role and on which shift, and also who has nobody assigned; it can be downloaded as CSV or PDF.
   </p>
+  <p>
+    <strong>Shift.</strong> Each reference professional can have their <strong>shift</strong> (those of Staff). If a resident's two reference professionals are on the same shift, or one has no shift, the record warns that a shift may be left without a reference professional; it is a warning and does not prevent saving.
+  </p>
+  <p>
+    <strong>When a professional leaves the centre.</strong> When a professional is removed, or given an end date for their employment period, and they are the reference professional of residents, a warning appears («will leave on dd/mm: N residents in their care») with their list and a link to each record to reassign them. It does not prevent the removal. With a future end date they remain valid until that day; from the next day (or when disabled) they show as <em>no valid reference professional</em> on the record and the report does not count them as assigned. The reason for leaving is never shown.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-aviso-baja-referente.png" alt="When removing a professional, the warning with the residents they are the reference professional for" loading="lazy">
+    <figcaption>The warning when removing a reference professional: it lists their residents and does not prevent the removal.</figcaption>
+  </figure>
 
   <h3 id="estancias-alergias">Allergies</h3>
   <p>

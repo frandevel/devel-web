@@ -1162,7 +1162,7 @@ Menu → Relatórios e definições → Relatório mestre
 
 Serve para tirar uma listagem que os outros relatórios não dão: *«as pessoas internadas com o seu quarto e a sua data de admissão, ordenadas por piso»*, *«o pessoal com a formação caducada»* ou *«os clientes que não vieram no último ano»*. Não é um gerador livre: há **três fontes** (os clientes do centro, os residentes de Estadias e o pessoal) e, de cada uma, uma lista fechada de campos. O utilizador escolhe quais quer e por que ordem, filtra e ordena; nunca escreve consultas nem cruza dados à sua maneira. Só o vê quem tem a permissão *Usar o Relatório mestre* (de origem, a Direção).
 
-**Que fontes aparecem.** Cada fonte só aparece se o seu utilizador puder entrar nas fichas dessas pessoas: *Clientes* com a permissão de ver clientes, *Residentes* com a de ver estadias (e com o módulo de Estadias), *Pessoal* com a de ver pessoal. Dentro de uma fonte, cada campo pede ainda a permissão do ecrã de onde vem (dietas, tarifas, dívidas, pacotes de sessões, consentimentos, contrato; e nos clientes, todos os contactos: telefones, email, morada e comunicações pedem *Ver telefones e emails*, como a sua ficha): sem ela, o campo aparece com um **cadeado** que diz que permissão falta. Os campos de um módulo que o centro não tem não aparecem.
+**Que fontes aparecem.** Cada fonte só aparece se o seu utilizador puder entrar nas fichas dessas pessoas: *Clientes* com a permissão de ver clientes, *Residentes* com a de ver estadias (e com o módulo de Estadias; com a sua *zona*, a do seu quarto), *Pessoal* com a de ver pessoal (com a sua *equipa*, a etiqueta interna de Incidentes). Dentro de uma fonte, cada campo pede ainda a permissão do ecrã de onde vem (dietas, tarifas, dívidas, pacotes, consentimentos, contrato; e nos clientes, todo o contacto: telefones, email, morada e comunicações pedem *Ver telefones e emails*, como a sua ficha): sem ela, o campo aparece com um **cadeado** que diz que permissão falta. Os campos de um módulo que o centro não tem não aparecem.
 
 **Os quatro passos.**
 
@@ -3371,7 +3371,11 @@ Um quarto que já tenha sido ocupado alguma vez **não se apaga**: é retirado e
 
 **Reservas** (em *Estadias → Quartos*, em cima, entre *Quartos* e *Reservas*; vê-as quem faz admissões): quem vai dar entrada e quando, com o seu telefone. Uma reserva pode **guardar um lugar**: entretanto ninguém mais o pode ocupar, e ao admitir essa pessoa a reserva dá-se por cumprida. As que já deviam ter chegado ficam assinaladas; uma reserva cancela-se dizendo porque a pessoa não vem.
 
-**Ausências**: se uma pessoa se ausenta uns dias (hospital, com a família), regista-se a partir da sua estadia com o motivo, o primeiro dia e, se se souber, o último. Enquanto está fora aparece assinalada como tal nas listas e não conta como refeição desse dia. Ao regressar, clica-se em *Regressou*; uma ausência registada por engano anula-se. As **estadias temporárias** são as que têm um fim previsto: vê-se quais terminam nos próximos 30 dias.
+**Ausências**: se uma pessoa sai uns dias (hospital, com a família), regista-se a partir da sua estadia com o motivo, o primeiro dia e, se se souber, o último. Enquanto está fora aparece assinalada nas listas e, se estiver fora o dia todo, não conta como refeição nesse dia (o relatório de Cozinha trata isto à parte, ver abaixo). Ao regressar, carrega-se em *Regressou*; uma ausência registada por engano anula-se. Uma **saída de lazer** (almoçar com a família, um passeio) pode levar ainda a **hora de saída** e o **de regresso** (esta, só se já se souber o último dia fora), se **come na residência** —*sem indicar*, *sim* ou *não*: o que não se regista não se dá por certo — e **quem o leva**, escolhido entre as pessoas de contacto do residente ou escrito com o nome.
+
+*[Captura] Uma saída de lazer registada com as horas, a refeição e quem leva o residente.*
+
+As **estadias temporárias** são as que têm um fim previsto: vê-se quais terminam nos próximos 30 dias.
 
 ### Tarifas e números da residência
 
@@ -3381,7 +3385,17 @@ As **tarifas** são valores mensais com nome (em *Administração › Estadias*)
 
 ### Relatórios de estadias
 
-Em *Relatórios*, na sua secção **Estadias**, para a direção e a administração, no ecrã, em CSV e em PDF: **Faturação** (o que corresponde a cada residente no mês, com a sua tarifa proporcional aos dias; só com a permissão de tarifas), **Admissões e saídas** (cada admissão, mudança de cama, ausência, regresso e saída do período, com o seu motivo e quem a registou), **Ocupação** (mês a mês: camas, ocupação média, admissões, saídas, rotação e estadia média) e **Registos** (por residente, os registos de piso esperados e os que se fizeram, até 62 dias).
+Em *Relatórios*, na sua secção **Estadias**, para a direção e a administração, no ecrã, em CSV e em PDF: **Faturação** (o que corresponde a cada residente no mês, com a sua tarifa proporcional aos dias; só com a permissão de tarifas), **Admissões e saídas** (cada admissão, mudança de cama, ausência, regresso e saída do período, com o seu motivo e quem a registou), **Ocupação** (mês a mês: camas, ocupação média, admissões, saídas, rotação e estadia média) e **Registos** (por residente, os registos de piso esperados e os feitos, até 62 dias), **Profissionais de referência** e os três de cada dia, que abrem no dia escolhido (por defeito, amanhã):
+
+- **Cozinha**: os residentes desse dia agrupados por **zona** (o local de trabalho do seu quarto), com a dieta e a nota. Quem *sai ou regressa nesse dia* fica na sua zona com a marca «Sai 10:00 / Regressa 18:00» e se **come cá** (sim, não ou *Sem indicar*, bem visível: a cozinha não adivinha). Quem está fora **o dia todo** (dias intermédios de uma ausência, sem horas, ou uma deslocação de vários dias) fica no fim, em «Fora nesse dia», com o motivo. Abre-o quem vê as dietas, mesmo sem ver os restantes relatórios.
+- **Saídas do dia**: as *saídas* (ausências que saem ou regressam nesse dia, com horas, refeição e quem leva o residente, com o parentesco e o telefone) e as *médicas*, que são as deslocações (com acompanhante e destino). Quem nem sai nem regressa nesse dia (umas férias, um internamento) fica no fundo, em «Fora nesse dia».
+- **Ocorrências**: os incidentes de Estadias do período, com o seu estado; abre-o quem os pode fechar.
+
+No ecrã não há barra de deslocamento lateral (o texto longo passa para a linha seguinte) e o nome do residente abre a sua ficha; o Excel e o PDF levam todas as colunas. Os endereços antigos dos relatórios de Estadias levam a *Relatórios*.
+
+*[Captura] Cozinha: por zona, com a dieta; quem sai ou regressa nesse dia leva a hora e *Sem indicar* se não se sabe se come; quem está fora nesse dia, no fundo.*
+
+*[Captura] Saídas do dia: as de lazer (com hora, refeição e acompanhante) e as médicas (com destino e acompanhante).*
 
 *[Captura] A secção Estadias do painel de indicadores: ocupação, faturação, ocorrências, registos de piso e mais.*
 
@@ -3427,7 +3441,13 @@ Na ficha da pessoa alojada, e na sua ficha de cliente, **Pessoas de contacto** g
 
 O **pessoal de referência** é quem melhor conhece a pessoa alojada e a quem a família recorre: a sua auxiliar, a sua enfermeira, a sua psicóloga. Não é o mesmo que as pessoas de contacto, que são da família. Na ficha da pessoa, **Adicionar** permite escolher uma profissional do centro na lista ou, se for alguém de fora, escrever o nome; a função (auxiliar, enfermagem…) é opcional. Pode haver várias. Vai com a admissão: noutra admissão pode ser outra pessoa. Retirar alguém não o apaga, fica registado quem o retirou e quando. Altera-o quem faz admissões e vê-o quem vê as estadias.
 
-Ao escrever o papel propõem-se os que já se usaram no centro, para não ter «Fisio» e «Fisioterapia» como se fossem duas coisas. Na **agenda**, ao marcar uma consulta a um residente, no campo do profissional aparecem primeiro os seus profissionais de referência com o seu papel («Miguel · Médico») e depois os restantes; pode escolher-se qualquer um. O relatório **Profissionais de referência** (Relatórios → Estadias) lista, à data de hoje, quem atende cada residente e com que papel, e também quem não tem ninguém atribuído; descarrega-se em CSV ou PDF.
+Ao escrever o papel propõem-se os que já se usaram no centro, para não ter «Fisio» e «Fisioterapia» como se fossem duas coisas. Na **agenda**, ao marcar uma consulta a um residente, no campo do profissional aparecem primeiro os seus profissionais de referência com o seu papel («Miguel · Médico») e depois os restantes; pode escolher-se qualquer um. O relatório **Profissionais de referência** (Relatórios → Estadias) lista, à data de hoje, quem atende cada residente, com que papel e em que turno, e também quem não tem ninguém atribuído; descarrega-se em CSV ou PDF.
+
+**Turno.** Cada profissional de referência pode ter o seu **turno** (os de Pessoal). Se os dois profissionais de referência de um residente ficam no mesmo turno, ou algum sem turno, a ficha avisa que um turno pode ficar sem profissional de referência; é um aviso, não impede guardar.
+
+**Quando um profissional deixa o centro.** Ao dar baixa a um profissional, ou ao pôr data de fim ao seu período de alta, se for profissional de referência de residentes aparece um aviso («sai a dd/mm: N residentes a seu cargo») com a lista e uma ligação a cada ficha para os reatribuir. Não impede a baixa. Com data de fim futura continua válido até esse dia; a partir do dia seguinte (ou ao desativá-lo) passa a ver-se como *sem profissional de referência válido* na ficha e o relatório não o conta como atribuído. O motivo da baixa nunca é mostrado.
+
+*[Captura] O aviso ao dar baixa a um profissional de referência: lista os seus residentes e não impede a baixa.*
 
 ### Alergias
 

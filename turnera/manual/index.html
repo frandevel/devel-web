@@ -3724,7 +3724,7 @@ footer{
   <p>
     <strong>Qué fuentes salen.</strong> Cada fuente sale sólo si su usuario puede entrar en las fichas de esas
     personas: <em>Clientes</em> con el permiso de ver clientes, <em>Residentes</em> con el de ver estancias (y con el
-    módulo de Estancias), <em>Personal</em> con el de ver personal. Dentro de una fuente, cada campo pide además el
+    módulo de Estancias; con su <em>zona</em>, la de su habitación), <em>Personal</em> con el de ver personal (con su <em>equipo</em>, la etiqueta interna de Incidencias). Dentro de una fuente, cada campo pide además el
     permiso de la pantalla de donde sale (dietas, tarifas, deudas, bonos, consentimientos, contrato; y en los clientes, todo el contacto: teléfonos, correo, dirección y comunicaciones piden <em>Ver teléfonos y correos</em>, como su ficha): sin él, el
     campo sale con un <strong>candado</strong> que dice qué permiso falta. Los campos de un módulo que el centro no
     tiene no salen.
@@ -7836,8 +7836,18 @@ footer{
   </p>
   <p>
     <strong>Ausencias</strong>: si una persona se va unos días (hospital, con la familia), se apunta desde su estancia con
-    el motivo, el primer día y, si se sabe, el último. Mientras está fuera sale marcada como tal en las listas y no cuenta
-    como comida de ese día. Al volver se pulsa <em>Ha vuelto</em>; una ausencia apuntada por error se anula.
+    el motivo, el primer día y, si se sabe, el último. Mientras está fuera sale marcada como tal en las listas y, si lo está todo el día, no cuenta
+    como comida de ese día (el informe de Cocina lo trata aparte, véase más abajo). Al volver se pulsa <em>Ha vuelto</em>; una ausencia apuntada por error se anula.
+    Una <strong>salida de ocio</strong> (comer con la familia, un paseo) puede llevar además la <strong>hora de salida</strong>
+    y la <strong>de vuelta</strong> (esta, solo si ya se sabe el último día fuera), si <strong>come en la residencia</strong>
+    —<em>sin indicar</em>, <em>sí</em> o <em>no</em>: lo que no se apunta no se da por supuesto— y
+    <strong>quién se lo lleva</strong>, que se elige de las personas de contacto del residente o se escribe con su nombre.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-salida-con-horas.png" alt="La ficha del residente con una ausencia que lleva hora de salida y de vuelta, comida y acompañante" loading="lazy">
+    <figcaption>Una salida de ocio apuntada con sus horas, la comida y quién se lleva al residente.</figcaption>
+  </figure>
+  <p>
     Las <strong>estancias temporales</strong> son las que tienen un final previsto: se ve cuáles terminan en los
     próximos 30 días.
   </p>
@@ -7864,8 +7874,33 @@ footer{
     días; solo con el permiso de tarifas), <strong>Ingresos y salidas</strong> (cada ingreso, cambio de plaza, ausencia,
     vuelta y salida del periodo, con su motivo y quién lo apuntó), <strong>Ocupación</strong> (mes a mes: plazas,
     ocupación media, ingresos, salidas, rotación y estancia media) y <strong>Registros</strong> (por residente, los
-    registros de planta esperados y los que se hicieron, hasta 62 días).
+    registros de planta esperados y los que se hicieron, hasta 62 días), <strong>Profesionales de referencia</strong> y
+    los tres de cada día, que se abren con el día que se elija (por defecto, mañana):
   </p>
+  <ul>
+    <li><strong>Cocina</strong>: los residentes de ese día agrupados por <strong>zona</strong> (la ubicación de trabajo de su
+      habitación), con su dieta y su nota. Quien <em>sale o vuelve ese día</em> sigue en su zona con la marca
+      «Sale 10:00 / Vuelve 18:00» y si <strong>come aquí</strong> (sí, no o <em>Sin indicar</em>, bien visible: cocina no
+      adivina). Quien está fuera <strong>todo el día</strong> (días intermedios de una ausencia, sin horas, o un traslado de
+      varios días) va al final, en «Fuera ese día», con el motivo. Lo abre quien ve las dietas, aunque no vea el
+      resto de informes.</li>
+    <li><strong>Salidas del día</strong>: las <em>salidas</em> (ausencias que salen o vuelven ese día, con horas, comida y quién se lleva al residente, con su parentesco y teléfono) y las <em>médicas</em>, que son los traslados (con acompañante y destino). Quien ni sale ni vuelve ese día (unas vacaciones, un ingreso en el hospital) va al pie, en «Fuera ese día».</li>
+    <li><strong>Incidencias</strong>: las de Estancias del periodo, con su estado; lo abre quien puede cerrarlas.</li>
+  </ul>
+  <p>
+    En pantalla no hay barra de desplazamiento lateral (el texto largo baja de línea) y el nombre del residente lleva a su
+    ficha; el Excel y el PDF llevan todas las columnas. Las rutas antiguas de los informes de Estancias llevan a
+    <em>Informes</em>.
+  </p>
+
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-cocina.png" alt="El informe Cocina: residentes por zona con su dieta y nota, la marca de salida con hora y quién come aquí; abajo, quien está fuera ese día" loading="lazy">
+    <figcaption>Cocina: por zona, con la dieta; quien sale o vuelve ese día lleva su hora y <em>Sin indicar</em> si no se sabe si come; quien está fuera ese día, al pie.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-salidas.png" alt="El informe Salidas del día con las de ocio y las médicas" loading="lazy">
+    <figcaption>Salidas del día: las de ocio (con hora, comida y acompañante) y las médicas (con destino y acompañante).</figcaption>
+  </figure>
 
   <figure>
     <img src="/turnera/manual/imagenes/93-estancias-cuadro.png" alt="La sección Estancias del cuadro de mando con sus fichas y semáforos" loading="lazy">
@@ -7984,9 +8019,25 @@ footer{
     si fueran dos cosas. En la <strong>agenda</strong>, al dar una cita a una persona alojada, en el campo del
     profesional salen primero sus profesionales de referencia con su papel («Miguel · Médico») y después el resto; se
     puede elegir cualquiera. El informe <strong>Profesionales de referencia</strong> (Informes → Estancias) lista, a día
-    de hoy, quién atiende a cada residente y con qué papel, y también a quien no tiene a nadie asignado; se descarga en
+    de hoy, quién atiende a cada residente, con qué papel y en qué turno, y también a quien no tiene a nadie asignado; se descarga en
     CSV o PDF.
   </p>
+  <p>
+    <strong>Turno.</strong> Cada referente puede llevar su <strong>turno</strong> (los de Personal). Si los dos referentes
+    de un residente quedan en el mismo turno, o alguno sin turno, la ficha avisa de que puede quedar un turno sin
+    referente; es un aviso, no impide guardar.
+  </p>
+  <p>
+    <strong>Cuando un profesional deja el centro.</strong> Al dar de baja a un profesional, o al ponerle fecha de fin a su
+    periodo de alta, si es referente de residentes sale un aviso («causará baja el dd/mm: N residentes a su cargo») con
+    su lista y un enlace a cada ficha para reasignarlos. No impide la baja. Con fecha de fin futura sigue valiendo hasta
+    ese día; desde el día siguiente (o al deshabilitarlo) pasa a verse como <em>sin referente válido</em> en la ficha y el
+    informe no lo cuenta como asignado. El motivo de la baja no se muestra nunca.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-aviso-baja-referente.png" alt="Al dar de baja a un profesional, el aviso con los residentes de los que es referente" loading="lazy">
+    <figcaption>El aviso al dar de baja a un referente: lista a sus residentes y no impide la baja.</figcaption>
+  </figure>
 
   <h3 id="estancias-alergias">Alergias</h3>
   <p>

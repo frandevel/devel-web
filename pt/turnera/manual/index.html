@@ -3159,7 +3159,7 @@ footer{
     (os clientes do centro, os residentes de Estadias e o pessoal) e, de cada uma, uma lista fechada de campos. O utilizador escolhe quais quer e por que ordem, filtra e ordena; nunca escreve consultas nem cruza dados à sua maneira. Só o vê quem tem a permissão <em>Usar o Relatório mestre</em> (de origem, a Direção).
   </p>
   <p>
-    <strong>Que fontes aparecem.</strong> Cada fonte só aparece se o seu utilizador puder entrar nas fichas dessas pessoas: <em>Clientes</em> com a permissão de ver clientes, <em>Residentes</em> com a de ver estadias (e com o módulo de Estadias), <em>Pessoal</em> com a de ver pessoal. Dentro de uma fonte, cada campo pede ainda a permissão do ecrã de onde vem (dietas, tarifas, dívidas, pacotes de sessões, consentimentos, contrato; e nos clientes, todos os contactos: telefones, email, morada e comunicações pedem <em>Ver telefones e emails</em>, como a sua ficha): sem ela, o campo aparece com um <strong>cadeado</strong> que diz que permissão falta. Os campos de um módulo que o centro não tem não aparecem.
+    <strong>Que fontes aparecem.</strong> Cada fonte só aparece se o seu utilizador puder entrar nas fichas dessas pessoas: <em>Clientes</em> com a permissão de ver clientes, <em>Residentes</em> com a de ver estadias (e com o módulo de Estadias; com a sua <em>zona</em>, a do seu quarto), <em>Pessoal</em> com a de ver pessoal (com a sua <em>equipa</em>, a etiqueta interna de Incidentes). Dentro de uma fonte, cada campo pede ainda a permissão do ecrã de onde vem (dietas, tarifas, dívidas, pacotes, consentimentos, contrato; e nos clientes, todo o contacto: telefones, email, morada e comunicações pedem <em>Ver telefones e emails</em>, como a sua ficha): sem ela, o campo aparece com um <strong>cadeado</strong> que diz que permissão falta. Os campos de um módulo que o centro não tem não aparecem.
   </p>
   <p>
     <strong>Os quatro passos.</strong>
@@ -6663,7 +6663,17 @@ footer{
     <em>Reservas</em>; vê-as quem faz admissões): quem vai dar entrada e quando, com o seu telefone. Uma reserva pode <strong>guardar um lugar</strong>: entretanto ninguém mais o pode ocupar, e ao admitir essa pessoa a reserva dá-se por cumprida. As que já deviam ter chegado ficam assinaladas; uma reserva cancela-se dizendo porque a pessoa não vem.
   </p>
   <p>
-    <strong>Ausências</strong>: se uma pessoa se ausenta uns dias (hospital, com a família), regista-se a partir da sua estadia com o motivo, o primeiro dia e, se se souber, o último. Enquanto está fora aparece assinalada como tal nas listas e não conta como refeição desse dia. Ao regressar, clica-se em <em>Regressou</em>; uma ausência registada por engano anula-se. As <strong>estadias temporárias</strong> são as que têm um fim previsto: vê-se quais terminam nos próximos 30 dias.
+    <strong>Ausências</strong>: se uma pessoa sai uns dias (hospital, com a família), regista-se a partir da sua estadia com o motivo, o primeiro dia e, se se souber, o último. Enquanto está fora aparece assinalada nas listas e, se estiver fora o dia todo, não conta como refeição nesse dia (o relatório de Cozinha trata isto à parte, ver abaixo). Ao regressar, carrega-se em <em>Regressou</em>; uma ausência registada por engano anula-se. Uma <strong>saída de lazer</strong> (almoçar com a família, um passeio) pode levar ainda a <strong>hora de saída</strong>
+    e o <strong>de regresso</strong> (esta, só se já se souber o último dia fora), se <strong>come na residência</strong>
+    —<em>sem indicar</em>, <em>sim</em> ou <em>não</em>: o que não se regista não se dá por certo — e
+    <strong>quem o leva</strong>, escolhido entre as pessoas de contacto do residente ou escrito com o nome.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-salida-con-horas.png" alt="A ficha do residente com uma ausência com hora de saída e de regresso, refeição e acompanhante" loading="lazy">
+    <figcaption>Uma saída de lazer registada com as horas, a refeição e quem leva o residente.</figcaption>
+  </figure>
+  <p>
+    As <strong>estadias temporárias</strong> são as que têm um fim previsto: vê-se quais terminam nos próximos 30 dias.
   </p>
 
   <h3 id="estancias-tarifas">Tarifas e números da residência</h3>
@@ -6677,8 +6687,26 @@ footer{
 
   <h3 id="estancias-informes">Relatórios de estadias</h3>
   <p>
-    Em <em>Relatórios</em>, na sua secção <strong>Estadias</strong>, para a direção e a administração, no ecrã, em CSV e em PDF: <strong>Faturação</strong> (o que corresponde a cada residente no mês, com a sua tarifa proporcional aos dias; só com a permissão de tarifas), <strong>Admissões e saídas</strong> (cada admissão, mudança de cama, ausência, regresso e saída do período, com o seu motivo e quem a registou), <strong>Ocupação</strong> (mês a mês: camas, ocupação média, admissões, saídas, rotação e estadia média) e <strong>Registos</strong> (por residente, os registos de piso esperados e os que se fizeram, até 62 dias).
+    Em <em>Relatórios</em>, na sua secção <strong>Estadias</strong>, para a direção e a administração, no ecrã, em CSV e em PDF: <strong>Faturação</strong> (o que corresponde a cada residente no mês, com a sua tarifa proporcional aos dias; só com a permissão de tarifas), <strong>Admissões e saídas</strong> (cada admissão, mudança de cama, ausência, regresso e saída do período, com o seu motivo e quem a registou), <strong>Ocupação</strong> (mês a mês: camas, ocupação média, admissões, saídas, rotação e estadia média) e <strong>Registos</strong> (por residente, os registos de piso esperados e os feitos, até 62 dias), <strong>Profissionais de referência</strong> e os três de cada dia, que abrem no dia escolhido (por defeito, amanhã):
   </p>
+  <ul>
+    <li><strong>Cozinha</strong>: os residentes desse dia agrupados por <strong>zona</strong> (o local de trabalho do seu quarto), com a dieta e a nota. Quem <em>sai ou regressa nesse dia</em> fica na sua zona com a marca «Sai 10:00 / Regressa 18:00» e se <strong>come cá</strong> (sim, não ou <em>Sem indicar</em>, bem visível: a cozinha não adivinha). Quem está fora <strong>o dia todo</strong> (dias intermédios de uma ausência, sem horas, ou uma deslocação de vários dias) fica no fim, em «Fora nesse dia», com o motivo. Abre-o quem vê as dietas, mesmo sem ver os restantes relatórios.</li>
+    <li><strong>Saídas do dia</strong>: as <em>saídas</em> (ausências que saem ou regressam nesse dia, com horas, refeição e quem leva o residente, com o parentesco e o telefone) e as <em>médicas</em>, que são as deslocações (com acompanhante e destino). Quem nem sai nem regressa nesse dia (umas férias, um internamento) fica no fundo, em «Fora nesse dia».</li>
+    <li><strong>Ocorrências</strong>: os incidentes de Estadias do período, com o seu estado; abre-o quem os pode fechar.</li>
+  </ul>
+  <p>
+    No ecrã não há barra de deslocamento lateral (o texto longo passa para a linha seguinte) e o nome do residente abre a sua ficha; o Excel e o PDF levam todas as colunas. Os endereços antigos dos relatórios de Estadias levam a
+    <em>Relatórios</em>.
+  </p>
+
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-cocina.png" alt="O relatório Cozinha: residentes por zona com dieta e nota, a marca de saída com hora e quem come cá; em baixo, quem está fora nesse dia" loading="lazy">
+    <figcaption>Cozinha: por zona, com a dieta; quem sai ou regressa nesse dia leva a hora e <em>Sem indicar</em> se não se sabe se come; quem está fora nesse dia, no fundo.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-salidas.png" alt="O relatório Saídas do dia com as de lazer e as médicas" loading="lazy">
+    <figcaption>Saídas do dia: as de lazer (com hora, refeição e acompanhante) e as médicas (com destino e acompanhante).</figcaption>
+  </figure>
 
   <figure>
     <img src="/turnera/manual/imagenes/en/93-estancias-cuadro.png" alt="A secção Estadias do painel de indicadores com as suas fichas e semáforos" loading="lazy">
@@ -6755,8 +6783,18 @@ footer{
     O <strong>pessoal de referência</strong> é quem melhor conhece a pessoa alojada e a quem a família recorre: a sua auxiliar, a sua enfermeira, a sua psicóloga. Não é o mesmo que as pessoas de contacto, que são da família. Na ficha da pessoa, <strong>Adicionar</strong> permite escolher uma profissional do centro na lista ou, se for alguém de fora, escrever o nome; a função (auxiliar, enfermagem…) é opcional. Pode haver várias. Vai com a admissão: noutra admissão pode ser outra pessoa. Retirar alguém não o apaga, fica registado quem o retirou e quando. Altera-o quem faz admissões e vê-o quem vê as estadias.
   </p>
   <p>
-    Ao escrever o papel propõem-se os que já se usaram no centro, para não ter «Fisio» e «Fisioterapia» como se fossem duas coisas. Na <strong>agenda</strong>, ao marcar uma consulta a um residente, no campo do profissional aparecem primeiro os seus profissionais de referência com o seu papel («Miguel · Médico») e depois os restantes; pode escolher-se qualquer um. O relatório <strong>Profissionais de referência</strong> (Relatórios → Estadias) lista, à data de hoje, quem atende cada residente e com que papel, e também quem não tem ninguém atribuído; descarrega-se em CSV ou PDF.
+    Ao escrever o papel propõem-se os que já se usaram no centro, para não ter «Fisio» e «Fisioterapia» como se fossem duas coisas. Na <strong>agenda</strong>, ao marcar uma consulta a um residente, no campo do profissional aparecem primeiro os seus profissionais de referência com o seu papel («Miguel · Médico») e depois os restantes; pode escolher-se qualquer um. O relatório <strong>Profissionais de referência</strong> (Relatórios → Estadias) lista, à data de hoje, quem atende cada residente, com que papel e em que turno, e também quem não tem ninguém atribuído; descarrega-se em CSV ou PDF.
   </p>
+  <p>
+    <strong>Turno.</strong> Cada profissional de referência pode ter o seu <strong>turno</strong> (os de Pessoal). Se os dois profissionais de referência de um residente ficam no mesmo turno, ou algum sem turno, a ficha avisa que um turno pode ficar sem profissional de referência; é um aviso, não impede guardar.
+  </p>
+  <p>
+    <strong>Quando um profissional deixa o centro.</strong> Ao dar baixa a um profissional, ou ao pôr data de fim ao seu período de alta, se for profissional de referência de residentes aparece um aviso («sai a dd/mm: N residentes a seu cargo») com a lista e uma ligação a cada ficha para os reatribuir. Não impede a baixa. Com data de fim futura continua válido até esse dia; a partir do dia seguinte (ou ao desativá-lo) passa a ver-se como <em>sem profissional de referência válido</em> na ficha e o relatório não o conta como atribuído. O motivo da baixa nunca é mostrado.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-aviso-baja-referente.png" alt="Ao dar baixa a um profissional, o aviso com os residentes de quem é profissional de referência" loading="lazy">
+    <figcaption>O aviso ao dar baixa a um profissional de referência: lista os seus residentes e não impede a baixa.</figcaption>
+  </figure>
 
   <h3 id="estancias-alergias">Alergias</h3>
   <p>

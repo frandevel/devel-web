@@ -2883,7 +2883,7 @@ footer{
     (die Kunden des Betriebs, die Bewohner der Aufenthalte und das Personal) und für jede eine geschlossene Liste von Feldern. Sie wählen, welche Felder Sie möchten und in welcher Reihenfolge, filtern und sortieren; Sie schreiben nie Abfragen und verknüpfen auch keine Daten nach eigenem Gutdünken. Sichtbar ist er nur für Personen mit der Berechtigung <em>Den Master-Bericht verwenden</em> (ab Werk die Leitung).
   </p>
   <p>
-    <strong>Welche Quellen erscheinen.</strong> Jede Quelle erscheint nur, wenn Ihr Benutzer die Karteien dieser Personen öffnen darf: <em>Kunden</em> mit der Berechtigung, Kunden einzusehen, <em>Bewohner</em> mit der, Aufenthalte einzusehen (und mit dem Modul Aufenthalte), <em>Personal</em> mit der, Personal einzusehen. Innerhalb einer Quelle verlangt jedes Feld zusätzlich die Berechtigung des Bildschirms, aus dem es stammt (Diäten, Tarife, Schulden, Gutscheine, Einwilligungen, Vertrag; und bei Kunden alle Kontaktdaten: Telefone, E-Mail, Adresse und Mitteilungen erfordern <em>Telefonnummern und E-Mails sehen</em>, wie ihre Kartei): ohne sie erscheint das Feld mit einem <strong>Schloss</strong> das angibt, welche Berechtigung fehlt. Felder eines Moduls, das der Betrieb nicht hat, erscheinen nicht.
+    <strong>Welche Quellen erscheinen.</strong> Jede Quelle erscheint nur, wenn Ihr Benutzer die Karteien dieser Personen öffnen darf: <em>Kunden</em> mit der Berechtigung, Kunden einzusehen, <em>Bewohner</em> mit der Berechtigung, Aufenthalte zu sehen (und mit dem Modul Aufenthalte; mit ihrem <em>Bereich</em>, dem ihres Zimmers), <em>Personal</em> mit der Berechtigung, Personal zu sehen (mit seinem <em>Team</em>, der internen Kennzeichnung für Vorfälle). Innerhalb einer Quelle verlangt jedes Feld zusätzlich die Berechtigung der Ansicht, aus der es stammt (Diäten, Tarife, Schulden, Gutscheine, Einwilligungen, Vertrag; und bei Kunden alle Kontaktdaten: Telefone, E-Mail, Adresse und Kommunikation verlangen <em>Telefonnummern und E-Mails sehen</em>, wie ihre Kartei): ohne sie erscheint das Feld mit einem <strong>Schloss</strong> das angibt, welche Berechtigung fehlt. Felder eines Moduls, das der Betrieb nicht hat, erscheinen nicht.
   </p>
   <p>
     <strong>Die vier Schritte.</strong>
@@ -6076,7 +6076,17 @@ footer{
     <em>Reservierungen</em>; sichtbar für alle, die Aufnahmen machen): wer wann aufgenommen wird, mit Telefonnummer. Eine Reservierung kann <strong>einen Platz freihalten</strong>: Solange kann niemand sonst ihn belegen, und wenn die Person aufgenommen wird, gilt die Reservierung als erfüllt. Die, die schon hätten ankommen sollen, werden markiert; eine Reservierung wird storniert, indem man angibt, warum die Person nicht kommt.
   </p>
   <p>
-    <strong>Abwesenheiten</strong>: Wenn eine Person für einige Tage weg ist (Krankenhaus, bei der Familie), wird das im Aufenthalt mit Grund, erstem Tag und, falls bekannt, letztem Tag erfasst. Solange sie weg ist, ist sie in den Listen entsprechend markiert und zählt an diesem Tag nicht als Mahlzeit. Bei der Rückkehr klicken Sie auf <em>Ist zurück</em>; eine versehentlich erfasste Abwesenheit wird storniert. Die <strong>befristeten Aufenthalte</strong> sind die mit voraussichtlichem Ende: Man sieht, welche in den nächsten 30 Tagen enden.
+    <strong>Abwesenheiten</strong>: Geht eine Person für ein paar Tage weg (Krankenhaus, zur Familie), wird das in ihrem Aufenthalt mit dem Grund, dem ersten Tag und, falls bekannt, dem letzten eingetragen. Solange sie weg ist, ist sie in den Listen so markiert und zählt, wenn sie den ganzen Tag weg ist, an diesem Tag nicht als Mahlzeit (der Küchenbericht behandelt das gesondert, siehe unten). Bei der Rückkehr drückt man <em>Ist zurück</em>; eine versehentlich eingetragene Abwesenheit wird storniert. Ein <strong>Freizeitausflug</strong> (Essen mit der Familie, ein Spaziergang) kann zusätzlich die <strong>Abgangszeit</strong>
+    und die <strong>Rückkehrzeit</strong> (diese nur, wenn der letzte Tag der Abwesenheit schon bekannt ist), ob der Bewohner <strong>in der Einrichtung isst</strong>
+    —<em>nicht angegeben</em>, <em>ja</em> oder <em>nein</em>: Was nicht eingetragen ist, wird nicht angenommen — und
+    <strong>wer ihn abholt</strong>enthalten, ausgewählt aus den Kontaktpersonen des Bewohners oder mit Namen eingetragen.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-salida-con-horas.png" alt="Die Akte des Bewohners mit einer Abwesenheit mit Abgangs- und Rückkehrzeit, Mahlzeit und Begleitung" loading="lazy">
+    <figcaption>Ein Freizeitausflug mit Uhrzeiten, Mahlzeit und der Person, die den Bewohner abholt.</figcaption>
+  </figure>
+  <p>
+    Die <strong>befristeten Aufenthalte</strong> sind die mit voraussichtlichem Ende: Man sieht, welche in den nächsten 30 Tagen enden.
   </p>
 
   <h3 id="estancias-tarifas">Tarife und Zahlen der Einrichtung</h3>
@@ -6090,8 +6100,26 @@ footer{
 
   <h3 id="estancias-informes">Berichte zu Aufenthalten</h3>
   <p>
-    Unter <em>Berichte</em>, in ihrem Bereich <strong>Aufenthalte</strong>, für Leitung und Verwaltung, am Bildschirm, als CSV und als PDF: <strong>Rechnungsstellung</strong> (was auf jede Bewohnerin und jeden Bewohner im Monat entfällt, mit dem tageweise anteiligen Tarif; nur mit der Tarifberechtigung), <strong>Aufnahmen und Entlassungen</strong> (jede Aufnahme, jeder Platzwechsel, jede Abwesenheit, Rückkehr und Entlassung im Zeitraum, mit Grund und wer sie eingetragen hat), <strong>Auslastung</strong> (Monat für Monat: Plätze, durchschnittliche Belegung, Aufnahmen, Entlassungen, Fluktuation und durchschnittliche Aufenthaltsdauer) und <strong>Einträge</strong> (je Bewohnerin und Bewohner die im Zeitraum erwarteten und die tatsächlich gemachten Stationseinträge, bis zu 62 Tage).
+    Unter <em>Berichte</em>, in ihrem Bereich <strong>Aufenthalte</strong>, für Leitung und Verwaltung, am Bildschirm, als CSV und als PDF: <strong>Rechnungsstellung</strong> (was auf jede Bewohnerin und jeden Bewohner im Monat entfällt, mit dem tageweise anteiligen Tarif; nur mit der Tarifberechtigung), <strong>Aufnahmen und Entlassungen</strong> (jede Aufnahme, jeder Platzwechsel, jede Abwesenheit, Rückkehr und Entlassung im Zeitraum, mit Grund und wer sie eingetragen hat), <strong>Auslastung</strong> (Monat für Monat: Plätze, durchschnittliche Belegung, Aufnahmen, Entlassungen, Fluktuation und durchschnittliche Aufenthaltsdauer) und <strong>Einträge</strong> (je Bewohner die erwarteten und die erledigten Stationseinträge, bis zu 62 Tage), <strong>Bezugsfachkräfte</strong> und die drei Tagesberichte, die sich mit dem gewählten Tag öffnen (standardmäßig morgen):
   </p>
+  <ul>
+    <li><strong>Küche</strong>: die Bewohner dieses Tages, gruppiert nach <strong>Bereich</strong> (dem Arbeitsort ihres Zimmers), mit Diät und Notiz. Wer <em>an diesem Tag geht oder zurückkommt</em> bleibt in seinem Bereich mit der Markierung «Geht 10:00 / Kommt 18:00» und ob er <strong>hier isst</strong> (ja, nein oder <em>Nicht angegeben</em>, gut sichtbar: Die Küche rät nicht). Wer <strong>den ganzen Tag</strong> weg ist (die mittleren Tage einer Abwesenheit, ohne Uhrzeiten, oder eine mehrtägige Verlegung), steht am Ende unter «An diesem Tag weg», mit dem Grund. Öffnen kann ihn, wer die Diäten sieht, auch ohne die übrigen Berichte.</li>
+    <li><strong>Ausflüge des Tages</strong>: die <em>Ausflüge</em> (Abwesenheiten, die an diesem Tag beginnen oder enden, mit Uhrzeiten, Mahlzeit und wer den Bewohner abholt, mit Verwandtschaftsgrad und Telefon) und die <em>medizinischen</em>, also die Verlegungen (mit Begleitung und Ziel). Wer an diesem Tag weder geht noch zurückkommt (ein Urlaub, ein Krankenhausaufenthalt), steht unten unter «An diesem Tag weg».</li>
+    <li><strong>Vorfälle</strong>: die Vorfälle der Aufenthalte im Zeitraum, mit ihrem Status; öffnen kann ihn, wer sie schließen darf.</li>
+  </ul>
+  <p>
+    Auf dem Bildschirm gibt es keine seitliche Bildlaufleiste (langer Text bricht um), und der Name des Bewohners öffnet seine Akte; Excel und PDF enthalten alle Spalten. Die alten Adressen der Aufenthaltsberichte führen zu
+    <em>Berichte</em>.
+  </p>
+
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-cocina.png" alt="Der Küchenbericht: Bewohner nach Bereich mit Diät und Notiz, die Ausflugsmarkierung mit Uhrzeit und wer hier isst; unten, wer an diesem Tag weg ist" loading="lazy">
+    <figcaption>Küche: nach Bereich, mit der Diät; wer an diesem Tag geht oder zurückkommt, hat seine Uhrzeit und <em>Nicht angegeben</em> wenn nicht bekannt ist, ob er isst; wer an diesem Tag weg ist, unten.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-salidas.png" alt="Der Bericht Ausflüge des Tages mit Freizeit- und medizinischen Ausflügen" loading="lazy">
+    <figcaption>Ausflüge des Tages: die Freizeitausflüge (mit Uhrzeit, Mahlzeit und Begleitung) und die medizinischen (mit Ziel und Begleitung).</figcaption>
+  </figure>
 
   <figure>
     <img src="/turnera/manual/imagenes/en/93-estancias-cuadro.png" alt="Der Abschnitt Aufenthalte im Cockpit mit seinen Karten und Ampeln" loading="lazy">
@@ -6168,8 +6196,18 @@ footer{
     Der <strong>Bezugspersonen</strong> sind die, die die Bewohnerin oder den Bewohner am besten kennen und an die sich die Familie wendet: die Pflegehilfskraft, die Pflegefachkraft, die Psychologin. Sie sind nicht dasselbe wie die Kontaktpersonen, die zur Familie gehören. In der Akte der Person <strong>Hinzufügen</strong> lässt eine Fachkraft der Einrichtung aus der Liste wählen oder, wenn es jemand von außerhalb ist, den Namen eingeben; die Rolle (Pflegehilfe, Pflege…) ist optional. Es können mehrere sein. Sie gehört zur Aufnahme: bei einer anderen Aufnahme kann es jemand anderes sein. Wer entfernt wird, wird nicht gelöscht; es bleibt festgehalten, wer es wann getan hat. Ändern darf, wer Aufnahmen bearbeitet, sehen, wer die Aufenthalte sieht.
   </p>
   <p>
-    Beim Eingeben der Rolle werden die im Zentrum bereits verwendeten vorgeschlagen, damit es nicht «Physio» und «Physiotherapie» wie zwei verschiedene Dinge gibt. Im <strong>Agenda</strong>, wenn man für einen Bewohner einen Termin vergibt, erscheinen im Feld der Fachkraft zuerst seine Bezugsfachkräfte mit ihrer Rolle («Miguel · Arzt») und danach die übrigen; man kann jede wählen. Der Bericht <strong>Bezugsfachkräfte</strong> (Berichte → Aufenthalte) listet zum heutigen Tag, wer jeden Bewohner betreut und in welcher Rolle, und auch, wer niemanden zugewiesen hat; er lässt sich als CSV oder PDF herunterladen.
+    Beim Eingeben der Rolle werden die im Zentrum bereits verwendeten vorgeschlagen, damit es nicht «Physio» und «Physiotherapie» wie zwei verschiedene Dinge gibt. Im <strong>Agenda</strong>, wenn man für einen Bewohner einen Termin vergibt, erscheinen im Feld der Fachkraft zuerst seine Bezugsfachkräfte mit ihrer Rolle («Miguel · Arzt») und danach die übrigen; man kann jede wählen. Der Bericht <strong>Bezugsfachkräfte</strong> (Berichte → Aufenthalte) listet zum heutigen Tag auf, wer jeden Bewohner betreut, in welcher Rolle und in welcher Schicht, und auch, wer niemanden zugewiesen hat; Download als CSV oder PDF.
   </p>
+  <p>
+    <strong>Schicht.</strong> Jede Bezugsfachkraft kann ihre <strong>Schicht</strong> haben (die aus Personal). Haben die zwei Bezugsfachkräfte eines Bewohners dieselbe Schicht, oder eine keine, warnt die Akte, dass eine Schicht ohne Bezugsfachkraft bleiben kann; das ist ein Hinweis und verhindert das Speichern nicht.
+  </p>
+  <p>
+    <strong>Wenn eine Fachkraft das Zentrum verlässt.</strong> Wird eine Fachkraft abgemeldet oder erhält ihr Beschäftigungszeitraum ein Enddatum und ist sie Bezugsfachkraft von Bewohnern, erscheint ein Hinweis («scheidet am TT.MM. aus: N Bewohner in ihrer Obhut») mit deren Liste und einem Link zu jeder Akte, um sie neu zuzuweisen. Die Abmeldung bleibt möglich. Mit einem künftigen Enddatum bleibt sie bis zu diesem Tag gültig; ab dem Folgetag (oder bei Deaktivierung) erscheint sie als <em>ohne gültige Bezugsfachkraft</em> in der Akte, und der Bericht zählt sie nicht als zugewiesen. Der Grund des Ausscheidens wird nie angezeigt.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-aviso-baja-referente.png" alt="Beim Abmelden einer Fachkraft der Hinweis mit den Bewohnern, deren Bezugsfachkraft sie ist" loading="lazy">
+    <figcaption>Der Hinweis beim Abmelden einer Bezugsfachkraft: Er listet ihre Bewohner auf und verhindert die Abmeldung nicht.</figcaption>
+  </figure>
 
   <h3 id="estancias-alergias">Allergien</h3>
   <p>
