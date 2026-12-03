@@ -1652,6 +1652,11 @@ footer{
     <strong>não conformidade</strong> é marcada com um ponto de exclamação vermelho grande: ao passar o rato vê-se o que se registou, quem e quando.
   </p>
 
+  <p>
+    <strong>Cancelamentos no histórico.</strong> Sobre o histórico de visitas, um aviso resume os últimos 12 meses: quantas marcações foram canceladas (e quantas vezes o cliente <em>não veio</em>, que se conta à parte) e de quem foi a causa: do cliente, do centro ou externa. O histórico vê-se como sempre; com o interruptor
+    <em>Mostrar cancelamentos</em> cada marcação cancelada ou com «Não veio» aparece numa linha compacta, entre as visitas e por data: serviço, profissional, o tipo, quem a registou (a pessoa e a sua função, ou «Portal de reservas» se foi o próprio cliente a anulá-la a partir do portal) e, ao expandir a linha, o motivo. <em>Ver marcação</em> abre essa marcação na agenda. As marcações <strong>criadas por engano</strong> nunca aparecem, nem sequer no aviso. Vê-o quem pode ver clientes e marcações; sem a permissão de ver marcações, não aparece nem o aviso nem o interruptor.
+  </p>
+
   <figure>
     <img src="/turnera/manual/imagenes/en/07-ficha-cliente.png" alt="A ficha de um cliente com os seus dados, o seu histórico e os seus pacotes de sessões" loading="lazy">
     <figcaption>A ficha de um cliente. O telefone e o e-mail são ligações.</figcaption>
@@ -1890,7 +1895,7 @@ footer{
 
   <p>
     <strong>Parâmetros do aparelho num talão sem marcação.</strong> Um serviço de aparelho leva no separador a <em>Pede parâmetros do aparelho</em>. Já no talão, a sua linha diz <em>Faltam: …</em> e o botão
-    <em>Registar parâmetros</em> abre os campos do aparelho, com os obrigatórios assinalados e, como referência, o que foi posto ao cliente na vez anterior. Até registar os obrigatórios, <em>Cobrar</em> fica desativado. O registado guarda-se com a venda e sai no histórico do cliente igual ao de uma marcação. Para os registar é preciso a mesma permissão que na marcação, <em>Registar a sessão do aparelho</em>; quem não o tem não vê esses serviços no separador e cobra-os pela sua marcação. Se o talão vem de uma marcação, os seus parâmetros registam-se na marcação: um serviço com parâmetros obrigatórios que não é da marcação não se pode cobrar nesse talão, e a linha diz que é preciso tirá-lo ou juntá-lo à marcação. Se se junta uma marcação a um talão que já levava serviços juntados à mão, acontece o mesmo.
+    <em>Registar parâmetros</em> abre os campos do aparelho, com os obrigatórios assinalados e, como referência, o que se aplicou ao cliente da vez anterior. O que se vai anotando já se vê na própria linha do talão (<em>Anotado: Joules: 12 J, …</em>, e por unidade se o serviço for feito várias vezes), sem voltar a abrir o botão. Enquanto não se anotarem os obrigatórios, <em>Cobrar</em> fica desativado. O registado guarda-se com a venda e sai no histórico do cliente igual ao de uma marcação. Para os registar é preciso a mesma permissão que na marcação, <em>Registar a sessão do aparelho</em>; quem não o tem não vê esses serviços no separador e cobra-os pela sua marcação. Se o talão vem de uma marcação, os seus parâmetros registam-se na marcação: um serviço com parâmetros obrigatórios que não é da marcação não se pode cobrar nesse talão, e a linha diz que é preciso tirá-lo ou juntá-lo à marcação. Se se junta uma marcação a um talão que já levava serviços juntados à mão, acontece o mesmo.
   </p>
 
   <p>
@@ -1963,6 +1968,10 @@ footer{
       a dizer <em>Deixar em dívida</em>. A forma de pagamento escolhe-se no dia em que se cobra.</li>
     <li><strong>Valor entregue</strong>: escreva o que lhe entregam e o ecrã calcula o troco.</li>
   </ul>
+
+  <p>
+    <strong>O que falta para cobrar.</strong> Enquanto o botão <em>Cobrar</em> está desativado, ao passar o rato por cima (ou ao chegar lá com o tabulador) aparece um aviso com o que falta, escrito com o que é preciso fazer: escolher cliente ou profissional, adicionar algo ao talão, anotar as leituras obrigatórias do aparelho, escolher a forma de pagamento, completar o cartão-oferta, acertar a repartição da cobrança ou o valor parcial, etc. Se faltar mais do que uma coisa, aparecem todas numa lista, uma debaixo da outra. Assim que uma é cumprida desaparece da lista e, quando não resta nenhuma, o botão fica ativo.
+  </p>
 
   <p>
     <strong>Pacotes de sessões e forma de pagamento.</strong> Se o cliente tem pacotes de sessões que pagam algo do talão, a forma de pagamento aparece como <em>Pacote de sessões</em>. Escolher <em>Cartão</em> ou <em>Numerário</em> não retira os pacotes de sessões: continuam a pagar as suas sessões e essa forma de pagamento é para o resto, como se avisa por baixo com o valor. Para não gastar um pacote numa sessão, desmarca-se na sua linha.
@@ -3143,6 +3152,64 @@ footer{
     aparece na linha <em>Cartão-oferta</em>, que não é dinheiro da caixa. E nos
     serviços mais vendidos, um que foi vendido e reembolsado não conta como vendido.
   </p>
+  <h3 id="informe-maestro">O Relatório mestre: listagens à medida</h3>
+  <span class="ruta">Menu → Relatórios e definições → Relatório mestre</span>
+  <p>
+    Serve para tirar uma listagem que os outros relatórios não dão: <em>«as pessoas internadas com o seu quarto e a sua data de admissão, ordenadas por piso»</em>, <em>«o pessoal com a formação caducada»</em> ou <em>«os clientes que não vieram no último ano»</em>. Não é um gerador livre: há <strong>três fontes</strong>
+    (os clientes do centro, os residentes de Estadias e o pessoal) e, de cada uma, uma lista fechada de campos. O utilizador escolhe quais quer e por que ordem, filtra e ordena; nunca escreve consultas nem cruza dados à sua maneira. Só o vê quem tem a permissão <em>Usar o Relatório mestre</em> (de origem, a Direção).
+  </p>
+  <p>
+    <strong>Que fontes aparecem.</strong> Cada fonte só aparece se o seu utilizador puder entrar nas fichas dessas pessoas: <em>Clientes</em> com a permissão de ver clientes, <em>Residentes</em> com a de ver estadias (e com o módulo de Estadias), <em>Pessoal</em> com a de ver pessoal. Dentro de uma fonte, cada campo pede ainda a permissão do ecrã de onde vem (dietas, tarifas, dívidas, pacotes de sessões, consentimentos, contrato; e nos clientes, todos os contactos: telefones, email, morada e comunicações pedem <em>Ver telefones e emails</em>, como a sua ficha): sem ela, o campo aparece com um <strong>cadeado</strong> que diz que permissão falta. Os campos de um módulo que o centro não tem não aparecem.
+  </p>
+  <p>
+    <strong>Os quatro passos.</strong>
+  </p>
+  <ol>
+    <li><strong>Fonte.</strong> Cartões com as fontes que pode usar. Mudar de fonte esvazia o que foi escolhido.</li>
+    <li><strong>Colunas.</strong> À esquerda, os campos por grupos com um pesquisador (sem distinguir acentos nem maiúsculas); à direita, as colunas escolhidas com setas para as subir e descer e uma cruz para as retirar. O ficheiro leva as colunas por essa ordem.</li>
+    <li><strong>Filtros e ordenação.</strong> <em>A data de</em> conta quem lá estava nesse dia (vazio é hoje: internado e sem alta, com período de admissão em vigor, cliente já criado). Cada filtro é do tipo do campo: palavras para um texto, um ou vários valores para uma lista, sim ou não, ou um desde/até para datas e números. A ordenação admite até quatro critérios, cada um ascendente ou descendente.</li>
+    <li><strong>Pré-visualização e exportação.</strong> As primeiras 50 linhas e as 8 primeiras colunas (cabe sem deslocar para os lados; se houver mais, o ecrã di-lo) com o total de linhas. <em>Excel</em> e <em>PDF</em> descarregam
+      <strong>todas</strong> as linhas e colunas; o PDF sai em formato horizontal, com a data, o número de linhas e os filtros aplicados. Enquanto se prepara, o botão mostra-o.</li>
+  </ol>
+  <p>
+    <strong>Modelos.</strong> Uma listagem pode guardar-se como modelo <em>de todo o centro</em> ou <em>só sua</em>. A lista de modelos diz a fonte, quem a criou, quem a vê e quando foi exportada pela última vez; podem abrir-se, <em>duplicar</em> (a cópia é sua e pode alterá-la) e retirar (só a pessoa que a criou). Não se guarda a data «a data de»: de cada vez pede-se para hoje. Abrir ou exportar um modelo de uma fonte a que não tem acesso dá um erro que diz que permissão falta, e esses modelos nem sequer aparecem na lista. Se não puder usar algum dos seus campos, é retirado e é avisado de quais.
+  </p>
+  <p>
+    <strong>Dados delicados.</strong> Consideram-se delicados os de <em>saúde</em> (medicação, contenções, exame médico), os de <em>contacto</em> (telefone, email, morada, código postal, localidade) e os de
+    <em>identidade</em> (NIF, DNI, NIE). Podem escolher-se como coluna, filtro ou ordenação (aparecem com um cadeado que diz de que tipo são), mas <strong>nunca se veem na pré-visualização</strong>, que os deixa de fora, não filtra nem ordena por eles e di-lo. Com eles, em vez de <em>Excel</em> e <em>PDF</em> aparece <em>Pedir aprovação</em>.
+  </p>
+  <p>
+    <strong>Pedir a aprovação da Direção.</strong> O pedido leva um <strong>motivo</strong> (o que lê quem aprova) e guarda cópia exata do que se pede. As pessoas com a permissão <em>Aprovar exportações do Relatório mestre</em> recebem um email (para a pessoa ligada ao seu utilizador; se nenhuma tiver email, para o da Direção do centro) com uma ligação <strong>de uso único</strong> que além disso pede início de sessão; a ligação não leva dados. Quem aprova vê quem o pede, para quê, <strong>quantas linhas levaria</strong> (contadas ao abrir, à data do relatório: hoje se não levar «A data de») e que colunas (com as delicadas assinaladas), filtros e ordenação; pode <em>aprovar</em> ou <em>rejeitar</em> (rejeitar pede o motivo, que lê quem o pediu). <strong>Ninguém decide o seu próprio pedido.</strong> O que é aprovado vale <strong>24 horas e para uma só descarga</strong>, e só da listagem exata que foi aprovada. Um pedido que ninguém decide caduca aos 7 dias. Tudo se acompanha em <em>Relatório mestre → Os meus pedidos</em>: pendente, aprovado, rejeitado, retirado, caducado ou descarregado; quem aprova vê também os pendentes do centro e os últimos decididos.
+  </p>
+  <p>
+    <strong>Quem pode pedir.</strong> Para pedir aprovação, o utilizador tem de estar <strong>ligado a um profissional com email</strong>: assim recebe sempre a resolução. Chega-lhe um email ao <strong>aprovar</strong>, ao <strong>rejeitar</strong>
+    (com o comentário) e quando o pedido <strong>caduca</strong> (ninguém o decidiu em 7 dias, ou foi aprovado e não foi descarregado em 24 horas). Sem essa ligação, <em>Pedir aprovação</em> aparece desativado e diz o que fazer. Não afeta quem exporta com a autoaprovação, porque não há email para enviar.
+  </p>
+  <p>
+    <strong>A definição do centro.</strong> No mesmo ecrã, quem pode aprovar tem o interruptor <em>Quem pode aprovar exporta dados delicados sem pedir a aprovação de outra pessoa</em>. Vem <strong>ligado</strong>: essas pessoas exportam diretamente (com as mesmas linhas de rasto). Desligado, também têm de o pedir e decide outra pessoa. Se não houver outra pessoa com a permissão, o programa di-lo ao pedir.
+  </p>
+  <p>
+    <strong>Limites e rasto.</strong> Uma listagem não pode passar de <strong>5.000 linhas</strong> nem demorar mais de uns segundos: se passar, o erro diz quantas linhas são e que filtro convém acrescentar. Cada exportação fica anotada (quem, quando, que fonte, colunas e filtros, quantas linhas e em que formato) e vê-se em
+    <em>Administração → Acessos a fichas</em> como <em>Listagem do Relatório mestre</em>. Com dados delicados, além disso,
+    <strong>a cada pessoa incluída fica registado</strong> que os seus dados saíram, quem os levou e em que exportação: uma linha por cliente ou residente em <em>Acessos a fichas</em> e uma por profissional no rasto do pessoal. Se não se puder anotar, o ficheiro não é entregue e a aprovação continua por gastar. Quem aprova pode ainda retirar os modelos de outras pessoas.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-pedir-aprobacion.png" alt="O último passo do Relatório mestre com dados de contacto: a pré-visualização não os mostra e o botão é Pedir aprovação" loading="lazy">
+    <figcaption>Com dados delicados, a pré-visualização deixa-os de fora e pede-se a aprovação. Dados inventados.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-aprobar.png" alt="A página que abre a ligação do email: quem pede, para quê, colunas e filtros, e o botão Decidir" loading="lazy">
+    <figcaption>A página da ligação do email: tudo o que foi pedido à vista, e Decidir para aprovar ou rejeitar. Dados inventados.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-columnas.png" alt="O passo de colunas do Relatório mestre com os campos por grupos, cadeados e as colunas escolhidas" loading="lazy">
+    <figcaption>Colunas: os campos por grupos (os delicados, com cadeado e o seu motivo) e as escolhidas, por ordem. Dados inventados.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-vista-previa.png" alt="A pré-visualização do Relatório mestre com as linhas e os botões de Excel e PDF" loading="lazy">
+    <figcaption>Pré-visualização de 50 linhas e 8 colunas, com a exportação completa para Excel e PDF. Dados inventados.</figcaption>
+  </figure>
+
 </section>
 
 <section id="ajustes">
@@ -5249,6 +5316,11 @@ footer{
     <strong>Admissões, saídas e contrato.</strong> Com o módulo Laboral, o botão <em>Admissões, saídas e contrato</em> da ficha guarda cada período de admissão da pessoa: se sai e volta anos depois, veem-se todos. Cada saída leva o seu
     <strong>motivo</strong> (fim de contrato, a empresa não renova, saída voluntária, despedimento, não passa o período experimental, fim de chamamento, reforma, falecimento ou outro) e uma nota para as circunstâncias. A nota escreve-se na sua própria janela, com <strong>Escrever a nota</strong>, e admite negrito, itálico e listas: serve para deixar os motivos com calma, caso a pessoa peça para voltar anos depois. Na tabela, o balão verde junto ao motivo mostra a nota inteira ao passar o rato por cima; num tablet, ao tocar-lhe.
   </p>
+  <p id="contrato-temporal-causa">
+    <strong>Causa de um contrato temporário.</strong> Desde a reforma laboral de 2022, um contrato temporário só pode ter uma de duas causas, e o contrato tem de a indicar. Ao escolher o tipo <em>Temporário</em> aparece
+    <em>Causa do contrato temporário</em>: <strong>circunstâncias da produção</strong> (um aumento imprevisível de trabalho, uma situação ocasional e previsível, ou as <strong>férias anuais</strong>) ou
+    <strong>substituição de outra pessoa</strong> (baixa por incapacidade temporária, nascimento e cuidado de menor, licença com reserva de posto, outra suspensão ou licença com reserva de posto, completar um horário reduzido ou cobrir um posto enquanto se seleciona quem o ocupará, que dura três meses no máximo e por isso pede a sua data de termo). Numa substituição indica-se <strong>quem substitui</strong>: escolhe-se uma pessoa da equipa, e liga-se à sua ficha, ou escreve-se o seu nome se não o for (outra empresa, alguém sem ficha). Uma nota opcional recolhe o que for preciso; aparece no processo que se mostra numa inspeção, pelo que não leva dados de saúde. Um contrato temporário ainda em vigor não se guarda sem a sua causa; os que já estavam anotados antes de existir esta caixa aparecem na tabela com <em>Falta a causa do contrato</em> até serem completados. É o que pede uma inspeção: «temporário por férias ou por substituição».
+  </p>
   <p id="profesionales-edad-genero">
     <strong>Idade e género do pessoal.</strong> O botão <em>Idade e género</em> da lista de profissionais conta o pessoal no ativo por escalões de idade (por décadas) e por género, que é o que pedem todos os anos a estatística de emprego e o plano de igualdade. Filtra-se por género, por idade ou por data de nascimento e
     <em>Descarregar a lista</em> descarrega as pessoas que cumprem os filtros num ficheiro para Excel.
@@ -6110,10 +6182,52 @@ footer{
     Os documentos guardam-se cifrados. O processo pode desligar-se na configuração de Laboral: o que já existe continua a poder consultar-se, mas não se acrescenta nada.
   </p>
 
+  <h4 id="expediente-inspeccion">Processo para uma inspeção</h4>
+  <span class="ruta">Profissionais → (uma linha) → Processo para inspeção (PDF) · Menu → Pessoal → Processos do pessoal</span>
+  <p>
+    O que uma inspeção de pessoal costuma pedir, num PDF sóbrio e pronto a imprimir. De cada pessoa saem os seus dados (nome, NIF, posto e local habitual), a sua <strong>antiguidade</strong> desde o primeiro registo, o seu
+    <strong>turno</strong> do mês (convénio, percentagem de jornada e os turnos do calendário laboral com o seu horário), os seus
+    <strong>contratos</strong> com a causa dos temporários (produção, incluindo férias, ou substituição, e quem), as suas <strong>titulações</strong>, <strong>formações</strong> e <strong>exames médicos</strong>, os equipamentos de proteção entregues e os <strong>comunicados</strong> que lhe foram enviados, com a data em que os assinou, recebeu em papel ou leu. O que está caducado aparece a vermelho e o que caduca em 60 dias, a âmbar. O que não consta diz-se («Não consta nenhuma titulação no processo») e um contrato temporário sem a sua causa aparece com um aviso.
+  </p>
+  <p>
+    <strong>O que não leva.</strong> Não saem recibos de vencimento, participações de baixa médica, repreensões, conta bancária nem documento de identificação. Dos exames médicos saem só a data e a caducidade, nunca o seu conteúdo, mesmo que a nota do documento diga alguma coisa.
+  </p>
+  <ul>
+    <li><strong>De uma pessoa.</strong> Na lista de profissionais, o menu <em>Ações</em> da sua linha oferece
+      <em>Processo para inspeção (PDF)</em>. É necessária a permissão «Sacar o processo de uma pessoa em PDF».</li>
+    <li><strong>De várias, num só PDF.</strong> <em>Pessoal → Processos do pessoal</em>. Escolhem-se as pessoas com o mesmo seletor dos comunicados: <em>Toda a equipa</em>, <em>Adicionar um posto</em>, <em>Adicionar um local</em> ou pessoa a pessoa, com pesquisador. À frente vai uma <strong>folha-resumo</strong> (a equipa ativa do centro, as pessoas por posto, os contratos e a causa dos temporários) e depois o processo de cada pessoa, por ordem alfabética e cada um numa página nova. Até 300 pessoas num documento: para mais, por postos ou locais. Enquanto se gera, o botão fica desativado e uma barra avisa de que continua a trabalhar. É necessária a permissão «Gerar processos de várias pessoas».</li>
+    <li><strong>Quem os leva.</strong> As duas permissões são delicadas e de origem trazem-nas a Direção e os RH. Cada descarga fica registada em nome de cada pessoa incluída (quem a tirou e quando): num gerador com trinta pessoas são trinta anotações. Sem o registo, não sai o PDF.</li>
+  </ul>
+  <p>
+    O PDF vai em espanhol, como o comprovativo de entrega, porque quem o lê é a administração. Anexar no fim os documentos do processo (contratos, diplomas) ao mesmo PDF não existe por agora.
+  </p>
+
+  <h4 id="accidentes-laborales">Acidentes de trabalho</h4>
+  <span class="ruta">Menu → Pessoal → Acidentes de trabalho</span>
+  <p>
+    O registo de acidentes e incidentes do pessoal, com o que uma inspeção pede deles: o que aconteceu, a comunicação oficial, a investigação e as medidas adotadas. Tem três permissões, todas delicadas e de origem para a Direção e os RH, que não se herdam entre si: <strong>Ver os acidentes de trabalho</strong> (abre o registo e tira o PDF), <strong>Manter o registo de acidentes de trabalho</strong> (apontar, corrigir, medidas, fechar; é preciso também poder ver) e <strong>Ver a lesão dos acidentes de trabalho</strong> (a lesão, a parte do corpo e os anexos, que são dados de saúde).
+  </p>
+  <ul>
+    <li><strong>Inscrever.</strong> <em>Registar um acidente</em>: a pessoa (também quem já saiu), quando e onde, o tipo —<em>com baixa</em>, <em>sem baixa</em>, <em>in itinere</em> ou <em>incidente sem lesão</em>—, se foi grave, muito grave ou mortal e o que aconteceu, sem diagnósticos. Numa secção à parte, para quem tem a permissão de saúde, a lesão e a parte do corpo; quem não a tem pode apontar o acidente, mas não vê nem escreve a lesão.</li>
+    <li><strong>Comunicação oficial.</strong> Depende do tipo. <em>Com baixa</em> (e <em>in itinere</em> com baixa): leva
+      <strong>participação individual</strong>, que se envia ao Delt@ (o sistema eletrónico da Segurança Social espanhola para comunicar acidentes de trabalho) em cinco dias úteis desde o acidente ou a baixa médica (a data mais tardia) e da qual se anotam a <strong>referência do Delt@</strong> — o número da participação, que o Delt@ atribui ao recebê-la — e a data em que se comunicou, sempre juntas. <em>Sem baixa</em>: <strong>não há participação individual nem número</strong>; o acidente vai na <em>relação mensal de acidentes sem baixa</em>, nos cinco primeiros dias úteis do mês seguinte (se num mês não houve nenhum, não se apresenta), e dele só se anota a data em que foi incluído. Essa data anota-se, ou corrige-se, mesmo que o acidente já esteja fechado, com o botão <em>Anotar a relação mensal</em> da ficha, sem o reabrir: é a única coisa que se pode alterar num acidente fechado e fica no histórico. Uma baixa com alta no mesmo dia regista-se também como <em>sem baixa</em>. Uma
+      <strong>recaída</strong> leva participação como qualquer acidente com baixa: aponta-se com a data do acidente original e, como data da baixa, a da recaída (o prazo conta desde ela). Um acidente <em>in itinere</em> sem baixa é tratado como um <em>sem baixa</em>: vai na relação mensal, sem participação nem número, e com baixa leva participação como os demais. Um
+      <em>incidente sem lesão</em> não se comunica. Um acidente grave, muito grave ou mortal no local de trabalho ou numa deslocação em horário de trabalho (ou que afete mais de quatro pessoas: marca-se também como grave) leva, além disso, o
+      <strong>aviso urgente à autoridade laboral em 24 horas</strong>, que é uma obrigação à parte da participação: tem o seu próprio campo (<em>Aviso urgente à autoridade laboral dado em</em>, com data e hora), o seu próprio estado («Aviso urgente por dar: venceu em…», «Aviso urgente dado em…») e é preciso para fechar o acidente; o acidente <em>in itinere</em> não o leva. Os dias úteis são de segunda a sexta, sem os feriados do centro. <strong>É um aviso orientativo</strong>: mandam a norma (Ordem de 16-12-1987 e Ordem TAS/2926/2002) e quem mantém o registo. Um prazo vencido aparece a vermelho.</li>
+    <li><strong>Ligação com a baixa do calendário laboral.</strong> Com data de baixa, a ficha do acidente procura no calendário laboral da pessoa uma ausência que comece nesse dia e diz até quando dura; se não a houver, avisa para que se anote lá, e a partir da ficha abre-se o calendário.</li>
+    <li><strong>Investigação.</strong> Causas, testemunhas, quem a fez e quando. Os três dados obrigatórios vão juntos.</li>
+    <li><strong>Medidas adotadas.</strong> Cada uma com o seu responsável, o seu prazo, o seu estado (<em>pendente</em>, <em>em curso</em>, <em>feita</em> ou <em>descartada</em>) e a sua data de fecho. Não se apagam: uma descartada leva o seu motivo, e cada alteração fica no histórico.</li>
+    <li><strong>Corrigir, fechar e reabrir.</strong> Nada se apaga. Um acidente aberto corrige-se dizendo porquê, e o que dizia antes fica guardado em <em>Correções e alterações</em>. Fecha-se quando tem o que tem de ter: a investigação (num acidente com ou sem baixa), todas as medidas feitas ou descartadas e, se leva participação, a comunicação oficial (referência do Delt@ e data); um acidente sem baixa pode fechar-se sem esperar pela relação mensal, e enquanto não se anotar a sua data continua a aparecer como pendente (ou vencido) na lista; se faltar algo, a Turnera diz o quê. Fechado não se toca, mas pode reabrir-se dizendo porquê.</li>
+    <li><strong>Anexos.</strong> Uma participação, um relatório ou fotografias (PDF, JPG ou PNG, até 10 MB), só com a permissão de saúde; guardam-se cifrados.</li>
+    <li><strong>Pesquisar e filtrar.</strong> Como no resto da aplicação: por palavras (pessoa, lugar ou descrição), com listas pendentes de várias opções (tipo, estado, pessoa) e um intervalo de datas.</li>
+    <li><strong>PDF.</strong> Cada acidente tira-se em PDF para a inspeção, com toda a sua história. A lesão só aparece se quem o tira a puder ver; se não, o PDF diz que é um dado reservado.</li>
+    <li><strong>Rasto.</strong> Consultar um acidente com a sua lesão, abrir um anexo e tirar o PDF deixam registo em nome da pessoa (quem o fez e quando), tal como o processo do pessoal.</li>
+  </ul>
+
   <h4 id="comunicados">Comunicados à equipa</h4>
   <span class="ruta">Menu → Pessoal → Comunicados</span>
   <p>
-    Para enviar à equipa um documento de que tem de constar que cada pessoa o recebeu: a informação de proteção de dados, a política de desligamento digital, o protocolo de assédio, a informação de prevenção de riscos, o plano de igualdade, as normas internas ou um aviso. É precisa a permissão «Enviar comunicados à equipa», que de origem têm a Direção e os RH.
+    Para enviar à equipa um documento do qual tem de constar que cada pessoa o recebeu: a informação de proteção de dados, a política de desconexão digital, o protocolo de assédio, a informação de prevenção de riscos, o plano de igualdade, o protocolo LGBTI, as normas internas, o código de conduta, as boas-vindas ao trabalhador, as normas de manipulação de alimentos, o protocolo de alerta meteorológico ou um aviso. É necessária a permissão «Enviar comunicados à equipa», que de origem têm a Direção e os RH.
   </p>
   <ul>
     <li><strong>Enviar.</strong> Escolhe-se o tema, põe-se um título, carrega-se o PDF (até 10 MB) e escolhe-se a quem:
@@ -6175,7 +6289,7 @@ footer{
   <h4 id="laboral-configuracion">Que partes de Laboral o centro usa</h4>
   <span class="ruta">Menu → Administração → Laboral</span>
   <p>
-    Cada parte de Laboral liga-se ou desliga-se em separado: <em>Recibos</em>, <em>Declarações de retenções</em>, <em>Processo</em> e cada tema dos comunicados (proteção de dados, desligamento digital, protocolo de assédio, prevenção de riscos, plano de igualdade, normas internas e avisos). É precisa a permissão «Configurar Laboral», que de origem tem a Direção.
+    Cada parte de Laboral liga-se ou desliga-se em separado: <em>Recibos</em>, <em>Declarações de retenções</em>, <em>Processo</em> e cada tema dos comunicados (proteção de dados, desconexão digital, protocolo de assédio, prevenção de riscos, plano de igualdade, protocolo LGBTI, normas internas, código de conduta, boas-vindas, manipulação de alimentos, alerta meteorológico e avisos). É necessária a permissão «Configurar Laboral», que de origem tem a Direção.
   </p>
   <p>
     Desligar uma parte <strong>não apaga nada</strong>: o que já foi entregue continua em <em>Os meus documentos</em> de cada pessoa e no seu histórico. Só deixa de se poder carregar e entregar o novo desse tipo. Com as duas desligadas, desaparece do menu

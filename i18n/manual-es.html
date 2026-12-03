@@ -1861,6 +1861,17 @@ footer{
     apuntó, quién y cuándo.
   </p>
 
+  <p>
+    <strong>Cancelaciones en el historial.</strong> Sobre el historial de visitas, un aviso resume los últimos 12 meses:
+    cuántas citas se cancelaron (y cuántas veces el cliente <em>no vino</em>, que se cuenta aparte) y de quién fue la
+    causa: del cliente, del centro o externa. El historial se ve como siempre; con el interruptor
+    <em>Mostrar cancelaciones</em> cada cita cancelada o con «No vino» sale en una fila compacta, entre las visitas y por
+    fecha: servicio, profesional, el tipo, quién la registró (la persona y su rol, o «Portal de reservas» si la anuló el
+    propio cliente desde el portal) y, al desplegar la fila, el motivo. <em>Ver cita</em> abre esa cita en la agenda. Las
+    citas <strong>creadas por error</strong> no salen nunca, ni en el aviso. Lo ve quien puede ver clientes y citas; sin el
+    permiso de ver citas, ni el aviso ni el interruptor aparecen.
+  </p>
+
   <figure>
     <img src="/turnera/manual/imagenes/07-ficha-cliente.png" alt="La ficha de un cliente con sus datos, su historial y sus bonos" loading="lazy">
     <figcaption>La ficha de un cliente. El teléfono y el correo son enlaces.</figcaption>
@@ -2151,7 +2162,7 @@ footer{
     <strong>Parámetros del aparato en un ticket sin cita.</strong> Un servicio de aparatología lleva en la pestaña la
     marca <em>Pide parámetros del aparato</em>. Ya en el ticket, su línea dice <em>Faltan: …</em> y el botón
     <em>Anotar parámetros</em> abre los campos del aparato, con los obligatorios marcados y, como referencia, lo que se
-    le puso al cliente la vez anterior. Hasta anotar los obligatorios, <em>Cobrar</em> queda desactivado. Lo anotado se
+    le puso al cliente la vez anterior. Lo que se va anotando se ve ya en la propia línea del ticket (<em>Anotado: Julios: 12 J, …</em>, y por unidad si el servicio va varias veces), sin volver a abrir el botón. Hasta anotar los obligatorios, <em>Cobrar</em> queda desactivado. Lo anotado se
     guarda con la venta y sale en el historial del cliente igual que lo de una cita. Para anotarlos hace falta el mismo
     permiso que en la cita, <em>Anotar la sesión del aparato</em>; quien no lo tiene no ve esos servicios en la pestaña
     y los cobra desde su cita. Si el ticket viene de una cita, sus parámetros se anotan en la cita: un servicio con
@@ -2255,6 +2266,15 @@ footer{
       a decir <em>Dejar en deuda</em>. La forma de pago se elige el día que se cobra.</li>
     <li><strong>Entregado</strong>: escriba lo que le dan y la pantalla calcula el cambio.</li>
   </ul>
+
+  <p>
+    <strong>Qué falta para cobrar.</strong> Mientras el botón <em>Cobrar</em> está apagado, al pasar el ratón por
+    encima (o al llegar a él con el tabulador) sale un aviso con lo que falta, escrito con lo que hay que hacer: elegir
+    cliente o profesional, añadir algo al ticket, anotar las lecturas obligatorias de la aparatología, elegir la forma
+    de pago, completar la tarjeta regalo, cuadrar el reparto del cobro o el importe parcial, etc. Si falta más de una
+    cosa, salen todas en lista, una debajo de otra. En cuanto se cumple una desaparece de la lista, y cuando no queda
+    ninguna el botón se activa.
+  </p>
 
   <p>
     <strong>Bonos y forma de pago.</strong> Si el cliente tiene bonos que pagan algo del ticket, la forma de pago
@@ -3639,6 +3659,108 @@ footer{
     sale en la fila <em>Tarjeta regalo</em>, que no es dinero de la caja. Y en los
     servicios más vendidos, uno que se vendió y se devolvió no cuenta como vendido.
   </p>
+  <h3 id="informe-maestro">El Informe maestro: listados a medida</h3>
+  <span class="ruta">Menú → Informes y ajustes → Informe maestro</span>
+  <p>
+    Sirve para sacar un listado que los demás informes no dan: <em>«las personas ingresadas con su habitación y su
+    fecha de ingreso, ordenadas por planta»</em>, <em>«el personal con la formación caducada»</em> o <em>«los
+    clientes que no han venido en el último año»</em>. No es un generador libre: hay <strong>tres fuentes</strong>
+    (los clientes del centro, los residentes de Estancias y el personal) y, de cada una, una lista cerrada de
+    campos. Usted elige cuáles quiere y en qué orden, filtra y ordena; nunca escribe consultas ni cruza datos a su
+    manera. Sólo lo ve quien tiene el permiso <em>Usar el Informe maestro</em> (de fábrica, la Dirección).
+  </p>
+  <p>
+    <strong>Qué fuentes salen.</strong> Cada fuente sale sólo si su usuario puede entrar en las fichas de esas
+    personas: <em>Clientes</em> con el permiso de ver clientes, <em>Residentes</em> con el de ver estancias (y con el
+    módulo de Estancias), <em>Personal</em> con el de ver personal. Dentro de una fuente, cada campo pide además el
+    permiso de la pantalla de donde sale (dietas, tarifas, deudas, bonos, consentimientos, contrato; y en los clientes, todo el contacto: teléfonos, correo, dirección y comunicaciones piden <em>Ver teléfonos y correos</em>, como su ficha): sin él, el
+    campo sale con un <strong>candado</strong> que dice qué permiso falta. Los campos de un módulo que el centro no
+    tiene no salen.
+  </p>
+  <p>
+    <strong>Los cuatro pasos.</strong>
+  </p>
+  <ol>
+    <li><strong>Fuente.</strong> Tarjetas con las fuentes que puede usar. Cambiar de fuente vacía lo elegido.</li>
+    <li><strong>Columnas.</strong> A la izquierda, los campos por grupos con un buscador (sin tildes ni mayúsculas); a la
+      derecha, las columnas elegidas con flechas para subirlas y bajarlas y una cruz para quitarlas. El archivo lleva
+      las columnas en ese orden.</li>
+    <li><strong>Filtros y orden.</strong> <em>A fecha de</em> cuenta quién estaba ese día (vacío es hoy: ingresado y sin
+      salir, con periodo de alta vigente, cliente ya creado). Cada filtro es del tipo del campo: palabras para un texto,
+      uno o varios valores para una lista, sí o no, o un desde/hasta para fechas y números. El orden admite hasta cuatro
+      criterios, cada uno ascendente o descendente.</li>
+    <li><strong>Vista previa y exportar.</strong> Las primeras 50 filas y las 8 primeras columnas (cabe sin desplazar a los
+      lados; si hay más, la pantalla lo dice) con el total de filas. <em>Excel</em> y <em>PDF</em> bajan
+      <strong>todas</strong> las filas y columnas; el PDF sale apaisado, con la fecha, el número de filas y los filtros
+      aplicados. Mientras se prepara, el botón lo muestra.</li>
+  </ol>
+  <p>
+    <strong>Plantillas.</strong> Un listado se puede guardar como plantilla <em>de todo el centro</em> o <em>sólo
+    suya</em>. La lista de plantillas dice la fuente, quién la creó, quién la ve y cuándo se exportó por última vez; se
+    pueden abrir, <em>duplicar</em> (la copia es suya y puede cambiarla) y retirar (sólo la persona que la creó). No se
+    guarda la fecha «a fecha de»: cada vez se pide para hoy. Abrir o exportar una plantilla de una fuente a la que no
+    tiene acceso da un error que dice qué permiso falta, y esas plantillas ni siquiera salen en la lista. Si usted no
+    puede usar alguno de sus campos, se quita y se le avisa de cuáles.
+  </p>
+  <p>
+    <strong>Datos delicados.</strong> Se consideran delicados los de <em>salud</em> (medicación, sujeciones,
+    reconocimiento médico), los de <em>contacto</em> (teléfono, correo, dirección, código postal, población) y los de
+    <em>identidad</em> (NIF, DNI, NIE). Se pueden elegir como columna, filtro u orden (salen con un candado que dice de qué
+    clase son), pero <strong>nunca se ven en la vista previa</strong>, que los deja fuera, no filtra ni ordena por ellos y
+    lo dice. Con ellos, en lugar de <em>Excel</em> y <em>PDF</em> sale <em>Pedir aprobación</em>.
+  </p>
+  <p>
+    <strong>Pedir la aprobación de Dirección.</strong> La petición lleva un <strong>motivo</strong> (lo que lee quien
+    aprueba) y guarda copia exacta de lo que se pide. A las personas con el permiso <em>Aprobar exportaciones del Informe
+    maestro</em> les llega un correo (a la persona ligada a su usuario; si ninguna tiene correo, al de Dirección del centro)
+    con un enlace <strong>de un solo uso</strong> que además pide iniciar sesión; el enlace no lleva datos. Quien aprueba ve
+    quién lo pide, para qué, <strong>cuántas filas se llevaría</strong> (contadas al abrir, a la fecha del informe: hoy si no lleva «A fecha de») y qué columnas
+    (con las delicadas marcadas), filtros y orden; puede <em>aprobar</em> o <em>rechazar</em> (rechazar pide el
+    porqué, que lee quien lo pidió). <strong>Nadie decide su propia petición.</strong> Lo aprobado vale <strong>24 horas y
+    para una sola descarga</strong>, y solo del listado exacto que se aprobó. Una petición que nadie decide caduca a los
+    7 días. Todo se sigue en <em>Informe maestro → Mis peticiones</em>: pendiente, aprobada, rechazada, retirada, caducada o
+    descargada; quien aprueba ve también las pendientes del centro y las últimas decididas.
+  </p>
+  <p>
+    <strong>Quién puede pedir.</strong> Para pedir aprobación, el usuario tiene que estar <strong>vinculado a un profesional con
+    correo</strong>: así siempre recibe la resolución. Le llega un correo al <strong>aprobar</strong>, al <strong>rechazar</strong>
+    (con el comentario) y cuando la petición <strong>caduca</strong> (nadie la decidió en 7 días, o se aprobó y no se descargó en
+    24 horas). Sin ese vínculo, <em>Pedir aprobación</em> sale desactivado y dice qué hacer. No afecta a quien exporta con la
+    autoaprobación, porque no hay correo que mandar.
+  </p>
+  <p>
+    <strong>El ajuste del centro.</strong> En la misma pantalla, quien puede aprobar tiene el interruptor <em>Quien puede
+    aprobar exporta datos delicados sin pedir la aprobación de otra persona</em>. Viene <strong>encendido</strong>: esas
+    personas exportan directamente (con las mismas filas de rastro). Apagado, también tienen que pedirlo y decide otra
+    persona. Si no hay otra persona con el permiso, el programa lo dice al pedir.
+  </p>
+  <p>
+    <strong>Límites y rastro.</strong> Un listado no puede pasar de <strong>5.000 filas</strong> ni tardar más de unos
+    segundos: si se pasa, el error dice cuántas filas son y qué filtro conviene añadir. Cada exportación queda
+    anotada (quién, cuándo, qué fuente, columnas y filtros, cuántas filas y en qué formato) y se ve en
+    <em>Administración → Accesos a fichas</em> como <em>Listado del Informe maestro</em>. Con datos delicados, además,
+    <strong>a cada persona que sale le consta</strong> que sus datos salieron, quién se los llevó y en qué exportación: una
+    línea por cliente o residente en <em>Accesos a fichas</em> y una por profesional en el rastro del personal. Si no se
+    puede anotar, no se entrega el archivo, y la aprobación sigue sin gastar. Quien aprueba puede además retirar las
+    plantillas de otras personas.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-pedir-aprobacion.png" alt="El último paso del Informe maestro con datos de contacto: la vista previa no los enseña y el botón es Pedir aprobación" loading="lazy">
+    <figcaption>Con datos delicados, la vista previa los deja fuera y se pide la aprobación. Datos inventados.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-aprobar.png" alt="La página que abre el enlace del correo: quién pide, para qué, columnas y filtros, y el botón Decidir" loading="lazy">
+    <figcaption>La página del enlace del correo: todo lo pedido a la vista, y Decidir para aprobar o rechazar. Datos inventados.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-columnas.png" alt="El paso de columnas del Informe maestro con los campos por grupos, candados y las columnas elegidas" loading="lazy">
+    <figcaption>Columnas: los campos por grupos (los delicados, con candado y su motivo) y las elegidas, en orden. Datos inventados.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-vista-previa.png" alt="La vista previa del Informe maestro con las filas y los botones de Excel y PDF" loading="lazy">
+    <figcaption>Vista previa de 50 filas y 8 columnas, con la exportación completa a Excel y PDF. Datos inventados.</figcaption>
+  </figure>
+
 </section>
 
 <section id="ajustes">
@@ -5934,6 +6056,22 @@ footer{
     dejar los motivos con calma, por si la persona pide volver años después. En la tabla, el bocadillo verde junto al
     motivo enseña la nota entera al pasar el ratón por encima; en una tableta, al tocarlo.
   </p>
+  <p id="contrato-temporal-causa">
+    <strong>Causa de un contrato temporal.</strong> Desde la reforma laboral de 2022 un contrato temporal solo puede
+    tener una de dos causas, y el contrato tiene que decirla. Al elegir el tipo <em>Temporal</em> aparece
+    <em>Causa del contrato temporal</em>: <strong>circunstancias de la producción</strong> (un aumento imprevisible de
+    trabajo, una situación ocasional y previsible, o las <strong>vacaciones anuales</strong>) o
+    <strong>sustitución de otra persona</strong> (baja por incapacidad temporal, nacimiento y cuidado de menor,
+    excedencia con reserva de puesto, otra suspensión o permiso con reserva de puesto, completar una jornada reducida o
+    cubrir un puesto mientras se selecciona a quien lo ocupará, que dura tres meses como mucho y por eso pide su fecha de
+    vencimiento). En una sustitución se
+    dice <strong>a quién</strong>: se elige a una persona de la plantilla, y se enlaza a su ficha, o se escribe su nombre
+    si no lo es (otra empresa, alguien sin ficha). Una nota opcional recoge lo que haga falta; sale en el expediente que se
+    enseña en una inspección, así que no lleva datos de salud.
+    Un contrato temporal que sigue vivo no se guarda sin su causa; los que ya estaban anotados antes de existir esta
+    casilla salen en la tabla con <em>Falta la causa del contrato</em> hasta que se completan. Es lo que pide una
+    inspección: «temporal por vacaciones o por interinidad».
+  </p>
   <p id="profesionales-edad-genero">
     <strong>Edad y género de la plantilla.</strong> El botón <em>Edad y género</em> de la lista de profesionales
     cuenta la plantilla en activo por tramos de edad (por decenas) y por género, que es lo que piden cada año la
@@ -6986,13 +7124,106 @@ footer{
     se sigue pudiendo consultar, pero no se añade nada.
   </p>
 
+  <h4 id="expediente-inspeccion">Expediente para una inspección</h4>
+  <span class="ruta">Profesionales → (una fila) → Expediente para inspección (PDF) · Menú → Personal → Expedientes de personal</span>
+  <p>
+    Lo que una inspección de personal suele pedir, en un PDF sobrio y listo para imprimir. De cada persona salen sus
+    datos (nombre, NIF, puesto y ubicación habitual), su <strong>antigüedad</strong> desde la primera alta, su
+    <strong>turno</strong> del mes (convenio, porcentaje de jornada y los turnos del calendario laboral con su horario), sus
+    <strong>contratos</strong> con la causa de los temporales (producción, vacaciones incluidas, o sustitución, y a quién),
+    sus <strong>titulaciones</strong>, <strong>formaciones</strong> y <strong>reconocimientos médicos</strong>, los equipos
+    de protección entregados y los <strong>comunicados</strong> que se le han mandado con la fecha en que los firmó, los
+    recibió en papel o los leyó. Lo caducado sale en rojo y lo que caduca en 60 días, en ámbar. Lo que no consta se dice
+    («No consta ninguna titulación en el expediente») y un contrato temporal sin su causa sale con un aviso.
+  </p>
+  <p>
+    <strong>Lo que no lleva.</strong> No salen nóminas, partes de baja médica, amonestaciones, cuenta bancaria ni
+    documento de identidad. De los reconocimientos médicos salen solo la fecha y la caducidad, nunca su contenido, aunque
+    la nota del documento diga algo.
+  </p>
+  <ul>
+    <li><strong>De una persona.</strong> En la lista de profesionales, el menú <em>Acciones</em> de su fila ofrece
+      <em>Expediente para inspección (PDF)</em>. Hace falta el permiso «Sacar el expediente de una persona en PDF».</li>
+    <li><strong>De varias, en un solo PDF.</strong> <em>Personal → Expedientes de personal</em>. Se elige a la gente con
+      el mismo selector que los comunicados: <em>Toda la plantilla</em>, <em>Añadir un puesto</em>, <em>Añadir una
+      ubicación</em> o persona a persona, con buscador. Delante va una <strong>hoja resumen</strong> (la plantilla en
+      activo del centro, las personas por puesto, los contratos y la causa de los temporales) y después el expediente de
+      cada persona, por orden alfabético y cada uno en una página nueva. Hasta 300 personas en un documento: para más, por
+      puestos o ubicaciones. Mientras se genera, el botón se apaga y una barra avisa de que sigue trabajando. Hace falta
+      el permiso «Generar expedientes de varias personas».</li>
+    <li><strong>Quién se los lleva.</strong> Los dos permisos son delicados y de fábrica traen Dirección y RRHH. Cada
+      descarga queda registrada a nombre de cada persona incluida (quién la sacó y cuándo): en un generador con treinta
+      personas son treinta anotaciones. Sin el registro, no sale el PDF.</li>
+  </ul>
+  <p>
+    El PDF va en español, como el justificante de entrega, porque lo lee la administración. Adjuntar al final los
+    documentos del expediente (contratos, títulos) unidos al mismo PDF no está de momento.
+  </p>
+
+  <h4 id="accidentes-laborales">Accidentes laborales</h4>
+  <span class="ruta">Menú → Personal → Accidentes laborales</span>
+  <p>
+    El registro de accidentes e incidentes del personal, con lo que una inspección pide de ellos: qué pasó, la comunicación
+    oficial, la investigación y las medidas que se adoptaron. Tiene tres permisos, todos delicados y de fábrica para
+    Dirección y RRHH, que no se heredan entre sí: <strong>Ver los accidentes laborales</strong> (abre el registro y saca el
+    PDF), <strong>Llevar el registro de accidentes laborales</strong> (apuntar, corregir, medidas, cerrar; hace falta
+    también poder ver) y <strong>Ver la lesión de los accidentes laborales</strong> (la lesión, la parte del cuerpo y los
+    adjuntos, que son datos de salud).
+  </p>
+  <ul>
+    <li><strong>Apuntar.</strong> <em>Registrar un accidente</em>: la persona (también quien ya se fue), cuándo y dónde, el
+      tipo —<em>con baja</em>, <em>sin baja</em>, <em>in itinere</em> o <em>incidente sin lesión</em>—, si fue grave, muy
+      grave o mortal y qué pasó, sin diagnósticos. En un apartado aparte, para quien tiene el permiso de salud, la lesión y
+      la parte del cuerpo; quien no lo tiene puede apuntar el accidente, pero no ve ni escribe la lesión.</li>
+    <li><strong>Comunicación oficial.</strong> Depende del tipo. <em>Con baja</em> (y <em>in itinere</em> con baja): lleva
+      <strong>parte individual</strong>, que se envía a Delt@ en cinco días hábiles desde el accidente o la baja médica (la
+      fecha más tardía) y de la que se anotan la <strong>referencia de Delt@</strong> —el número de parte, que asigna Delt@ al
+      recibirlo— y la fecha en que se comunicó, siempre juntas. <em>Sin baja</em>: <strong>no hay parte individual ni número</strong>;
+      el accidente va en la <em>relación mensual de accidentes sin baja</em>, en los cinco primeros días hábiles del mes
+      siguiente (si un mes no hubo ninguno, no se presenta), y de él solo se anota la fecha en que se incluyó. Esa fecha se
+      anota, o se corrige, aunque el accidente ya esté cerrado, con el botón <em>Anotar la relación mensual</em> de la ficha, sin
+      reabrirlo: es lo único que se puede cambiar de un accidente cerrado y queda en el historial. Una baja con el alta el mismo día
+      se registra también como <em>sin baja</em>. Una
+      <strong>recaída</strong> lleva parte como cualquier accidente con baja: se apunta con la fecha del accidente original y,
+      como fecha de la baja, la de la recaída (el plazo cuenta desde ella). Un accidente <em>in itinere</em> sin baja
+      se trata como uno <em>sin baja</em>: va en la relación mensual, sin parte ni número, y con baja lleva parte como los demás. Un
+      <em>incidente sin lesión</em> no se comunica. Un accidente grave, muy grave o mortal en el centro de trabajo o en un
+      desplazamiento en jornada (o que afecte a más de cuatro personas: se marca también como grave), además, lleva el
+      <strong>aviso urgente a la autoridad laboral en 24 horas</strong>, que es una obligación aparte del parte: tiene su propio campo
+      (<em>Aviso urgente a la autoridad laboral dado el</em>, con fecha y hora), su propio estado («Aviso urgente sin dar:
+      vencía el…», «Aviso urgente dado el…») y hace falta para cerrar el accidente; el accidente <em>in itinere</em> no lo lleva.
+      Los días hábiles son de lunes a viernes sin los festivos del centro. <strong>Es un aviso orientativo</strong>: mandan la norma
+      (Orden de 16-12-1987 y Orden TAS/2926/2002) y quien lleva el registro. Un plazo vencido sale en rojo.</li>
+    <li><strong>Enlace con la baja del calendario laboral.</strong> Con fecha de baja, la ficha del accidente busca en el
+      calendario laboral de la persona una ausencia que empiece ese día y dice hasta cuándo dura; si no la hay, avisa para que
+      se anote allí, y desde la ficha se abre el calendario.</li>
+    <li><strong>Investigación.</strong> Causas, testigos, quién la hizo y cuándo. Los tres datos obligatorios van juntos.</li>
+    <li><strong>Medidas adoptadas.</strong> Cada una con su responsable, su plazo, su estado (<em>pendiente</em>, <em>en
+      curso</em>, <em>hecha</em> o <em>descartada</em>) y su fecha de cierre. No se borran: una descartada lleva su motivo, y
+      cada cambio queda en el historial.</li>
+    <li><strong>Corregir, cerrar y reabrir.</strong> Nada se borra. Un accidente abierto se corrige diciendo por qué, y lo
+      que decía antes queda guardado en <em>Correcciones y cambios</em>. Se cierra cuando tiene lo que tiene que tener: la
+      investigación (en un accidente con o sin baja), todas las medidas hechas o descartadas y, si lleva parte, la
+      comunicación oficial (referencia de Delt@ y fecha); un accidente sin baja se puede cerrar sin esperar a la relación
+      mensual, y mientras no se anote su fecha sigue saliendo como pendiente (o vencido) en la lista; si falta algo, Turnera dice qué. Cerrado no se toca, pero se puede reabrir diciendo por qué.</li>
+    <li><strong>Adjuntos.</strong> Un parte, un informe o fotos (PDF, JPG o PNG, hasta 10 MB), solo con el permiso de salud;
+      se guardan cifrados.</li>
+    <li><strong>Buscar y filtrar.</strong> Como en el resto de la aplicación: por palabras (persona, lugar o descripción),
+      con desplegables de varias opciones (tipo, estado, persona) y un rango de fechas.</li>
+    <li><strong>PDF.</strong> Cada accidente se saca en PDF para la inspección, con toda su historia. La lesión solo sale si
+      quien lo saca puede verla; si no, el PDF dice que es un dato reservado.</li>
+    <li><strong>Rastro.</strong> Consultar un accidente con su lesión, abrir un adjunto y sacar el PDF dejan registro a nombre
+      de la persona (quién lo hizo y cuándo), igual que el expediente de personal.</li>
+  </ul>
+
   <h4 id="comunicados">Comunicados a la plantilla</h4>
   <span class="ruta">Menú → Personal → Comunicados</span>
   <p>
     Para mandar a la plantilla un documento que tiene que constar que cada persona ha recibido: la información de
     protección de datos, la política de desconexión digital, el protocolo de acoso, la información de prevención de
-    riesgos, el plan de igualdad, las normas internas o un aviso. Hace falta el permiso «Mandar comunicados a la
-    plantilla», que de fábrica traen Dirección y RRHH.
+    riesgos, el plan de igualdad, el protocolo LGTBI, las normas internas, el código de conducta, la bienvenida al
+    trabajador, las normas de manipulación de alimentos, el protocolo de alerta meteorológica o un aviso. Hace falta el
+    permiso «Mandar comunicados a la plantilla», que de fábrica traen Dirección y RRHH.
   </p>
   <ul>
     <li><strong>Mandar.</strong> Se elige el tema, se pone un título, se sube el PDF (hasta 10 MB) y se elige a quién:
@@ -7094,8 +7325,9 @@ footer{
   <p>
     Cada parte de Laboral se enciende o se apaga por separado: <em>Nóminas</em>, <em>Certificados de
     retenciones</em>, <em>Expediente</em> y cada tema de los comunicados (protección de datos, desconexión digital,
-    protocolo de acoso, prevención de riesgos, plan de igualdad, normas internas y avisos). Hace falta el permiso «Configurar Laboral», que de
-    fábrica trae Dirección.
+    protocolo de acoso, prevención de riesgos, plan de igualdad, protocolo LGTBI, normas internas, código de conducta,
+    bienvenida, manipulación de alimentos, alerta meteorológica y avisos). Hace falta el permiso «Configurar Laboral»,
+    que de fábrica trae Dirección.
   </p>
   <p>
     Apagar una parte <strong>no borra nada</strong>: lo ya entregado sigue en <em>Mis documentos</em> de cada persona y en

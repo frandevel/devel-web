@@ -679,6 +679,7 @@ footer{
   <h2>Novedades de Turnera</h2>
   <p>Lo último, arriba</p>
   <ol>
+    <li><a href="#2026-12-03">3 de diciembre de 2026</a></li>
     <li><a href="#2026-12-01">1 de diciembre de 2026</a></li>
     <li><a href="#2026-11-28">28 de noviembre de 2026</a></li>
     <li><a href="#2026-11-26">26 de noviembre de 2026</a></li>
@@ -739,10 +740,76 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Errores corregidos</strong>: lo que fallaba, y ya no.</span></li>
 </ul>
 
+<section id="2026-12-03" class="version">
+  <div class="version__cabecera">
+    <h2>3 de diciembre de 2026</h2>
+    <span class="version__sello">Última versión</span>
+  </div>
+  <p class="version__numero">Versión <span translate="no">1.21.0-634e773</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>Nuevas características</h3>
+    <h4>Informe maestro: listados a medida</h4>
+    <ul>
+      <li>Menú → Informes y ajustes → Informe maestro. Elige de dónde sacar el listado (clientes, residentes de Estancias o personal), qué columnas quieres y en qué orden, filtra y ordena. Ves una vista previa y lo bajas a Excel o PDF. Los listados que repites se guardan como plantilla, para todo el centro o solo para ti.</li>
+      <li>Cada campo pide el mismo permiso que la pantalla de donde sale: si falta, sale con un candado que dice cuál.</li>
+      <li>Los datos delicados (salud, contacto e identidad) no se enseñan en la vista previa y, para exportarlos, se pide la aprobación de Dirección con un motivo. Quien aprueba recibe un correo con un enlace de un solo uso; lo aprobado vale 24 horas y para una sola descarga, y una petición que nadie decide caduca a los 7 días.</li>
+      <li>Cada exportación queda anotada, y las personas cuyos datos delicados salen lo saben en su rastro de accesos.</li>
+    </ul>
+    <h4>Accidentes laborales</h4>
+    <ul>
+      <li>Nuevo registro en Personal → Accidentes laborales, con lo que pide una inspección: qué pasó, la comunicación oficial, la investigación y las medidas adoptadas, con su responsable, plazo y estado. Hay accidentes con baja, sin baja, in itinere e incidentes sin lesión.</li>
+      <li>Turnera calcula los plazos (el parte de los accidentes con baja, la relación mensual de los accidentes sin baja y el aviso urgente de 24 horas de los graves) y pone en rojo los vencidos. Los accidentes sin baja, también los in itinere, van en la relación mensual, sin número de parte.</li>
+      <li>Cada accidente se saca en PDF para la inspección, con toda su historia. La lesión y los adjuntos son datos de salud: solo los ve quien tiene ese permiso, y cada consulta queda anotada.</li>
+      <li>Nada se borra: las correcciones quedan en el historial y un accidente cerrado se puede reabrir diciendo por qué.</li>
+    </ul>
+    <h4>Expediente de personal para una inspección</h4>
+    <ul>
+      <li>En un solo PDF, listo para imprimir, lo que una inspección de personal suele pedir: datos, antigüedad, turno del mes, contratos, titulaciones, formaciones, reconocimientos médicos, equipos de protección y comunicados firmados. Lo caducado sale en rojo y lo que caduca en 60 días, en ámbar.</li>
+      <li>Se saca de una persona, desde la lista de profesionales, o de varias (hasta 300) en Personal → Expedientes de personal, con una hoja resumen delante.</li>
+      <li>No lleva nóminas, partes de baja, cuenta bancaria ni documento de identidad, y de los reconocimientos médicos solo la fecha y la caducidad. Cada descarga queda anotada a nombre de cada persona incluida.</li>
+    </ul>
+    <h4>Causa del contrato temporal</h4>
+    <ul>
+      <li>Un contrato temporal dice su causa: circunstancias de la producción (vacaciones incluidas) o sustitución de otra persona, con a quién sustituye. Un temporal sin causa no se puede guardar, y los que ya existían salen con el aviso «Falta la causa del contrato» hasta completarlos.</li>
+    </ul>
+    <h4>Cancelaciones y «No vino» en el historial del cliente</h4>
+    <ul>
+      <li>Encima del historial de visitas, un aviso resume los últimos 12 meses: cuántas citas se cancelaron, cuántas veces el cliente no vino y de quién fue la causa (del cliente, del centro o externa).</li>
+      <li>Con el interruptor «Mostrar cancelaciones», cada cita cancelada o con «No vino» sale en una fila compacta con su fecha, servicio, profesional, tipo y quién la registró (la persona y su rol, o «Portal de reservas»). Al desplegarla se lee el motivo, y «Ver cita» abre esa cita en la agenda.</li>
+      <li>Las citas creadas por error no salen nunca. Lo ve quien puede ver clientes y citas.</li>
+    </ul>
+    <h4>Comunicados a la plantilla</h4>
+    <ul>
+      <li>Nuevos comunicados para mandar a la plantilla: bienvenida, manipulación de alimentos, alerta meteorológica, protocolo LGTBI y código de conducta.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Mejoras</h3>
+    <h4>TPV</h4>
+    <ul>
+      <li>Cuando el botón «Cobrar» está apagado, al pasar el ratón por encima (o llegar con el tabulador) un aviso dice qué falta: elegir cliente o profesional, añadir algo al ticket, anotar lecturas obligatorias, elegir la forma de pago, cuadrar el reparto… En cuanto se cumple una cosa desaparece de la lista.</li>
+      <li>En la venta sin cita, lo que se va anotando de los parámetros del aparato se ve en la propia línea del ticket, sin volver a abrir el diálogo.</li>
+    </ul>
+    <h4>Barra superior</h4>
+    <ul>
+      <li>A 1366 píxeles de ancho la barra de arriba ya no se sale de la pantalla ni saca una barra de desplazamiento: el aviso de «Usando datos de demostración» se acorta con puntos suspensivos.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Errores corregidos</h3>
+    <ul>
+      <li>Los informes y listados con un rango de fechas ya no traen el día siguiente al último: al elegir un solo día se ve solo ese día (citas, cobros, informe diario, caja, bonos y movimientos de stock).</li>
+      <li>Al mover la fecha de alta desde la ficha, un contrato temporal ya no pierde su causa.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-12-01" class="version">
   <div class="version__cabecera">
     <h2>1 de diciembre de 2026</h2>
-    <span class="version__sello">Última versión</span>
   </div>
   <p class="version__numero">Versión <span translate="no">1.19.1-8eca411</span></p>
 

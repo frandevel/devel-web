@@ -1555,6 +1555,11 @@ footer{
     <strong>Reklamation</strong> wird mit einem großen roten Ausrufezeichen markiert: Mit der Maus darüber sieht man, was notiert wurde, von wem und wann.
   </p>
 
+  <p>
+    <strong>Stornierungen im Verlauf.</strong> Über dem Besuchsverlauf fasst ein Hinweis die letzten 12 Monate zusammen: wie viele Termine storniert wurden (und wie oft der Kunde <em>nicht erschienen</em>, was gesondert gezählt wird) und wer die Ursache war: der Kunde, der Betrieb oder extern. Der Verlauf sieht aus wie immer; mit dem Schalter
+    <em>Stornierungen anzeigen</em> jeder stornierte Termin oder Termin mit „Nicht erschienen“ erscheint in einer kompakten Zeile, zwischen den Besuchen und nach Datum geordnet: Leistung, Fachkraft, die Art, wer ihn erfasst hat (die Person und ihre Rolle, oder „Buchungsportal“, wenn der Kunde selbst ihn im Portal storniert hat) und, wenn die Zeile aufgeklappt wird, der Grund. <em>Termin ansehen</em> öffnet diesen Termin im Kalender. Die Termine <strong>versehentlich angelegten</strong> erscheinen nie, auch nicht im Hinweis. Sichtbar ist dies für alle, die Kunden und Termine einsehen dürfen; ohne die Berechtigung, Termine einzusehen, erscheinen weder der Hinweis noch der Schalter.
+  </p>
+
   <figure>
     <img src="/turnera/manual/imagenes/en/07-ficha-cliente.png" alt="Eine Kundenakte mit den Daten, dem Verlauf und den Wertkarten" loading="lazy">
     <figcaption>Eine Kundenakte. Telefonnummer und E-Mail-Adresse sind Links.</figcaption>
@@ -1762,7 +1767,7 @@ footer{
 
   <p>
     <strong>Gerätewerte auf einem Beleg ohne Termin.</strong> Eine Gerätebehandlung trägt im Reiter die <em>Braucht Gerätewerte</em>. Im Beleg sagt seine Zeile <em>Fehlen: …</em> und der Schaltfläche
-    <em>Werte erfassen</em> öffnet die Gerätefelder; die Pflichtfelder sind markiert, und zur Orientierung steht daneben, was dem Kunden beim letzten Mal eingestellt wurde. Bis die Pflichtfelder erfasst sind, <em>Kassieren</em> bleibt „Kassieren“ deaktiviert. Das Erfasste wird mit dem Verkauf gespeichert und erscheint im Verlauf des Kunden genau wie das eines Termins. Zum Erfassen braucht man dieselbe Berechtigung wie beim Termin, <em>Gerätesitzung erfassen</em>; wer sie nicht hat, sieht diese Leistungen im Reiter nicht und kassiert sie über seinen Termin. Wenn der Beleg von einem Termin kommt, werden seine Werte im Termin erfasst: Eine Leistung mit Pflichtwerten, die nicht zum Termin gehört, kann auf diesem Beleg nicht kassiert werden, und die Zeile sagt, dass sie entfernt oder dem Termin hinzugefügt werden muss. Wenn ein Termin mit einem Beleg zusammengeführt wird, der bereits von Hand hinzugefügte Leistungen enthielt, passiert dasselbe.
+    <em>Werte erfassen</em> öffnet die Felder des Geräts, mit markierten Pflichtfeldern und, als Anhaltspunkt, dem, was dem Kunden beim letzten Mal eingestellt wurde. Was eingetragen wird, ist bereits in der Zeile des Belegs selbst zu sehen (<em>Eingetragen: Joule: 12 J, …</em>, und pro Einheit, wenn die Leistung mehrfach erbracht wird), ohne die Schaltfläche erneut zu öffnen. Solange die Pflichtfelder nicht eingetragen sind, <em>Kassieren</em> bleibt „Kassieren“ deaktiviert. Das Erfasste wird mit dem Verkauf gespeichert und erscheint im Verlauf des Kunden genau wie das eines Termins. Zum Erfassen braucht man dieselbe Berechtigung wie beim Termin, <em>Gerätesitzung erfassen</em>; wer sie nicht hat, sieht diese Leistungen im Reiter nicht und kassiert sie über seinen Termin. Wenn der Beleg von einem Termin kommt, werden seine Werte im Termin erfasst: Eine Leistung mit Pflichtwerten, die nicht zum Termin gehört, kann auf diesem Beleg nicht kassiert werden, und die Zeile sagt, dass sie entfernt oder dem Termin hinzugefügt werden muss. Wenn ein Termin mit einem Beleg zusammengeführt wird, der bereits von Hand hinzugefügte Leistungen enthielt, passiert dasselbe.
   </p>
 
   <p>
@@ -1825,6 +1830,10 @@ footer{
       Zahlungen</em>. Da heute nicht bezahlt wird, verschwinden Zahlungsart, Aufteilung und übergebener Betrag, und die Schaltfläche heißt nun <em>Als offenen Betrag erfassen</em>. Die Zahlungsart wird an dem Tag gewählt, an dem bezahlt wird.</li>
     <li><strong>Gegeben</strong>: Tragen Sie ein, was Sie bekommen, und der Bildschirm rechnet das Rückgeld aus.</li>
   </ul>
+
+  <p>
+    <strong>Was vor dem Kassieren noch fehlt.</strong> Solange die Schaltfläche <em>Kassieren</em> ausgegraut ist, erscheint beim Darüberfahren mit der Maus (oder beim Erreichen mit der Tabulatortaste) ein Hinweis mit dem, was fehlt, formuliert als das, was zu tun ist: Kunde oder Fachkraft wählen, etwas zum Beleg hinzufügen, die Pflichtwerte des Geräts eintragen, die Zahlungsart wählen, die Geschenkkarte vervollständigen, die Aufteilung der Zahlung oder den Teilbetrag abstimmen usw. Fehlt mehr als eine Sache, erscheinen alle in einer Liste untereinander. Sobald eine erfüllt ist, verschwindet sie aus der Liste, und wenn keine mehr übrig ist, wird die Schaltfläche aktiv.
+  </p>
 
   <p>
     <strong>Wertkarten und Zahlungsart.</strong> Hat der Kunde Wertkarten, die einen Teil des Bons bezahlen, steht als Zahlungsart <em>Gutschein</em>. Die Wahl von <em>Karte</em> oder <em>Bargeld</em> entfernt die Wertkarten nicht: Sie bezahlen weiter ihre Sitzungen, und diese Zahlungsart gilt für den Rest, wie darunter mit dem Betrag angezeigt. Soll eine Wertkarte für eine Sitzung nicht verwendet werden, wird sie in ihrer Zeile abgewählt.
@@ -2867,6 +2876,64 @@ footer{
     Eine Erstattung zählt an dem Tag, an dem sie gemacht wurde, negativ und in ihrer Zahlungsart: Wurden heute 12,50 € bar erstattet, ist das Bargeld des Tages 12,50 weniger. Als Guthaben Erstattetes erscheint in der Zahlungsart
     <em>Guthaben</em>, negativ; was später mit diesem Guthaben bezahlt wird, erscheint dort positiv. Bei Geschenkkarten ist es genauso: Ihr Verkauf geht in die Zahlungsart, mit der sie bezahlt wurde, und was mit ihnen ausgegeben wird, erscheint in der Zeile <em>Geschenkkarte</em>, die kein Geld in der Kasse ist. Und bei den meistverkauften Behandlungen zählt eine verkaufte und erstattete nicht als verkauft.
   </p>
+  <h3 id="informe-maestro">Der Master-Bericht: Listen nach Maß</h3>
+  <span class="ruta">Menü → Berichte und Einstellungen → Master-Bericht</span>
+  <p>
+    Er dient dazu, eine Liste zu erstellen, die die anderen Berichte nicht liefern: <em>„die aufgenommenen Personen mit ihrem Zimmer und Aufnahmedatum, nach Stockwerk sortiert“</em>, <em>„das Personal mit abgelaufener Fortbildung“</em> oder <em>„die Kunden, die im letzten Jahr nicht erschienen sind“</em>. Es ist kein freier Generator: Es gibt <strong>drei Quellen</strong>
+    (die Kunden des Betriebs, die Bewohner der Aufenthalte und das Personal) und für jede eine geschlossene Liste von Feldern. Sie wählen, welche Felder Sie möchten und in welcher Reihenfolge, filtern und sortieren; Sie schreiben nie Abfragen und verknüpfen auch keine Daten nach eigenem Gutdünken. Sichtbar ist er nur für Personen mit der Berechtigung <em>Den Master-Bericht verwenden</em> (ab Werk die Leitung).
+  </p>
+  <p>
+    <strong>Welche Quellen erscheinen.</strong> Jede Quelle erscheint nur, wenn Ihr Benutzer die Karteien dieser Personen öffnen darf: <em>Kunden</em> mit der Berechtigung, Kunden einzusehen, <em>Bewohner</em> mit der, Aufenthalte einzusehen (und mit dem Modul Aufenthalte), <em>Personal</em> mit der, Personal einzusehen. Innerhalb einer Quelle verlangt jedes Feld zusätzlich die Berechtigung des Bildschirms, aus dem es stammt (Diäten, Tarife, Schulden, Gutscheine, Einwilligungen, Vertrag; und bei Kunden alle Kontaktdaten: Telefone, E-Mail, Adresse und Mitteilungen erfordern <em>Telefonnummern und E-Mails sehen</em>, wie ihre Kartei): ohne sie erscheint das Feld mit einem <strong>Schloss</strong> das angibt, welche Berechtigung fehlt. Felder eines Moduls, das der Betrieb nicht hat, erscheinen nicht.
+  </p>
+  <p>
+    <strong>Die vier Schritte.</strong>
+  </p>
+  <ol>
+    <li><strong>Quelle.</strong> Karten mit den Quellen, die Sie verwenden dürfen. Beim Wechseln der Quelle wird die Auswahl geleert.</li>
+    <li><strong>Spalten.</strong> Links die Felder nach Gruppen mit einer Suche (ohne Beachtung von Akzenten und Groß-/Kleinschreibung); rechts die gewählten Spalten mit Pfeilen zum Verschieben nach oben und unten und einem Kreuz zum Entfernen. Die Datei enthält die Spalten in dieser Reihenfolge.</li>
+    <li><strong>Filter und Sortierung.</strong> <em>Stichtag</em> zählt, wer an diesem Tag anwesend war (leer bedeutet heute: aufgenommen und nicht entlassen, mit gültigem Aufnahmezeitraum, Kunde bereits angelegt). Jeder Filter entspricht dem Typ des Feldes: Wörter für einen Text, ein oder mehrere Werte für eine Liste, Ja oder Nein, oder ein Von/Bis für Daten und Zahlen. Die Sortierung erlaubt bis zu vier Kriterien, jeweils aufsteigend oder absteigend.</li>
+    <li><strong>Vorschau und Export.</strong> Die ersten 50 Zeilen und die ersten 8 Spalten (passt ohne seitliches Scrollen; gibt es mehr, weist der Bildschirm darauf hin) mit der Gesamtzahl der Zeilen. <em>Excel</em> und <em>PDF</em> laden
+      <strong>alle</strong> Zeilen und Spalten herunter; das PDF erscheint im Querformat, mit Datum, Zeilenanzahl und den angewendeten Filtern. Während es vorbereitet wird, zeigt die Schaltfläche dies an.</li>
+  </ol>
+  <p>
+    <strong>Vorlagen.</strong> Eine Liste kann als Vorlage gespeichert werden <em>für den ganzen Betrieb</em> oder <em>nur Ihre</em>. Die Liste der Vorlagen zeigt die Quelle, wer sie erstellt hat, wer sie sehen kann und wann sie zuletzt exportiert wurde; sie können geöffnet, <em>dupliziert</em> (die Kopie gehört Ihnen und Sie können sie ändern) und zurückgezogen werden (nur von der Person, die sie erstellt hat). Das Datum „Stichtag“ wird nicht gespeichert: Es wird jedes Mal für heute abgefragt. Das Öffnen oder Exportieren einer Vorlage aus einer Quelle, auf die Sie keinen Zugriff haben, führt zu einer Fehlermeldung, die angibt, welche Berechtigung fehlt, und solche Vorlagen erscheinen nicht einmal in der Liste. Wenn Sie eines ihrer Felder nicht verwenden dürfen, wird es entfernt und Sie werden darüber informiert, welche.
+  </p>
+  <p>
+    <strong>Sensible Daten.</strong> Als sensibel gelten die Daten zur <em>Gesundheit</em> (Medikation, Fixierungen, ärztliche Untersuchung), die Daten zu den <em>Kontaktdaten</em> (Telefon, E-Mail, Adresse, Postleitzahl, Ort) und die Daten zur
+    <em>Identität</em> (NIF, DNI, NIE). Sie können als Spalte, Filter oder Sortierung gewählt werden (sie erscheinen mit einem Schloss, das angibt, welcher Art sie sind), aber <strong>sie werden in der Vorschau nie angezeigt</strong>, die sie weglässt, nicht danach filtert oder sortiert und dies angibt. Bei ihnen erscheint statt <em>Excel</em> und <em>PDF</em> steht dort <em>Genehmigung beantragen</em>.
+  </p>
+  <p>
+    <strong>Die Genehmigung der Leitung beantragen.</strong> Die Anfrage enthält eine <strong>Grund</strong> (was die genehmigende Person liest) und bewahrt eine exakte Kopie dessen auf, was beantragt wird. Personen mit der Berechtigung <em>Exporte des Master-Berichts genehmigen</em> erhalten eine E-Mail (an die mit ihrem Benutzer verknüpfte Person; hat keine eine E-Mail-Adresse, an die der Leitung des Betriebs) mit einem Link <strong>einmalig</strong> der zusätzlich eine Anmeldung verlangt; der Link enthält keine Daten. Die genehmigende Person sieht, wer die Anfrage stellt, wofür, <strong>wie viele Zeilen sie enthalten würde</strong> (beim Öffnen gezählt, zum Stichtag des Berichts: heute, wenn kein „Stichtag“ angegeben ist) und welche Spalten (mit markierten sensiblen), Filter und Sortierung; sie können <em>genehmigen</em> oder <em>ablehnen</em> (beim Ablehnen ist eine Begründung erforderlich, die die antragstellende Person liest). <strong>Niemand entscheidet über die eigene Anfrage.</strong> Das Genehmigte gilt <strong>24 Stunden und für einen einzigen Download</strong>, und nur für die genau genehmigte Liste. Eine Anfrage, über die niemand entscheidet, läuft nach 7 Tagen ab. Alles lässt sich verfolgen unter <em>Master-Bericht → Meine Anfragen</em>: ausstehend, genehmigt, abgelehnt, zurückgezogen, abgelaufen oder heruntergeladen; die genehmigende Person sieht zusätzlich die ausstehenden Anfragen des Betriebs und die zuletzt entschiedenen.
+  </p>
+  <p>
+    <strong>Wer beantragen kann.</strong> Um eine Genehmigung zu beantragen, muss der Benutzer <strong>mit einem Mitarbeiter mit E-Mail-Adresse verknüpft</strong>sein: So erhalten sie immer die Entscheidung. Sie erhalten eine E-Mail, wenn die genehmigende Person sich entscheidet zu <strong>genehmigen</strong>, oder zu <strong>ablehnen</strong>
+    (mit dem Kommentar) und wenn die Anfrage <strong>abläuft</strong> (niemand hat innerhalb von 7 Tagen entschieden, oder sie wurde genehmigt und nicht innerhalb von 24 Stunden heruntergeladen). Ohne diese Verknüpfung <em>Genehmigung beantragen</em> erscheint deaktiviert und sagt, was zu tun ist. Wer mit Selbstgenehmigung exportiert, ist davon nicht betroffen, da keine E-Mail zu versenden ist.
+  </p>
+  <p>
+    <strong>Die Einstellung des Betriebs.</strong> Auf demselben Bildschirm hat, wer genehmigen darf, den Schalter <em>Wer genehmigen darf, exportiert sensible Daten, ohne die Genehmigung einer anderen Person zu beantragen</em>. Er ist standardmäßig <strong>eingeschaltet</strong>: Diese Personen exportieren direkt (mit denselben Protokollzeilen). Ist er ausgeschaltet, müssen auch sie die Genehmigung beantragen und eine andere Person entscheidet. Gibt es keine andere Person mit der Berechtigung, teilt das Programm dies beim Beantragen mit.
+  </p>
+  <p>
+    <strong>Grenzen und Protokoll.</strong> Eine Liste darf nicht mehr als <strong>5.000 Zeilen</strong> umfassen und nicht länger als einige Sekunden dauern: Wird dies überschritten, nennt die Fehlermeldung die Anzahl der Zeilen und welcher Filter hinzugefügt werden sollte. Jeder Export wird protokolliert (wer, wann, welche Quelle, Spalten und Filter, wie viele Zeilen und in welchem Format) und ist einsehbar unter
+    <em>Verwaltung → Zugriffe auf Karteien</em> als <em>Liste des Master-Berichts</em>. Bei sensiblen Daten wird außerdem
+    <strong>wird bei jeder enthaltenen Person vermerkt</strong> dass ihre Daten herausgegeben wurden, wer sie mitgenommen hat und in welchem Export: eine Zeile pro Kunde oder Bewohner in <em>Zugriffe auf Karteien</em> und eine pro Mitarbeiter im Protokoll des Personals. Kann der Eintrag nicht erfolgen, wird die Datei nicht ausgeliefert, und die Genehmigung bleibt ungenutzt. Die genehmigende Person kann außerdem die Vorlagen anderer Personen zurückziehen.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-pedir-aprobacion.png" alt="Der letzte Schritt des Master-Berichts mit Kontaktdaten: Die Vorschau zeigt sie nicht und die Schaltfläche lautet Genehmigung beantragen" loading="lazy">
+    <figcaption>Bei sensiblen Daten lässt die Vorschau diese weg und es wird eine Genehmigung beantragt. Erfundene Daten.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-aprobar.png" alt="Die Seite, die der Link in der E-Mail öffnet: wer beantragt, wofür, Spalten und Filter, und die Schaltfläche Entscheiden" loading="lazy">
+    <figcaption>Die Seite des Links in der E-Mail: alles Beantragte auf einen Blick, und Entscheiden zum Genehmigen oder Ablehnen. Erfundene Daten.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-columnas.png" alt="Der Spaltenschritt des Master-Berichts mit den Feldern nach Gruppen, Schlössern und den gewählten Spalten" loading="lazy">
+    <figcaption>Spalten: die Felder nach Gruppen (sensible mit Schloss und Begründung) und die gewählten, in Reihenfolge. Erfundene Daten.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-vista-previa.png" alt="Die Vorschau des Master-Berichts mit den Zeilen und den Schaltflächen für Excel und PDF" loading="lazy">
+    <figcaption>Vorschau mit 50 Zeilen und 8 Spalten, mit dem vollständigen Export nach Excel und PDF. Erfundene Daten.</figcaption>
+  </figure>
+
 </section>
 
 <section id="ajustes">
@@ -4832,6 +4899,11 @@ footer{
     <strong>Ein- und Austritte, Vertrag.</strong> Mit dem Modul Arbeitsrecht speichert die Schaltfläche <em>Ein- und Austritte, Vertrag</em> in der Karteikarte jeden Beschäftigungszeitraum der Person: Geht sie und kommt Jahre später wieder, sieht man alle. Jeder Austritt hat seinen
     <strong>Grund</strong> (Vertragsende, das Unternehmen verlängert nicht, freiwilliger Austritt, Kündigung, Probezeit nicht bestanden, Ende der Abrufbeschäftigung, Ruhestand, Todesfall oder Sonstiges) und eine Notiz zu den Umständen. Die Notiz wird in einem eigenen Fenster geschrieben, mit <strong>Notiz schreiben</strong>, und sie erlaubt Fettdruck, Kursivschrift und Listen: So lassen sich die Gründe in Ruhe festhalten, falls die Person Jahre später zurückkommen möchte. In der Tabelle zeigt die grüne Sprechblase neben dem Grund die ganze Notiz, wenn man mit der Maus darüberfährt; auf einem Tablet, wenn man sie antippt.
   </p>
+  <p id="contrato-temporal-causa">
+    <strong>Grund eines befristeten Vertrags.</strong> Seit der Arbeitsmarktreform 2022 kann ein befristeter Vertrag nur einen von zwei Gründen haben, und der Vertrag muss ihn nennen. Wenn Sie die Art <em>Befristet</em> wählen, erscheint
+    <em>Grund des befristeten Vertrags</em>: <strong>Produktionsumstände</strong> (ein unvorhersehbarer Arbeitsanstieg, eine gelegentliche und vorhersehbare Situation oder der <strong>Jahresurlaub</strong>) oder
+    <strong>Vertretung einer anderen Person</strong> (Krankschreibung wegen vorübergehender Arbeitsunfähigkeit, Geburt und Betreuung eines Kindes, Beurlaubung mit Arbeitsplatzgarantie, eine andere Aussetzung oder Freistellung mit Arbeitsplatzgarantie, Ergänzung einer verkürzten Arbeitszeit oder Besetzung einer Stelle während der Auswahl der künftigen Stelleninhaberin bzw. des künftigen Stelleninhabers, die höchstens drei Monate dauert und deshalb ein Ablaufdatum verlangt). Bei einer Vertretung wird angegeben, <strong>für wen</strong>: Man wählt eine Person aus der Belegschaft, die mit ihrer Kartei verknüpft wird, oder schreibt ihren Namen, wenn sie nicht dazugehört (anderes Unternehmen, jemand ohne Kartei). Eine optionale Notiz nimmt auf, was nötig ist; sie erscheint in der Akte, die bei einer Inspektion vorgelegt wird, und darf daher keine Gesundheitsdaten enthalten. Ein befristeter Vertrag, der noch läuft, wird nicht ohne seinen Grund gespeichert; die bereits vor Einführung dieses Feldes erfassten erscheinen in der Tabelle mit <em>Vertragsgrund fehlt</em> bis sie vervollständigt werden. Das verlangt eine Inspektion: „befristet wegen Urlaub oder Vertretung“.
+  </p>
   <p id="profesionales-edad-genero">
     <strong>Alter und Geschlecht der Belegschaft.</strong> Der Knopf <em>Alter und Geschlecht</em> in der Mitarbeiterliste zählt die aktive Belegschaft nach Altersgruppen (in Jahrzehnten) und nach Geschlecht, wie es die jährliche Beschäftigungsstatistik und der Gleichstellungsplan verlangen. Man kann nach Geschlecht, Alter oder Geburtsdatum filtern, und
     <em>Liste herunterladen</em> lädt die Personen, die den Filtern entsprechen, in eine Datei für Excel herunter.
@@ -5573,10 +5645,52 @@ footer{
     Die Dokumente werden verschlüsselt gespeichert. Die Akte lässt sich in den Arbeitsrecht-Einstellungen abschalten: Vorhandenes kann man weiter ansehen, aber nichts hinzufügen.
   </p>
 
+  <h4 id="expediente-inspeccion">Akte für eine Inspektion</h4>
+  <span class="ruta">Mitarbeitende → (eine Zeile) → Akte für Inspektion (PDF) · Menü → Personal → Personalakten</span>
+  <p>
+    Was eine Personalinspektion üblicherweise verlangt, in einem nüchternen, druckfertigen PDF. Zu jeder Person erscheinen ihre Daten (Name, NIF, Stelle und üblicher Standort), ihre <strong>Betriebszugehörigkeit</strong> seit der ersten Anmeldung, ihre
+    <strong>Schicht</strong> des Monats (Tarifvertrag, Beschäftigungsgrad und die Schichten des Arbeitskalenders mit ihren Zeiten), ihre
+    <strong>Verträge</strong> mit dem Grund der befristeten (Produktion, einschließlich Urlaub, oder Vertretung, und für wen), ihre <strong>Qualifikationen</strong>, <strong>Schulungen</strong> und <strong>ärztliche Untersuchungen</strong>, die ausgehändigte Schutzausrüstung und die <strong>Mitteilungen</strong> , die ihr zugesandt wurden, mit dem Datum, an dem sie sie unterschrieben, in Papierform erhalten oder gelesen hat. Abgelaufenes erscheint rot, was innerhalb von 60 Tagen abläuft, bernsteinfarben. Was nicht vorliegt, wird angegeben („Keine Qualifikation in der Akte vermerkt“), und ein befristeter Vertrag ohne Grund erscheint mit einem Hinweis.
+  </p>
+  <p>
+    <strong>Was nicht enthalten ist.</strong> Gehaltsabrechnungen, ärztliche Krankmeldungen, Abmahnungen, Bankkonto und Ausweisdokument erscheinen nicht. Von den ärztlichen Untersuchungen erscheinen nur das Datum und das Ablaufdatum, nie ihr Inhalt, auch wenn die Notiz des Dokuments etwas dazu sagt.
+  </p>
+  <ul>
+    <li><strong>Für eine Person.</strong> In der Liste der Mitarbeitenden bietet das Menü <em>Aktionen</em> in ihrer Zeile
+      <em>Akte für Inspektion (PDF)</em>an. Erforderlich ist die Berechtigung „Die Akte einer Person als PDF erstellen“.</li>
+    <li><strong>Für mehrere, in einem einzigen PDF.</strong> <em>Personal → Personalakten</em>. Die Personen werden mit demselben Auswahlfeld gewählt wie bei den Mitteilungen: <em>Ganze Belegschaft</em>, <em>Stelle hinzufügen</em>, <em>Standort hinzufügen</em> oder Person für Person, mit Suche. Voran steht ein <strong>Übersichtsblatt</strong> (die aktive Belegschaft des Betriebs, die Personen nach Stelle, die Verträge und der Grund der befristeten) und danach die Akte jeder Person, in alphabetischer Reihenfolge und jeweils auf einer neuen Seite. Bis zu 300 Personen in einem Dokument: für mehr nach Stellen oder Standorten vorgehen. Während der Erstellung ist die Schaltfläche ausgegraut und ein Balken zeigt an, dass weitergearbeitet wird. Erforderlich ist die Berechtigung „Akten mehrerer Personen erstellen“.</li>
+    <li><strong>Wer sie erhält.</strong> Beide Berechtigungen sind sensibel und werden ab Werk der Leitung und der Personalabteilung erteilt. Jeder Download wird auf den Namen jeder enthaltenen Person protokolliert (wer ihn erstellt hat und wann): bei einem Generator mit dreißig Personen sind das dreißig Einträge. Ohne das Protokoll wird das PDF nicht erstellt.</li>
+  </ul>
+  <p>
+    Das PDF ist auf Spanisch, wie der Zustellnachweis, da es von der Behörde gelesen wird. Die Dokumente der Akte (Verträge, Zeugnisse) am Ende demselben PDF anzuhängen, ist derzeit nicht möglich.
+  </p>
+
+  <h4 id="accidentes-laborales">Arbeitsunfälle</h4>
+  <span class="ruta">Menü → Personal → Arbeitsunfälle</span>
+  <p>
+    Das Register der Unfälle und Vorfälle des Personals, mit dem, was eine Inspektion dazu verlangt: was geschehen ist, die amtliche Meldung, die Untersuchung und die ergriffenen Maßnahmen. Es gibt drei Berechtigungen, alle sensibel und ab Werk der Leitung und der Personalabteilung zugeteilt, die nicht aufeinander aufbauen: <strong>Arbeitsunfälle einsehen</strong> (öffnet das Register und erstellt das PDF), <strong>Das Arbeitsunfallregister führen</strong> (erfassen, korrigieren, Maßnahmen, abschließen; Einsehen ist ebenfalls erforderlich) und <strong>Die Verletzung bei Arbeitsunfällen einsehen</strong> (die Verletzung, die betroffene Körperstelle und die Anhänge, die Gesundheitsdaten sind).
+  </p>
+  <ul>
+    <li><strong>Anmelden.</strong> <em>Einen Unfall erfassen</em>: die Person (auch wer bereits ausgeschieden ist), wann und wo, die Art —<em>mit Krankschreibung</em>, <em>ohne Krankschreibung</em>, <em>in itinere</em> oder <em>Vorfall ohne Verletzung</em>—, ob er schwer, sehr schwer oder tödlich war und was geschehen ist, ohne Diagnosen. In einem eigenen Abschnitt, für Personen mit der Gesundheitsberechtigung, die Verletzung und die Körperstelle; wer sie nicht hat, kann den Unfall erfassen, sieht und schreibt die Verletzung aber nicht.</li>
+    <li><strong>Amtliche Meldung.</strong> Das hängt von der Art ab. <em>Mit Krankschreibung</em> (und <em>in itinere</em> mit Krankschreibung): Er erfordert eine
+      <strong>Einzelanzeige</strong>, die innerhalb von fünf Werktagen nach dem Unfall oder der Krankschreibung (je nachdem, was später liegt) an Delt@ (das elektronische System der spanischen Sozialversicherung zur Meldung von Arbeitsunfällen) übermittelt wird und von der die <strong>Delt@-Referenz</strong> — die Nummer der Anzeige, die Delt@ beim Empfang vergibt — und das Datum der Übermittlung stets gemeinsam erfasst werden. <em>Ohne Krankschreibung</em>: <strong>gibt es weder eine Einzelanzeige noch eine Nummer</strong>; der Unfall wird in die <em>Monatsliste der Unfälle ohne Krankschreibung</em>aufgenommen, in den ersten fünf Werktagen des Folgemonats (gab es in einem Monat keinen, wird keine eingereicht), und es wird nur das Datum erfasst, an dem er aufgenommen wurde. Dieses Datum wird erfasst oder korrigiert, auch wenn der Unfall bereits abgeschlossen ist, mit der Schaltfläche <em>Monatsliste erfassen</em> in der Kartei, ohne ihn wieder zu öffnen: Es ist das Einzige, was bei einem abgeschlossenen Unfall geändert werden kann, und es wird im Verlauf festgehalten. Eine Krankschreibung mit Gesundschreibung am selben Tag wird ebenfalls erfasst als <em>ohne Krankschreibung</em>. Ein
+      <strong>Rückfall</strong> erfordert eine Anzeige wie jeder Unfall mit Krankschreibung: Er wird mit dem Datum des ursprünglichen Unfalls erfasst und als Datum der Krankschreibung mit dem des Rückfalls (die Frist läuft ab diesem). Ein Unfall <em>in itinere</em> ohne Krankschreibung wird behandelt wie einer <em>ohne Krankschreibung</em>: Er steht in der Monatsliste, ohne Anzeige und Nummer, und mit Krankschreibung erfordert er eine Anzeige wie die übrigen. Ein
+      <em>Vorfall ohne Verletzung</em> wird nicht gemeldet. Ein schwerer, sehr schwerer oder tödlicher Unfall am Arbeitsplatz oder auf einem Weg während der Arbeitszeit (oder einer, der mehr als vier Personen betrifft: er wird ebenfalls als schwer markiert) erfordert zusätzlich die
+      <strong>dringende Meldung an die Arbeitsbehörde innerhalb von 24 Stunden</strong>, die eine von der Anzeige getrennte Pflicht ist: Sie hat ein eigenes Feld (<em>Dringende Meldung an die Arbeitsbehörde erfolgt am</em>, mit Datum und Uhrzeit), einen eigenen Status („Dringende Meldung nicht erfolgt: Frist abgelaufen am…“, „Dringende Meldung erfolgt am…“) und ist zum Abschluss des Unfalls erforderlich; der Unfall <em>in itinere</em> erfordert sie nicht. Werktage sind Montag bis Freitag ohne die Feiertage des Betriebs. <strong>Es ist ein Richthinweis</strong>: Maßgeblich sind die Vorschrift (Ministerialverordnung vom 16.12.1987 und Ministerialverordnung TAS/2926/2002) und die Person, die das Register führt. Eine überschrittene Frist erscheint rot.</li>
+    <li><strong>Verknüpfung mit der Krankschreibung im Arbeitskalender.</strong> Bei einem Krankschreibungsdatum sucht die Kartei des Unfalls im Arbeitskalender der Person nach einer Abwesenheit, die an diesem Tag beginnt, und gibt an, wie lange sie dauert; gibt es keine, weist sie darauf hin, damit sie dort eingetragen wird, und von der Kartei aus lässt sich der Kalender öffnen.</li>
+    <li><strong>Untersuchung.</strong> Ursachen, Zeugen, wer sie durchgeführt hat und wann. Die drei Pflichtangaben gehören zusammen.</li>
+    <li><strong>Ergriffene Maßnahmen.</strong> Jede mit ihrer verantwortlichen Person, ihrer Frist, ihrem Status (<em>offen</em>, <em>in Bearbeitung</em>, <em>erledigt</em> oder <em>verworfen</em>) und ihrem Abschlussdatum. Sie werden nicht gelöscht: Eine verworfene hat ihre Begründung, und jede Änderung bleibt im Verlauf.</li>
+    <li><strong>Korrigieren, abschließen und wieder öffnen.</strong> Nichts wird gelöscht. Ein offener Unfall wird korrigiert, indem man angibt, warum, und was zuvor dastand, bleibt gespeichert unter <em>Korrekturen und Änderungen</em>. Er wird abgeschlossen, wenn er enthält, was er enthalten muss: die Untersuchung (bei einem Unfall mit oder ohne Krankschreibung), alle Maßnahmen erledigt oder verworfen und, wenn er eine Anzeige hat, die amtliche Meldung (Delt@-Referenz und Datum); ein Unfall ohne Krankschreibung kann abgeschlossen werden, ohne die Monatsliste abzuwarten, und solange sein Datum nicht erfasst ist, erscheint er weiter als ausstehend (oder überfällig) in der Liste; fehlt etwas, sagt Turnera, was. Abgeschlossen wird er nicht mehr angetastet, kann aber unter Angabe eines Grundes wieder geöffnet werden.</li>
+    <li><strong>Anhänge.</strong> Eine Anzeige, ein Bericht oder Fotos (PDF, JPG oder PNG, bis zu 10 MB), nur mit der Gesundheitsberechtigung; sie werden verschlüsselt gespeichert.</li>
+    <li><strong>Suchen und Filtern.</strong> Wie im Rest der Anwendung: nach Wörtern (Person, Ort oder Beschreibung), mit Auswahllisten mit Mehrfachauswahl (Art, Status, Person) und einem Datumsbereich.</li>
+    <li><strong>PDF.</strong> Jeder Unfall kann für die Inspektion mit seiner gesamten Vorgeschichte als PDF erstellt werden. Die Verletzung erscheint nur, wenn die erstellende Person sie einsehen darf; andernfalls weist das PDF darauf hin, dass es sich um ein geschütztes Datum handelt.</li>
+    <li><strong>Protokoll.</strong> Das Einsehen eines Unfalls mit seiner Verletzung, das Öffnen eines Anhangs und das Erstellen des PDF hinterlassen ein Protokoll auf den Namen der Person (wer es getan hat und wann), genau wie bei der Personalakte.</li>
+  </ul>
+
   <h4 id="comunicados">Mitteilungen an die Belegschaft</h4>
   <span class="ruta">Menü → Personal → Mitteilungen</span>
   <p>
-    Um der Belegschaft ein Dokument zu schicken, bei dem festgehalten sein muss, dass jede Person es erhalten hat: die Datenschutzinformation, die Richtlinie zur digitalen Abschaltung, das Belästigungsprotokoll, die Information zur Arbeitssicherheit, den Gleichstellungsplan, die Hausordnung oder einen Hinweis. Dafür braucht man die Berechtigung «Mitteilungen an die Belegschaft schicken», die ab Werk Leitung und Personalabteilung haben.
+    Um der Belegschaft ein Dokument zuzusenden, bei dem nachweisbar sein muss, dass jede Person es erhalten hat: die Datenschutzinformation, die Richtlinie zum Recht auf digitale Nichterreichbarkeit, das Protokoll gegen Belästigung, die Information zur Risikoprävention, der Gleichstellungsplan, das LGBTI-Protokoll, die internen Regeln, der Verhaltenskodex, die Begrüßung neuer Beschäftigter, die Regeln zum Umgang mit Lebensmitteln, das Protokoll für Wetterwarnungen oder ein Hinweis. Erforderlich ist die Berechtigung „Mitteilungen an die Belegschaft senden“, die ab Werk die Leitung und die Personalabteilung haben.
   </p>
   <ul>
     <li><strong>Senden.</strong> Man wählt das Thema, gibt einen Titel ein, lädt das PDF hoch (bis 10 MB) und wählt die Empfänger:
@@ -5638,7 +5752,7 @@ footer{
   <h4 id="laboral-configuracion">Welche Teile von Arbeitsrecht das Zentrum nutzt</h4>
   <span class="ruta">Menü → Verwaltung → Arbeitsrecht</span>
   <p>
-    Jeder Teil von Arbeitsrecht wird einzeln ein- oder ausgeschaltet: <em>Gehaltsabrechnungen</em>, <em>Lohnsteuerbescheinigungen</em>, <em>Akte</em> und jedes Thema der Mitteilungen (Datenschutz, digitale Abschaltung, Belästigungsprotokoll, Arbeitssicherheit, Gleichstellungsplan, Hausordnung und Hinweise). Dafür braucht man die Berechtigung «Arbeitsrecht einrichten», die ab Werk die Leitung hat.
+    Jeder Teil von Arbeitsrecht wird einzeln ein- oder ausgeschaltet: <em>Gehaltsabrechnungen</em>, <em>Lohnsteuerbescheinigungen</em>, <em>Akte</em> und jedes Thema der Mitteilungen (Datenschutz, digitale Nichterreichbarkeit, Protokoll gegen Belästigung, Risikoprävention, Gleichstellungsplan, LGBTI-Protokoll, interne Regeln, Verhaltenskodex, Begrüßung, Umgang mit Lebensmitteln, Wetterwarnung und Hinweise). Erforderlich ist die Berechtigung „Arbeitsrecht konfigurieren“, die ab Werk die Leitung hat.
   </p>
   <p>
     Einen Teil ausschalten <strong>löscht nichts</strong>: Was schon zugestellt wurde, bleibt unter <em>Meine Dokumente</em> jeder Person und in ihrem Verlauf. Nur Neues dieser Art kann nicht mehr hochgeladen und zugestellt werden. Sind beide ausgeschaltet, verschwindet es aus dem Menü

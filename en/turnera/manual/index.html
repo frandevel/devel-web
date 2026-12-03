@@ -1554,6 +1554,11 @@ footer{
     <strong>non-conformity</strong> is marked with a large red exclamation mark: hovering over it shows what was noted, by whom and when.
   </p>
 
+  <p>
+    <strong>Cancellations in the history.</strong> Above the visit history, a notice summarises the last 12 months: how many appointments were cancelled (and how many times the customer <em>did not come</em>, which is counted separately) and whose fault it was: the customer's, the centre's or external. The history looks as usual; with the switch
+    <em>Show cancellations</em> each cancelled or “No show” appointment appears in a compact row, among the visits and by date: service, professional, the type, who recorded it (the person and their role, or “Booking portal” if the customer cancelled it themselves from the portal) and, when the row is expanded, the reason. <em>View appointment</em> opens that appointment in the calendar. The appointments <strong>created by mistake</strong> never appear, not even in the notice. It is visible to anyone who can view customers and appointments; without the permission to view appointments, neither the notice nor the switch appears.
+  </p>
+
   <figure>
     <img src="/turnera/manual/imagenes/en/07-ficha-cliente.png" alt="A customer record with their details, their history and their vouchers" loading="lazy">
     <figcaption>A customer record. The phone number and the email address are links.</figcaption>
@@ -1761,7 +1766,7 @@ footer{
 
   <p>
     <strong>Device settings on a ticket without an appointment.</strong> A device service carries the <em>Needs device parameters</em>. Once on the ticket, its line says <em>Missing: …</em> and the button
-    <em>Record settings</em> opens the device fields, with the mandatory ones marked and, for reference, what was set for the customer last time. Until the mandatory ones are recorded, <em>Charge</em> stays disabled. What is recorded is saved with the sale and appears in the customer’s history just like that of an appointment. To record them you need the same permission as for the appointment, <em>Record the equipment session</em>; whoever does not have it does not see those services in the tab and charges them from their appointment. If the ticket comes from an appointment, its settings are recorded in the appointment: a service with mandatory settings that is not part of the appointment cannot be charged on that ticket, and the line says it must be removed or added to the appointment. If an appointment is joined to a ticket that already had services added by hand, the same happens.
+    <em>Record settings</em> opens the device fields, with the mandatory ones marked and, for reference, what the customer was given the previous time. What is recorded is already visible on the ticket line itself (<em>Recorded: Joules: 12 J, …</em>, and per unit if the service is performed several times), without opening the button again. Until the mandatory ones are recorded, <em>Charge</em> stays disabled. What is recorded is saved with the sale and appears in the customer’s history just like that of an appointment. To record them you need the same permission as for the appointment, <em>Record the equipment session</em>; whoever does not have it does not see those services in the tab and charges them from their appointment. If the ticket comes from an appointment, its settings are recorded in the appointment: a service with mandatory settings that is not part of the appointment cannot be charged on that ticket, and the line says it must be removed or added to the appointment. If an appointment is joined to a ticket that already had services added by hand, the same happens.
   </p>
 
   <p>
@@ -1824,6 +1829,10 @@ footer{
       visits</em>. As nothing is paid today, the payment method, the split and the amount handed over disappear, and the button changes to <em>Leave as debt</em>. The payment method is chosen on the day it is paid.</li>
     <li><strong>Tendered</strong>: type in what you are handed and the screen works out the change.</li>
   </ul>
+
+  <p>
+    <strong>What is missing before charging.</strong> While the button <em>Charge</em> is greyed out, hovering over it (or reaching it with the Tab key) shows a notice with what is missing, written as what you need to do: choose a customer or professional, add something to the ticket, record the mandatory device readings, choose the payment method, complete the gift card, balance the split of the payment or the partial amount, etc. If more than one thing is missing, all of them appear in a list, one below the other. As soon as one is fulfilled it disappears from the list, and when none is left the button becomes active.
+  </p>
 
   <p>
     <strong>Vouchers and payment method.</strong> If the customer has vouchers that pay for part of the ticket, the payment method shows as <em>Voucher</em>. Choosing <em>Card</em> or <em>Cash</em> does not remove the vouchers: the vouchers keep paying for their sessions and that payment method is for the rest, as the amount shown below says. To avoid using a voucher for a session, untick it on its line.
@@ -2864,6 +2873,64 @@ footer{
     A refund counts on the day it was made, in negative and in its payment method: if 12.50 € were refunded in cash today, today's cash is 12.50 less. Those refunded as store credit show up in the payment method
     <em>Store credit</em>, in negative; whatever is later charged with that credit shows up there in positive. The same happens with gift cards: their sale goes to the payment method it was paid with, and what is spent with them shows up in the row <em>Gift card</em>, which is not money in the till. And in the best-selling services, one that was sold and refunded does not count as sold.
   </p>
+  <h3 id="informe-maestro">The Master Report: custom listings</h3>
+  <span class="ruta">Menu → Reports and settings → Master report</span>
+  <p>
+    It is used to produce a listing that the other reports do not provide: <em>“the people admitted with their room and admission date, sorted by floor”</em>, <em>“the staff with expired training”</em> or <em>“the customers who have not come in the last year”</em>. It is not a free-form generator: there are <strong>three sources</strong>
+    (the centre's customers, the Stays residents and the staff) and, for each one, a closed list of fields. You choose which ones you want and in what order, filter and sort; you never write queries or cross-reference data your own way. It is visible only to those who have the permission <em>Using the Master report</em> (by default, Management).
+  </p>
+  <p>
+    <strong>Which sources appear.</strong> Each source appears only if your user can open the records of those people: <em>Customers</em> with the permission to view customers, <em>Residents</em> with the one to view stays (and with the Stays module), <em>Staff</em> with the one to view staff. Within a source, each field also requires the permission of the screen it comes from (diets, rates, debts, vouchers, consents, contract; and for customers, all contact details: phones, email, address and communications require <em>See phones and emails</em>, like their record): without it, the field appears with a <strong>padlock</strong> saying which permission is missing. Fields of a module that the centre does not have do not appear.
+  </p>
+  <p>
+    <strong>The four steps.</strong>
+  </p>
+  <ol>
+    <li><strong>Source.</strong> Cards with the sources you can use. Changing source clears what was chosen.</li>
+    <li><strong>Columns.</strong> On the left, the fields by group with a search box (ignoring accents and capitals); on the right, the chosen columns with arrows to move them up and down and a cross to remove them. The file contains the columns in that order.</li>
+    <li><strong>Filters and sorting.</strong> <em>As of</em> counts who was there on that day (empty means today: admitted and not discharged, with a valid admission period, customer already created). Each filter is of the field's type: words for text, one or several values for a list, yes or no, or a from/to for dates and numbers. The sort order allows up to four criteria, each ascending or descending.</li>
+    <li><strong>Preview and export.</strong> The first 50 rows and the first 8 columns (it fits without scrolling sideways; if there are more, the screen says so) with the total number of rows. <em>Excel</em> and <em>PDF</em> download
+      <strong>all</strong> the rows and columns; the PDF is landscape, with the date, the number of rows and the filters applied. While it is being prepared, the button shows it.</li>
+  </ol>
+  <p>
+    <strong>Templates.</strong> A listing can be saved as a template <em>for the whole centre</em> or <em>only yours</em>. The list of templates shows the source, who created it, who can see it and when it was last exported; they can be opened, <em>duplicated</em> (the copy is yours and you can change it) and withdrawn (only by the person who created it). The “as of” date is not saved: each time it is asked for today. Opening or exporting a template from a source you do not have access to gives an error saying which permission is missing, and those templates do not even appear in the list. If you cannot use any of its fields, they are removed and you are told which ones.
+  </p>
+  <p>
+    <strong>Sensitive data.</strong> Sensitive data are those relating to <em>health</em> (medication, restraints, medical check-up), those relating to <em>contact details</em> (phone, email, address, postcode, town) and those relating to
+    <em>identity</em> (NIF, DNI, NIE). They can be chosen as a column, filter or sort (they appear with a padlock saying what kind they are), but <strong>they are never shown in the preview</strong>, which leaves them out, does not filter or sort by them, and says so. With them, instead of <em>Excel</em> and <em>PDF</em> it shows <em>Request approval</em>.
+  </p>
+  <p>
+    <strong>Requesting Management's approval.</strong> The request carries a <strong>reason</strong> (what the approver reads) and keeps an exact copy of what is requested. People with the permission <em>Approving Master report exports</em> receive an email (to the person linked to their user; if none has an email, to the centre's Management email) with a link <strong>single-use</strong> that also requires signing in; the link carries no data. The approver sees who is requesting it, what for, <strong>how many rows it would take</strong> (counted on opening, as of the report date: today if it has no “As of” date) and which columns (with sensitive ones marked), filters and sorting; they can <em>approve</em> or <em>reject</em> (rejecting requires a reason, which the requester reads). <strong>Nobody decides their own request.</strong> What is approved is valid for <strong>24 hours and for a single download</strong>, and only for the exact listing that was approved. A request that nobody decides expires after 7 days. Everything can be followed in <em>Master report → My requests</em>: pending, approved, rejected, withdrawn, expired or downloaded; the approver also sees the centre's pending requests and the latest decided ones.
+  </p>
+  <p>
+    <strong>Who can request.</strong> To request approval, the user must be <strong>linked to a professional with an email address</strong>: that way they always receive the outcome. They get an email when the approver chooses to <strong>approve</strong>, or to <strong>reject</strong>
+    (with the comment) and when the request <strong>expires</strong> (nobody decided it within 7 days, or it was approved and not downloaded within 24 hours). Without that link, <em>Request approval</em> appears disabled and says what to do. It does not affect those who export with self-approval, because there is no email to send.
+  </p>
+  <p>
+    <strong>The centre's setting.</strong> On the same screen, anyone who can approve has the switch <em>Those who can approve export sensitive data without requesting another person's approval</em>. It comes <strong>switched on</strong>: those people export directly (with the same trace rows). When switched off, they also have to request it and someone else decides. If there is no other person with the permission, the program says so when requesting.
+  </p>
+  <p>
+    <strong>Limits and trace.</strong> A listing cannot exceed <strong>5,000 rows</strong> or take more than a few seconds: if it does, the error says how many rows there are and what filter should be added. Every export is recorded (who, when, which source, columns and filters, how many rows and in what format) and can be seen in
+    <em>Administration → Record access</em> as <em>Master report listing</em>. With sensitive data, in addition,
+    <strong>each person included has it on record</strong> that their data left, who took it and in which export: one line per customer or resident in <em>Record access</em> and one per professional in the staff trace. If it cannot be recorded, the file is not delivered, and the approval remains unused. The approver can also withdraw other people's templates.
+  </p>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-pedir-aprobacion.png" alt="The last step of the Master report with contact details: the preview does not show them and the button is Request approval" loading="lazy">
+    <figcaption>With sensitive data, the preview leaves them out and approval is requested. Made-up data.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-aprobar.png" alt="The page opened by the email link: who is requesting, what for, columns and filters, and the Decide button" loading="lazy">
+    <figcaption>The email link page: everything requested in view, and Decide to approve or reject. Made-up data.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-columnas.png" alt="The columns step of the Master report with the fields by group, padlocks and the chosen columns" loading="lazy">
+    <figcaption>Columns: the fields by group (sensitive ones with a padlock and the reason) and the chosen ones, in order. Made-up data.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/informe-maestro-vista-previa.png" alt="The Master report preview with the rows and the Excel and PDF buttons" loading="lazy">
+    <figcaption>Preview of 50 rows and 8 columns, with the full export to Excel and PDF. Made-up data.</figcaption>
+  </figure>
+
 </section>
 
 <section id="ajustes">
@@ -4826,6 +4893,11 @@ footer{
     <strong>Employment history and contract.</strong> With the Employment module, the button <em>Employment history and contract</em> on the record keeps each period of employment of the person: if they leave and come back years later, you see them all. Each departure has its
     <strong>reason</strong> (end of contract, the company does not renew, voluntary leave, dismissal, probation period not passed, end of call-up, retirement, death or other) and a note for the circumstances. The note is written in its own window, with <strong>Write the note</strong>, and it accepts bold, italics and lists: it lets you set out the reasons calmly, in case the person asks to come back years later. In the table, the green speech bubble next to the reason shows the whole note when you hover over it; on a tablet, when you tap it.
   </p>
+  <p id="contrato-temporal-causa">
+    <strong>Cause of a temporary contract.</strong> Since the 2022 labour reform, a temporary contract can have only one of two causes, and the contract must state it. When you choose the type <em>Temporary</em> appears
+    <em>Cause of the temporary contract</em>: <strong>production circumstances</strong> (an unforeseeable increase in work, an occasional and foreseeable situation, or the <strong>annual holidays</strong>) or
+    <strong>replacement of another person</strong> (sick leave for temporary incapacity, birth and childcare, leave of absence with job reserved, another suspension or leave with job reserved, completing a reduced working day or covering a post while the person who will fill it is being selected, which lasts three months at most and therefore requires its end date). In a replacement, you state <strong>for whom</strong>: you choose a person from the staff, which links to their record, or type their name if they are not (another company, someone without a record). An optional note collects whatever is needed; it appears in the file shown at an inspection, so it must not contain health data. A temporary contract that is still active cannot be saved without its cause; those already recorded before this field existed appear in the table with <em>Contract cause missing</em> until they are completed. This is what an inspection asks for: “temporary for holidays or for cover”.
+  </p>
   <p id="profesionales-edad-genero">
     <strong>Age and gender of the workforce.</strong> The <em>Age and gender</em> in the staff list counts the active workforce by age band (by decades) and by gender, which is what the yearly employment statistics and the equality plan ask for. You can filter by gender, by age or by date of birth, and
     <em>Download the list</em> downloads the people who match the filters into a file for Excel.
@@ -5568,10 +5640,52 @@ footer{
     Documents are stored encrypted. The file can be switched off in the Labour settings: what is already there can still be consulted, but nothing is added.
   </p>
 
+  <h4 id="expediente-inspeccion">File for an inspection</h4>
+  <span class="ruta">Professionals → (a row) → File for inspection (PDF) · Menu → Staff → Staff files</span>
+  <p>
+    What a staff inspection usually asks for, in a sober PDF ready to print. For each person it includes their details (name, NIF, post and usual location), their <strong>length of service</strong> since their first registration, their
+    <strong>shift</strong> for the month (collective agreement, working-time percentage and the work-calendar shifts with their schedule), their
+    <strong>contracts</strong> with the cause of the temporary ones (production, including holidays, or replacement, and for whom), their <strong>qualifications</strong>, <strong>training courses</strong> and <strong>medical check-ups</strong>, the protective equipment issued and the <strong>notices</strong> that have been sent to them, with the date on which they signed them, received them on paper or read them. Expired items appear in red and those expiring within 60 days in amber. What is not on record is stated (“No qualification on file”) and a temporary contract without its cause appears with a warning.
+  </p>
+  <p>
+    <strong>What it does not include.</strong> Payslips, medical sick-leave reports, reprimands, bank account and identity document are not included. For medical check-ups only the date and expiry appear, never their content, even if the document's note says something.
+  </p>
+  <ul>
+    <li><strong>For one person.</strong> In the list of professionals, the <em>Actions</em> on their row offers
+      <em>File for inspection (PDF)</em>. The permission “Produce a person's file as PDF” is required.</li>
+    <li><strong>For several, in a single PDF.</strong> <em>Staff → Staff files</em>. People are chosen with the same selector as the notices: <em>All staff</em>, <em>Add a post</em>, <em>Add a location</em> or person by person, with a search box. First comes a <strong>summary sheet</strong> (the centre's active workforce, people by post, contracts and the cause of the temporary ones) and then the file of each person, in alphabetical order and each on a new page. Up to 300 people in one document: for more, go by posts or locations. While it is being generated, the button is greyed out and a bar shows that it is still working. The permission “Generate files for several people” is required.</li>
+    <li><strong>Who gets them.</strong> Both permissions are sensitive and by default belong to Management and HR. Each download is recorded in the name of each person included (who produced it and when): in a batch of thirty people that is thirty entries. Without the record, the PDF is not produced.</li>
+  </ul>
+  <p>
+    The PDF is in Spanish, like the delivery receipt, because the authorities read it. Attaching the file's documents (contracts, certificates) at the end of the same PDF is not available for now.
+  </p>
+
+  <h4 id="accidentes-laborales">Workplace accidents</h4>
+  <span class="ruta">Menu → Staff → Workplace accidents</span>
+  <p>
+    The register of staff accidents and incidents, with what an inspection asks for about them: what happened, the official notification, the investigation and the measures adopted. It has three permissions, all sensitive and by default held by Management and HR, which are not inherited from one another: <strong>View workplace accidents</strong> (opens the register and produces the PDF), <strong>Keep the workplace accident register</strong> (record, correct, measures, close; viewing is also required) and <strong>View the injury in workplace accidents</strong> (the injury, the part of the body and the attachments, which are health data).
+  </p>
+  <ul>
+    <li><strong>Enrol.</strong> <em>Recording an accident</em>: the person (also someone who has already left), when and where, the type —<em>with sick leave</em>, <em>without sick leave</em>, <em>in itinere</em> or <em>incident without injury</em>—, whether it was serious, very serious or fatal, and what happened, without diagnoses. In a separate section, for those with the health permission, the injury and the part of the body; those without it can record the accident but can neither see nor write the injury.</li>
+    <li><strong>Official notification.</strong> It depends on the type. <em>With sick leave</em> (and <em>in itinere</em> with sick leave): it carries
+      <strong>individual report</strong>, which is sent to Delt@ (the Spanish Social Security electronic system for reporting workplace accidents) within five working days of the accident or the medical leave (whichever is later) and of which the <strong>Delt@ reference</strong> —the report number, which Delt@ assigns on receiving it— and the date it was submitted, always together. <em>Without sick leave</em>: <strong>there is no individual report or number</strong>; the accident goes in the <em>monthly list of accidents without sick leave</em>, within the first five working days of the following month (if there were none in a month, none is submitted), and only the date on which it was included is recorded. That date is recorded, or corrected, even if the accident is already closed, with the button <em>Record the monthly list</em> on the record, without reopening it: it is the only thing that can be changed in a closed accident and it is kept in the history. Sick leave with discharge on the same day is also recorded as <em>without sick leave</em>. A
+      <strong>relapse</strong> carries a report like any accident with sick leave: it is recorded with the date of the original accident and, as the leave date, that of the relapse (the deadline counts from it). An accident <em>in itinere</em> without sick leave is treated as one <em>without sick leave</em>: it goes in the monthly list, without a report or number, and with sick leave it carries a report like the others. An
+      <em>incident without injury</em> is not reported. A serious, very serious or fatal accident at the workplace or on a journey during working hours (or one affecting more than four people: it is also marked as serious) additionally carries the
+      <strong>urgent notice to the labour authority within 24 hours</strong>, which is a separate obligation from the report: it has its own field (<em>Urgent notice to the labour authority given on</em>, with date and time), its own status (“Urgent notice not given: it expired on…”, “Urgent notice given on…”) and is required to close the accident; the <em>in itinere</em> does not carry it. Working days are Monday to Friday excluding the centre's public holidays. <strong>It is an indicative notice</strong>: the regulation (Order of 16-12-1987 and Order TAS/2926/2002) and whoever keeps the register take precedence. An overdue deadline appears in red.</li>
+    <li><strong>Link with the leave in the work calendar.</strong> With a leave date, the accident's record looks in the person's work calendar for an absence starting that day and says how long it lasts; if there is none, it warns so that it can be entered there, and the calendar can be opened from the record.</li>
+    <li><strong>Investigation.</strong> Causes, witnesses, who carried it out and when. The three mandatory items go together.</li>
+    <li><strong>Measures adopted.</strong> Each with its person responsible, its deadline, its status (<em>pending</em>, <em>in progress</em>, <em>done</em> or <em>discarded</em>) and its closing date. They are not deleted: a discarded one carries its reason, and every change is kept in the history.</li>
+    <li><strong>Correcting, closing and reopening.</strong> Nothing is deleted. An open accident is corrected by stating why, and what it said before is kept in <em>Corrections and changes</em>. It is closed when it has what it must have: the investigation (in an accident with or without sick leave), all measures done or discarded and, if it carries a report, the official notification (Delt@ reference and date); an accident without sick leave can be closed without waiting for the monthly list, and until its date is recorded it keeps appearing as pending (or overdue) in the list; if something is missing, Turnera says what. Once closed it cannot be touched, but it can be reopened by stating why.</li>
+    <li><strong>Attachments.</strong> A report, a statement or photos (PDF, JPG or PNG, up to 10 MB), only with the health permission; they are stored encrypted.</li>
+    <li><strong>Searching and filtering.</strong> As in the rest of the application: by words (person, place or description), with multi-option drop-downs (type, status, person) and a date range.</li>
+    <li><strong>PDF.</strong> Each accident can be produced as a PDF for the inspection, with its whole history. The injury appears only if whoever produces it can see it; otherwise the PDF says it is restricted data.</li>
+    <li><strong>Trace.</strong> Viewing an accident with its injury, opening an attachment and producing the PDF leave a record in the person's name (who did it and when), just like the staff file.</li>
+  </ul>
+
   <h4 id="comunicados">Notices to staff</h4>
   <span class="ruta">Menu → Staff → Notices</span>
   <p>
-    To send the staff a document where it must be on record that each person received it: the data protection information, the digital disconnection policy, the harassment protocol, the occupational risk information, the equality plan, the internal rules or a notice. It needs the «Send notices to staff» permission, which comes out of the box with Management and HR.
+    For sending staff a document that must show that each person has received it: data protection information, the digital disconnection policy, the harassment protocol, occupational risk prevention information, the equality plan, the LGBTI protocol, internal rules, the code of conduct, the welcome for new workers, food handling rules, the weather alert protocol or a notice. The permission “Send notices to staff” is required, which by default Management and HR have.
   </p>
   <ul>
     <li><strong>Send.</strong> You choose the topic, add a title, upload the PDF (up to 10 MB) and choose who it goes to:
@@ -5633,7 +5747,7 @@ footer{
   <h4 id="laboral-configuracion">Which parts of Labour the centre uses</h4>
   <span class="ruta">Menu → Administration → Labour</span>
   <p>
-    Each part of Labour is switched on or off separately: <em>Payslips</em>, <em>Tax withholding certificates</em>, <em>File</em> and each notice topic (data protection, digital disconnection, harassment protocol, occupational risks, equality plan, internal rules and notices). It needs the «Set up Labour» permission, which comes out of the box with Management.
+    Each part of Labour is switched on or off separately: <em>Payslips</em>, <em>Tax withholding certificates</em>, <em>File</em> and each notice topic (data protection, digital disconnection, harassment protocol, risk prevention, equality plan, LGBTI protocol, internal rules, code of conduct, welcome, food handling, weather alert and notices). The permission “Configure Labour” is required, which by default Management has.
   </p>
   <p>
     Switching a part off <strong>does not delete anything</strong>: what has already been delivered stays in <em>My documents</em> of each person and in their history. Only new documents of that type can no longer be uploaded or delivered. With both switched off, it disappears from the menu

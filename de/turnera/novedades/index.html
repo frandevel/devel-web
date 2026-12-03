@@ -679,6 +679,7 @@ footer{
   <h2>Neuigkeiten in Turnera</h2>
   <p>Das Neueste zuerst</p>
   <ol>
+    <li><a href="#2026-12-03">3. Dezember 2026</a></li>
     <li><a href="#2026-12-01">1. Dezember 2026</a></li>
     <li><a href="#2026-11-28">28. November 2026</a></li>
     <li><a href="#2026-11-26">26. November 2026</a></li>
@@ -738,10 +739,76 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Behobene Fehler</strong>: was nicht funktionierte und jetzt funktioniert.</span></li>
 </ul>
 
+<section id="2026-12-03" class="version">
+  <div class="version__cabecera">
+    <h2>3. Dezember 2026</h2>
+    <span class="version__sello">Neueste Version</span>
+  </div>
+  <p class="version__numero">Version <span translate="no">1.21.0-634e773</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>Neue Funktionen</h3>
+    <h4>Gesamtbericht: Listen nach Maß</h4>
+    <ul>
+      <li>Menü → Berichte und Einstellungen → Gesamtbericht. Wählen Sie, woher die Liste stammt (Kunden, Bewohner aus Aufenthalte oder Personal), welche Spalten Sie in welcher Reihenfolge möchten, filtern und sortieren Sie. Sie sehen eine Vorschau und laden sie als Excel oder PDF herunter. Listen, die Sie wiederholen, speichern Sie als Vorlage, für das ganze Zentrum oder nur für sich.</li>
+      <li>Jedes Feld verlangt dieselbe Berechtigung wie die Seite, aus der es stammt: Fehlt sie, erscheint das Feld mit einem Schloss, das sagt, welche.</li>
+      <li>Sensible Daten (Gesundheit, Kontakt und Identität) werden in der Vorschau nicht angezeigt; für den Export wird mit Begründung die Genehmigung der Leitung angefordert. Die genehmigende Person erhält eine E-Mail mit einem Link zur einmaligen Verwendung; das Genehmigte gilt 24 Stunden und für einen einzigen Download, und eine Anfrage, über die niemand entscheidet, verfällt nach 7 Tagen.</li>
+      <li>Jeder Export wird protokolliert, und die Personen, deren sensible Daten herausgehen, erfahren es in ihrem Zugriffsprotokoll.</li>
+    </ul>
+    <h4>Arbeitsunfälle</h4>
+    <ul>
+      <li>Neues Register unter Personal → Arbeitsunfälle, mit dem, was eine Inspektion verlangt: was passiert ist, die offizielle Meldung, die Untersuchung und die ergriffenen Maßnahmen, jeweils mit Verantwortlichem, Frist und Status. Es gibt Unfälle mit Krankschreibung, ohne Krankschreibung, Wegeunfälle (in itinere) und Vorfälle ohne Verletzung.</li>
+      <li>Turnera berechnet die Fristen (die Meldung bei Unfällen mit Krankschreibung, die Monatsliste der Unfälle ohne Krankschreibung und die dringende 24-Stunden-Meldung bei schweren Unfällen) und zeigt überschrittene rot an. Unfälle ohne Krankschreibung, auch Wegeunfälle, stehen in der Monatsliste, ohne Meldenummer.</li>
+      <li>Jeder Unfall kann mit seiner gesamten Vorgeschichte als PDF für die Inspektion ausgegeben werden. Die Verletzung und die Anhänge sind Gesundheitsdaten: Nur wer diese Berechtigung hat, sieht sie, und jede Einsicht wird protokolliert.</li>
+      <li>Nichts wird gelöscht: Korrekturen bleiben im Verlauf, und ein abgeschlossener Unfall kann mit Begründung wieder geöffnet werden.</li>
+    </ul>
+    <h4>Personalakte für eine Inspektion</h4>
+    <ul>
+      <li>In einem einzigen, druckfertigen PDF das, was eine Personalinspektion üblicherweise verlangt: Stammdaten, Betriebszugehörigkeit, die Schicht des Monats, Verträge, Qualifikationen, Schulungen, ärztliche Untersuchungen, Schutzausrüstung und unterschriebene Mitteilungen. Abgelaufenes erscheint rot, was innerhalb von 60 Tagen abläuft, orange.</li>
+      <li>Sie wird für eine Person aus der Liste der Fachkräfte oder für mehrere (bis zu 300) unter Personal → Personalakten erstellt, mit einem Übersichtsblatt vorneweg.</li>
+      <li>Sie enthält keine Gehaltsabrechnungen, Krankmeldungen, Bankverbindung oder Ausweisdokumente, und von den ärztlichen Untersuchungen nur Datum und Ablauf. Jeder Download wird auf den Namen jeder enthaltenen Person protokolliert.</li>
+    </ul>
+    <h4>Grund eines befristeten Vertrags</h4>
+    <ul>
+      <li>Ein befristeter Vertrag nennt seinen Grund: Produktionsumstände (Urlaub eingeschlossen) oder Vertretung einer anderen Person, mit Angabe, wer vertreten wird. Ein befristeter Vertrag ohne Grund kann nicht gespeichert werden, und bereits bestehende zeigen den Hinweis „Der Vertragsgrund fehlt“, bis sie vervollständigt sind.</li>
+    </ul>
+    <h4>Stornierungen und „Nicht erschienen“ im Kundenverlauf</h4>
+    <ul>
+      <li>Über dem Besuchsverlauf fasst ein Hinweis die letzten 12 Monate zusammen: wie viele Termine storniert wurden, wie oft der Kunde nicht erschienen ist und von wem die Ursache kam (Kunde, Zentrum oder extern).</li>
+      <li>Mit dem Schalter „Stornierungen anzeigen“ erscheint jeder stornierte Termin oder Termin mit „Nicht erschienen“ in einer kompakten Zeile mit Datum, Leistung, Fachkraft, Art und wer ihn erfasst hat (die Person und ihre Rolle oder „Buchungsportal“). Beim Aufklappen sieht man den Grund, und „Termin ansehen“ öffnet diesen Termin im Kalender.</li>
+      <li>Aus Versehen angelegte Termine erscheinen nie. Es sieht, wer Kunden und Termine einsehen darf.</li>
+    </ul>
+    <h4>Mitteilungen an das Personal</h4>
+    <ul>
+      <li>Neue Mitteilungen an das Personal: Willkommen, Umgang mit Lebensmitteln, Wetterwarnung, LGBTI-Protokoll und Verhaltenskodex.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Verbesserungen</h3>
+    <h4>Kasse</h4>
+    <ul>
+      <li>Ist die Schaltfläche „Kassieren“ ausgegraut, zeigt ein Hinweis beim Darüberfahren mit der Maus (oder beim Erreichen mit der Tabulatortaste), was fehlt: Kunde oder Fachkraft wählen, etwas zum Beleg hinzufügen, die erforderlichen Messwerte erfassen, die Zahlungsart wählen, die Aufteilung ausgleichen… Sobald etwas erledigt ist, verschwindet es aus der Liste.</li>
+      <li>Beim Verkauf ohne Termin erscheint das, was zu den Geräteparametern erfasst wurde, direkt in der Belegzeile, ohne den Dialog erneut zu öffnen.</li>
+    </ul>
+    <h4>Obere Leiste</h4>
+    <ul>
+      <li>Bei einer Breite von 1366 Pixeln läuft die obere Leiste nicht mehr über den Bildschirm hinaus und zeigt keine Bildlaufleiste mehr: Der Hinweis „Demodaten werden verwendet“ wird mit Auslassungspunkten gekürzt.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Behobene Fehler</h3>
+    <ul>
+      <li>Berichte und Listen mit Datumsbereich liefern nicht mehr den Tag nach dem letzten: Wählt man einen einzelnen Tag, sieht man nur diesen Tag (Termine, Zahlungen, Tagesbericht, Kasse, Gutscheine und Lagerbewegungen).</li>
+      <li>Beim Verschieben des Eintrittsdatums aus der Akte verliert ein befristeter Vertrag seinen Grund nicht mehr.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-12-01" class="version">
   <div class="version__cabecera">
     <h2>1. Dezember 2026</h2>
-    <span class="version__sello">Neueste Version</span>
   </div>
   <p class="version__numero">Version <span translate="no">1.19.1-8eca411</span></p>
 

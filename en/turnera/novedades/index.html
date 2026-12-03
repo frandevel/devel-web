@@ -679,6 +679,7 @@ footer{
   <h2>What's new in Turnera</h2>
   <p>Latest first</p>
   <ol>
+    <li><a href="#2026-12-03">3 December 2026</a></li>
     <li><a href="#2026-12-01">1 December 2026</a></li>
     <li><a href="#2026-11-28">November 28, 2026</a></li>
     <li><a href="#2026-11-26">26 November 2026</a></li>
@@ -738,10 +739,76 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Bugs fixed</strong>: what failed, and no longer does.</span></li>
 </ul>
 
+<section id="2026-12-03" class="version">
+  <div class="version__cabecera">
+    <h2>3 December 2026</h2>
+    <span class="version__sello">Latest release</span>
+  </div>
+  <p class="version__numero">Version <span translate="no">1.21.0-634e773</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>New features</h3>
+    <h4>Master report: custom lists</h4>
+    <ul>
+      <li>Menu → Reports and settings → Master report. Choose where the list comes from (customers, Stays residents or staff), which columns you want and in what order, then filter and sort. You see a preview and download it to Excel or PDF. Lists you repeat can be saved as a template, for the whole centre or just for you.</li>
+      <li>Each field asks for the same permission as the screen it comes from: if it is missing, the field shows a padlock saying which one.</li>
+      <li>Sensitive data (health, contact and identity) is not shown in the preview and, to export it, Management's approval is requested with a reason. The approver gets an email with a single-use link; what is approved is valid for 24 hours and for a single download, and a request nobody decides expires after 7 days.</li>
+      <li>Every export is recorded, and the people whose sensitive data leaves are noted in their access trail.</li>
+    </ul>
+    <h4>Work accidents</h4>
+    <ul>
+      <li>New register in Staff → Work accidents, with what an inspection asks for: what happened, the official notification, the investigation and the measures taken, each with its person in charge, deadline and status. There are accidents with sick leave, without sick leave, in itinere and incidents without injury.</li>
+      <li>Turnera works out the deadlines (the report for accidents with sick leave, the monthly list of accidents without sick leave and the urgent 24-hour notice for serious ones) and shows overdue ones in red. Accidents without sick leave, including in itinere ones, go in the monthly list, with no report number.</li>
+      <li>Each accident can be produced as a PDF for the inspection, with its whole history. The injury and the attachments are health data: only people with that permission see them, and every consultation is recorded.</li>
+      <li>Nothing is deleted: corrections stay in the history and a closed accident can be reopened by giving a reason.</li>
+    </ul>
+    <h4>Staff file for an inspection</h4>
+    <ul>
+      <li>In a single PDF, ready to print, what a staff inspection usually asks for: details, length of service, the month's shift, contracts, qualifications, training, medical check-ups, protective equipment and signed notices. Anything expired shows in red and anything expiring within 60 days in amber.</li>
+      <li>It can be produced for one person, from the list of professionals, or for several (up to 300) in Staff → Staff files, with a summary sheet in front.</li>
+      <li>It does not include payslips, sick-leave notes, bank account or identity document, and for medical check-ups only the date and expiry. Every download is recorded in the name of each person included.</li>
+    </ul>
+    <h4>Cause of a temporary contract</h4>
+    <ul>
+      <li>A temporary contract states its cause: production circumstances (holidays included) or replacement of another person, with who is being replaced. A temporary contract without a cause cannot be saved, and those that already existed show the warning “The contract cause is missing” until completed.</li>
+    </ul>
+    <h4>Cancellations and “No-show” in the customer history</h4>
+    <ul>
+      <li>Above the visit history, a notice summarises the last 12 months: how many appointments were cancelled, how many times the customer did not come and whose cause it was (the customer's, the centre's or external).</li>
+      <li>With the “Show cancellations” switch, each cancelled or no-show appointment appears in a compact row with its date, service, professional, type and who recorded it (the person and their role, or “Booking portal”). Expanding it shows the reason, and “View appointment” opens that appointment in the agenda.</li>
+      <li>Appointments created by mistake never appear. It is visible to anyone who can see customers and appointments.</li>
+    </ul>
+    <h4>Notices to staff</h4>
+    <ul>
+      <li>New notices to send to staff: welcome, food handling, weather alert, LGTBI protocol and code of conduct.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Improvements</h3>
+    <h4>Till</h4>
+    <ul>
+      <li>When the “Charge” button is greyed out, hovering over it (or reaching it with the Tab key) shows a notice saying what is missing: choose a customer or professional, add something to the ticket, enter the required readings, choose the payment method, balance the split… As soon as one thing is done it disappears from the list.</li>
+      <li>In a sale without an appointment, what has been entered for the device's parameters shows on the ticket line itself, without reopening the dialog.</li>
+    </ul>
+    <h4>Top bar</h4>
+    <ul>
+      <li>At a width of 1366 pixels the top bar no longer runs off the screen or shows a scroll bar: the “Using demo data” notice is shortened with an ellipsis.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Bugs fixed</h3>
+    <ul>
+      <li>Reports and lists with a date range no longer bring the day after the last one: when you pick a single day you see only that day (appointments, payments, daily report, cash, vouchers and stock movements).</li>
+      <li>When the start date is moved from the profile, a temporary contract no longer loses its cause.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-12-01" class="version">
   <div class="version__cabecera">
     <h2>1 December 2026</h2>
-    <span class="version__sello">Latest release</span>
   </div>
   <p class="version__numero">Version <span translate="no">1.19.1-8eca411</span></p>
 
