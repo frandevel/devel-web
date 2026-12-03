@@ -679,6 +679,7 @@ footer{
   <h2>What's new in TradegunCharts</h2>
   <p>Latest first</p>
   <ol>
+    <li><a href="#2026-12-03">3 December 2026</a></li>
     <li><a href="#2026-12-02">2 December 2026</a></li>
     <li><a href="#2026-12-01">1 December 2026</a></li>
     <li><a href="#2026-10-29">29 October 2026</a></li>
@@ -702,10 +703,53 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Bugs fixed</strong>: what failed, and no longer does.</span></li>
 </ul>
 
+<section id="2026-12-03" class="version">
+  <div class="version__cabecera">
+    <h2>3 December 2026</h2>
+    <span class="version__sello">Latest release</span>
+  </div>
+  <p class="version__numero">Version <span translate="no">2.12.2</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>New features</h3>
+    <h4>A simulated account that is not lost</h4>
+    <ul>
+      <li>There is one simulated account for the whole application, with the orders and positions of several instruments at the same time. Switching instrument leaves the previous one's orders and positions in place; when you go back to it, they reappear with their lines on the chart.</li>
+      <li>The account is saved when you close the application and restored when you open it.</li>
+      <li>When you open it again, orders and positions are recalculated with the prices from the time it was closed: each order is filled at the time and price at which the market touched it. A notice on screen counts what was filled.</li>
+      <li>If a stretch of prices is missing, the application says so, with the instrument and the stretch, and does not invent any fill.</li>
+      <li>While there are simulated orders or an open position in an instrument that is not on screen, the application keeps receiving its price so that they can be filled.</li>
+      <li>Replay keeps its own account, separate from this one.</li>
+    </ul>
+    <h4>Minimum contracts per refill in icebergs</h4>
+    <ul>
+      <li>New setting in the Icebergs group: «Minimum contracts per refill», 20 by default (from 1 to 10,000).</li>
+      <li>A refill of fewer contracts than that minimum does not count: neither to flag the iceberg nor in the sound alert. With the minimum at 1, everything counts, as before.</li>
+      <li>It also applies to what was already recorded. If you had the detector on, you will see fewer icebergs with the default value; for the previous behaviour, set it to 1.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Improvements</h3>
+    <h4>Valhalla: levels appear once they are set</h4>
+    <ul>
+      <li>The highs and lows of the night, Asia and London are no longer drawn while their session is forming. They appear when the session ends and is set, and are shown until the end of their window.</li>
+      <li>Asia is set when London opens; London and the night are set when the New York session opens.</li>
+      <li>With the volume profile enabled, the VAL, VAH and POC of the current session are shown as dashed lines while they form.</li>
+      <li>Asia now defaults to fuchsia, to tell it apart from liquidity. If you had already chosen another colour, it is kept; if you had the old purple, it changes to fuchsia.</li>
+    </ul>
+    <h4>Options desk: the position shows its closing order</h4>
+    <ul>
+      <li>When there is a closing order in progress at Interactive Brokers, the position card says «Closing», with the limit price and how many contracts have been filled, instead of offering «Close» again.</li>
+      <li>From that card you can change the order's price or cancel it. If the order covers only part of the position, «Close the rest» appears, which prepares whatever no order covers.</li>
+    </ul>
+  </div>
+
+</section>
+
 <section id="2026-12-02" class="version">
   <div class="version__cabecera">
     <h2>2 December 2026</h2>
-    <span class="version__sello">Latest release</span>
   </div>
   <p class="version__numero">Version <span translate="no">2.10.2</span></p>
 
