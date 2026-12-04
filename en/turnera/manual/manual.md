@@ -132,6 +132,10 @@ Sometimes a strip appears at the very top, also on the sign-in screen and in the
 
 While a new version is being installed, the notice says that for a few minutes the application may be interrupted for a moment and that, when the installation finishes, you will be told in the same place. Then a notice appears with the button *Reload now*: save what you are doing and reload the page to get the new version.
 
+### When Turnera says it can't
+
+Every error message says **what has happened** and **what to do**, in the language of the screen. The same cause always says the same thing, and different causes never share a text: for example, a document that “does not exist” is not confused with an upload, a notice or an accident that do not exist; a payment split with a single payment method is not confused with one whose parts do not add up; and a Master report field that fails for lack of permission is not confused with one that fails because the centre does not have the module.
+
 ### Search by words in any list
 
 The search boxes of the lists —products, vouchers, services, suppliers, professionals, service groups, maintenance, outstanding payments, users…— all work the same way: each word typed after a space is one more filter. The words are searched **in any order** and capitals and accents do not matter; only items that match every word appear. With “voucher 3 hair”, the 3-session hair-removal vouchers appear, even if the name says “Laser hair removal · voucher of 3”.
@@ -2385,9 +2389,11 @@ Below the main text there is an optional section per language. A customer who ha
 
 ### The centre's email
 
-Everything to do with the centre —what it sends to its customers, its staff and its payroll advisor (gift cards, payment links, portal access, bookings, surveys, payslips and labour documents) and the notices to its Management or HR— goes out **from the centre's email**: through the server in **Preferences → Centre mail server** and with the address in «Address emails are sent from». Whoever receives it sees the centre's name as sender and, if they reply, writes to the centre.
+Everything to do with the centre —what it sends to its customers, its staff and its payroll advisor (gift cards, payment links, portal access, bookings, surveys, payslips and labour documents) and the notices to its Management or HR— goes out **from the centre's email**: through the server in **Administration → Preferences**, section **Centre mail server** and with the address in «Address emails are sent from». Whoever receives it sees the centre's name as sender and, if they reply, writes to the centre.
 
 While the centre is still testing and has no server set up, those emails go out through the platform's. **A centre in production with no server set up does not send them**, and Turnera says so: a red notice appears at the top of every screen, with a link to Preferences for whoever can set it up, and anything sent by hand (resending a gift card, a survey, the hours summary, the send to the payroll advisor) answers that it cannot go out and why. Only Turnera's notices to the centre go out through the platform: fee changes, technical incidents, the data export or the integrations.
+
+If the centre's mail server rejects the sending —wrong username or password, the server does not respond, the port or the encryption do not match— what is sent by hand replies **“The email could not be sent. Please check the SMTP settings.”** It is fixed in **Administration → Preferences**, section **Centre mail server**, and right there the «Send a test email» button sends one and shows the exact reason the server gives.
 
 #### What reaches each address
 
@@ -3145,7 +3151,7 @@ Each person's month as it reaches the payroll advisor, to review it before sendi
 - **Search and sort.** At the top you can search for a person by their name, their position or their *Payroll or ERP code* (the number the payroll adviser knows them by, set on their record), and the list is sorted by name, by position or by that code. Under each person’s name are their position and their code. In *Staff → Professionals* you search and sort by the same.
 - **What comes on its own.** For each person, hours and days worked, overtime, night hours, Sunday and holiday hours, holidays, each type of absence with its days, days with a shift but no clock-in, and clock-in incidents. It is the same as what goes in the hours summary sent to the payroll advisor.
 - **What is entered.** With *Enter an item* you choose the person and the item, from a closed list: extra activity, bonus or gratuity, expenses and mileage, advance, garnishment, tax withholding requested by the person (as a percentage) and agreed deduction. It carries its amount and, if needed, a detail. A garnishment calculated by the payroll advisor can go without an amount, with the court order in the detail.
-- **How long it lasts.** *This month only*, *Until further notice* (every month from that one, like a garnishment or an advance deducted in instalments) or *Until a month*. What repeats is ended with *End this month*.
+- **How long it lasts.** *This month only*, *Until further notice* (every month from that one, like a garnishment or an advance deducted in instalments) or *Until the month…* (you then choose the last month, which is included). What repeats is ended with *End this month*.
 - **Remove** is for something entered by mistake. What has already gone in a send to the payroll advisor is not removed: it is ended, so that what was sent still adds up.
 
 What is entered goes in the month's send to the payroll advisor, in its own Excel sheet and its own CSV. If something is entered after the month has been sent, in Send the hours to the payroll advisor it shows who has changed so that a corrective send can go, carrying only those people.

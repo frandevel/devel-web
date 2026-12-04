@@ -685,6 +685,7 @@ footer{
     <li><a href="#sala-de-espera" class="sub">Sala de espera: pantalla que llama a quien ya puede pasar</a></li>
     <li><a href="#montar-pantalla-sala" class="sub">Montar la pantalla de sala de espera</a></li>
         <li><a href="#aviso-general" class="sub">Avisos de Turnera</a></li>
+        <li><a href="#mensajes-de-error" class="sub">Cuando Turnera dice que no puede</a></li>
     <li><a href="#ordenar" class="sub">Ordenar cualquier lista</a></li>
     <li><a href="#idiomas" class="sub">Idiomas</a></li>
     <li><a href="#recomienda" class="sub">Recomienda Turnera</a></li>
@@ -1153,6 +1154,15 @@ footer{
     Mientras se instala una versión nueva, el aviso dice que durante unos minutos la aplicación puede interrumpirse
     un momento y que, cuando termine la instalación, se avisará en el mismo sitio. Entonces sale un aviso con el
     botón <em>Recargar ahora</em>: guarde lo que esté haciendo y recargue la página para tener la versión nueva.
+  </p>
+
+  <h3 id="mensajes-de-error">Cuando Turnera dice que no puede</h3>
+  <p>
+    Cada mensaje de error dice <strong>qué ha pasado</strong> y <strong>qué hacer</strong>, en el idioma de la
+    pantalla. Una misma causa siempre dice lo mismo, y causas distintas nunca comparten texto: por ejemplo, un
+    documento que «no existe» no se confunde con una carga, un comunicado o un accidente que no existen; un cobro
+    repartido con una sola forma de pago no se confunde con uno cuyas partes no suman; y un campo del Informe maestro
+    que falla por falta de permiso no se confunde con el que falla porque el centro no tiene el módulo.
   </p>
 
   <h3 id="buscar-palabras">Buscar por palabras en cualquier lista</h3>
@@ -5420,7 +5430,7 @@ footer{
   <p>
     Todo lo que tiene que ver con el centro —lo que manda a sus clientes, a su equipo y a su asesoría (tarjetas
     regalo, enlaces de pago, el acceso al portal, reservas, encuestas, nóminas y documentos laborales) y los
-    avisos a su Dirección o a RRHH— sale <strong>desde el correo del centro</strong>: por el servidor de <strong>Preferencias → Servidor de correo del centro</strong> y con la
+    avisos a su Dirección o a RRHH— sale <strong>desde el correo del centro</strong>: por el servidor de <strong>Administración → Preferencias</strong>, sección <strong>Servidor de correo del centro</strong> y con la
     dirección de «Dirección desde la que salen los correos». Quien lo recibe ve el nombre del centro como
     remitente y, si contesta, le escribe al centro.
   </p>
@@ -5432,6 +5442,13 @@ footer{
     manda a mano (reenviar una tarjeta regalo, una encuesta, el resumen de horas, el envío a la asesoría) contesta
     que no puede salir y por qué. Por la plataforma solo salen los avisos de Turnera al centro: cambios de cuota,
     incidencias técnicas, la exportación de datos o las integraciones.
+  </p>
+
+  <p>
+    Si el servidor de correo del centro rechaza el envío —usuario o contraseña equivocados, el servidor no responde,
+    el puerto o el cifrado no encajan— lo que se manda a mano contesta <strong>«No se pudo enviar el correo. Por favor,
+    revise la configuración SMTP.»</strong> Se corrige en <strong>Administración → Preferencias</strong>, sección <strong>Servidor de correo del centro</strong>, y ahí mismo
+    el botón «Enviar un correo de prueba» manda uno y enseña el motivo exacto que da el servidor.
   </p>
 
   <h4 id="correo-direcciones">Qué llega a cada dirección</h4>
@@ -7317,7 +7334,7 @@ footer{
       persona (en porcentaje) y descuento acordado. Lleva su importe y, si hace falta, un detalle. Un embargo que calcula
       la asesoría puede ir sin importe, con la resolución en el detalle.</li>
     <li><strong>Cuánto dura.</strong> <em>Solo este mes</em>, <em>Hasta nuevo aviso</em> (todos los meses desde ese,
-      como un embargo o un anticipo que se descuenta a plazos) o <em>Hasta un mes</em>. Lo que se repite se termina con
+      como un embargo o un anticipo que se descuenta a plazos) o <em>Hasta el mes…</em> (se elige después el último mes, que entra). Lo que se repite se termina con
       <em>Terminar este mes</em>.</li>
     <li><strong>Quitar</strong> es para lo apuntado por error. Lo que ya ha ido en un envío a la asesoría no se quita:
       se termina, para que lo mandado siga cuadrando.</li>

@@ -132,6 +132,10 @@ A veces sale una franja arriba del todo, también en la pantalla de entrar y en 
 
 Mientras se instala una versión nueva, el aviso dice que durante unos minutos la aplicación puede interrumpirse un momento y que, cuando termine la instalación, se avisará en el mismo sitio. Entonces sale un aviso con el botón *Recargar ahora*: guarde lo que esté haciendo y recargue la página para tener la versión nueva.
 
+### Cuando Turnera dice que no puede
+
+Cada mensaje de error dice **qué ha pasado** y **qué hacer**, en el idioma de la pantalla. Una misma causa siempre dice lo mismo, y causas distintas nunca comparten texto: por ejemplo, un documento que «no existe» no se confunde con una carga, un comunicado o un accidente que no existen; un cobro repartido con una sola forma de pago no se confunde con uno cuyas partes no suman; y un campo del Informe maestro que falla por falta de permiso no se confunde con el que falla porque el centro no tiene el módulo.
+
 ### Buscar por palabras en cualquier lista
 
 Los buscadores de las listas —productos, bonos, servicios, proveedores, profesionales, grupos de servicios, mantenimiento, cobros pendientes, usuarios…— funcionan todos igual: cada palabra que se escribe separada por un espacio es un filtro más. Se buscan las palabras **en cualquier orden** y sin importar mayúsculas ni tildes, y solo salen los que cumplen todas. Con «bono 3 depi» salen los bonos de 3 sesiones de depilación, aunque el nombre diga «Depilación láser · bono de 3».
@@ -2385,9 +2389,11 @@ Debajo del texto principal hay un apartado por idioma, opcional. Al cliente que 
 
 ### El correo del centro
 
-Todo lo que tiene que ver con el centro —lo que manda a sus clientes, a su equipo y a su asesoría (tarjetas regalo, enlaces de pago, el acceso al portal, reservas, encuestas, nóminas y documentos laborales) y los avisos a su Dirección o a RRHH— sale **desde el correo del centro**: por el servidor de **Preferencias → Servidor de correo del centro** y con la dirección de «Dirección desde la que salen los correos». Quien lo recibe ve el nombre del centro como remitente y, si contesta, le escribe al centro.
+Todo lo que tiene que ver con el centro —lo que manda a sus clientes, a su equipo y a su asesoría (tarjetas regalo, enlaces de pago, el acceso al portal, reservas, encuestas, nóminas y documentos laborales) y los avisos a su Dirección o a RRHH— sale **desde el correo del centro**: por el servidor de **Administración → Preferencias**, sección **Servidor de correo del centro** y con la dirección de «Dirección desde la que salen los correos». Quien lo recibe ve el nombre del centro como remitente y, si contesta, le escribe al centro.
 
 Mientras el centro está en pruebas y no tiene servidor puesto, esos correos salen por el de la plataforma. **Un centro en producción sin servidor configurado no los envía**, y Turnera lo avisa: arriba de todas las pantallas sale un aviso rojo, con el enlace a Preferencias para quien puede configurarlo, y lo que se manda a mano (reenviar una tarjeta regalo, una encuesta, el resumen de horas, el envío a la asesoría) contesta que no puede salir y por qué. Por la plataforma solo salen los avisos de Turnera al centro: cambios de cuota, incidencias técnicas, la exportación de datos o las integraciones.
+
+Si el servidor de correo del centro rechaza el envío —usuario o contraseña equivocados, el servidor no responde, el puerto o el cifrado no encajan— lo que se manda a mano contesta **«No se pudo enviar el correo. Por favor, revise la configuración SMTP.»** Se corrige en **Administración → Preferencias**, sección **Servidor de correo del centro**, y ahí mismo el botón «Enviar un correo de prueba» manda uno y enseña el motivo exacto que da el servidor.
 
 #### Qué llega a cada dirección
 
@@ -3145,7 +3151,7 @@ El mes de cada persona tal como le llega a la asesoría, para revisarlo antes de
 - **Buscar y ordenar.** Arriba se busca a una persona por su nombre, su puesto o su *Código en nómina o ERP* (el número con el que la conoce la asesoría, que se pone en su ficha), y la lista se ordena por nombre, por puesto o por ese código. Bajo el nombre de cada persona salen su puesto y su código. En *Personal → Profesionales* se busca y se ordena por lo mismo.
 - **Lo que sale solo.** De cada persona, las horas trabajadas y los días, las extra, las nocturnas, las de domingo y festivo, las vacaciones, cada tipo de ausencia con sus días, los días con turno sin fichar y las incidencias de los fichajes. Es lo mismo que va en el resumen de horas del envío a la asesoría.
 - **Lo que se apunta.** Con *Apuntar un concepto* se elige la persona y el concepto, de una lista cerrada: actividad extra, plus o gratificación, dietas y kilometraje, anticipo, embargo, IRPF pedido por la persona (en porcentaje) y descuento acordado. Lleva su importe y, si hace falta, un detalle. Un embargo que calcula la asesoría puede ir sin importe, con la resolución en el detalle.
-- **Cuánto dura.** *Solo este mes*, *Hasta nuevo aviso* (todos los meses desde ese, como un embargo o un anticipo que se descuenta a plazos) o *Hasta un mes*. Lo que se repite se termina con *Terminar este mes*.
+- **Cuánto dura.** *Solo este mes*, *Hasta nuevo aviso* (todos los meses desde ese, como un embargo o un anticipo que se descuenta a plazos) o *Hasta el mes…* (se elige después el último mes, que entra). Lo que se repite se termina con *Terminar este mes*.
 - **Quitar** es para lo apuntado por error. Lo que ya ha ido en un envío a la asesoría no se quita: se termina, para que lo mandado siga cuadrando.
 
 Lo apuntado va en el envío a la asesoría del mes, en una hoja propia del Excel y en su propio CSV. Si se apunta algo después de mandar el mes, en Enviar las horas a la asesoría sale quién ha cambiado para mandar un rectificativo, que lleva solo lo de esas personas.

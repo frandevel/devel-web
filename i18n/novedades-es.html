@@ -627,6 +627,7 @@ footer{
   <h2>Novedades de Turnera</h2>
   <p>Lo último, arriba</p>
   <ol>
+    <li><a href="#2026-12-04">4 de diciembre de 2026</a></li>
     <li><a href="#2026-12-03">3 de diciembre de 2026</a></li>
     <li><a href="#2026-12-01">1 de diciembre de 2026</a></li>
     <li><a href="#2026-11-28">28 de noviembre de 2026</a></li>
@@ -688,10 +689,45 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"/></svg></span><span><strong>Errores corregidos</strong>: lo que fallaba, y ya no.</span></li>
 </ul>
 
+<section id="2026-12-04" class="version">
+  <div class="version__cabecera">
+    <h2>4 de diciembre de 2026</h2>
+    <span class="version__sello">Última versión</span>
+  </div>
+  <p class="version__numero">Versión <span translate="no">1.21.0-5503048</span></p>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Mejoras</h3>
+    <h4>Mensajes de error con la causa y qué hacer</h4>
+    <ul>
+      <li>Cada mensaje de error dice qué ha pasado y qué hacer, en el idioma de la pantalla. Causas distintas ya no comparten texto: por ejemplo, un cobro repartido con una sola forma de pago ya no se confunde con uno cuyas partes no suman, ni un campo del Informe maestro sin permiso con uno cuyo módulo no tiene el centro.</li>
+      <li>Si el servidor de correo del centro rechaza un envío, el aviso ya no dice que falta el correo: pide revisar el servidor de correo en Administración → Preferencias, donde «Enviar un correo de prueba» enseña el motivo exacto.</li>
+    </ul>
+    <h4>Tablas en el móvil</h4>
+    <ul>
+      <li>En pantallas estrechas, como la del móvil, las tablas ya no se salen de su tarjeta: cada fila se apila con la etiqueta de cada dato junto a su valor.</li>
+      <li>Los totales del pie siguen a la vista, como en el Libro de facturas y la Caja, y el paginador queda en anterior, página actual y siguiente.</li>
+    </ul>
+    <h4>Tablas y diálogos</h4>
+    <ul>
+      <li>Las cabeceras de las columnas de importe, fecha y estado caben en una sola línea y los importes quedan alineados a la derecha, en más tablas.</li>
+      <li>Las listas de los desplegables dentro de una ventana se colocan siempre junto a su campo y dentro de la pantalla.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"/></svg></span>Errores corregidos</h3>
+    <ul>
+      <li>Los importes ya no salen con un hueco antes de la coma («0 ,00 €»).</li>
+      <li>Las cabeceras como «A pagar» ya no se parten en dos líneas en liquidaciones, servicios y stock.</li>
+      <li>En Nóminas, la duración «Hasta un mes» se leía como «durante un mes»: ahora es «Hasta el mes…» y se elige el último mes, que entra.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-12-03" class="version">
   <div class="version__cabecera">
     <h2>3 de diciembre de 2026</h2>
-    <span class="version__sello">Última versión</span>
   </div>
   <p class="version__numero">Versión <span translate="no">1.21.0-353215e</span></p>
 

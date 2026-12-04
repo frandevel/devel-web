@@ -685,6 +685,7 @@ footer{
     <li><a href="#sala-de-espera" class="sub">Wartezimmer: Bildschirm, der aufruft, wer eintreten kann</a></li>
     <li><a href="#montar-pantalla-sala" class="sub">Den Wartezimmer-Bildschirm einrichten</a></li>
         <li><a href="#aviso-general" class="sub">Hinweise von Turnera</a></li>
+        <li><a href="#mensajes-de-error" class="sub">Wenn Turnera sagt, dass es nicht geht</a></li>
     <li><a href="#ordenar" class="sub">Jede Liste sortieren</a></li>
     <li><a href="#idiomas" class="sub">Sprachen</a></li>
     <li><a href="#recomienda" class="sub">Turnera empfehlen</a></li>
@@ -1046,6 +1047,11 @@ footer{
   </p>
   <p>
     Während eine neue Version installiert wird, steht im Hinweis, dass die Anwendung einige Minuten lang kurz unterbrochen werden kann und dass Sie nach der Installation an derselben Stelle benachrichtigt werden. Dann erscheint ein Hinweis mit der Schaltfläche <em>Jetzt neu laden</em>: speichern Sie, was Sie gerade tun, und laden Sie die Seite neu, um die neue Version zu erhalten.
+  </p>
+
+  <h3 id="mensajes-de-error">Wenn Turnera sagt, dass es nicht geht</h3>
+  <p>
+    Jede Fehlermeldung sagt <strong>was passiert ist</strong> und <strong>was zu tun ist</strong>, in der Sprache des Bildschirms. Dieselbe Ursache sagt immer dasselbe, und verschiedene Ursachen teilen nie einen Text: Ein Dokument, das „nicht existiert“, wird zum Beispiel nicht mit einem Upload, einer Mitteilung oder einem Unfall verwechselt, die nicht existieren; eine Zahlung, die mit nur einer Zahlungsart aufgeteilt wird, nicht mit einer, deren Teile nicht aufgehen; und ein Feld des Masterberichts, das an einer fehlenden Berechtigung scheitert, nicht mit einem, das scheitert, weil das Zentrum das Modul nicht hat.
   </p>
 
   <h3 id="buscar-palabras">In jeder Liste nach Wörtern suchen</h3>
@@ -4406,12 +4412,16 @@ footer{
   <h3 id="correo-del-centro">Die E-Mail des Zentrums</h3>
 
   <p>
-    Alles, was das Zentrum betrifft —was es an seine Kunden, sein Team und sein Lohnbüro schickt (Geschenkkarten, Zahlungslinks, Zugang zum Portal, Buchungen, Umfragen, Gehaltsabrechnungen und Arbeitsdokumente) und die Meldungen an seine Leitung oder Personalabteilung—, geht <strong>von der E-Mail des Zentrums aus</strong>: über den Server unter <strong>Einstellungen → Mailserver des Zentrums</strong> und mit der Adresse aus «Absenderadresse der E-Mails». Wer sie erhält, sieht den Namen des Zentrums als Absender und schreibt bei einer Antwort an das Zentrum.
+    Alles, was das Zentrum betrifft —was es an seine Kunden, sein Team und sein Lohnbüro schickt (Geschenkkarten, Zahlungslinks, Zugang zum Portal, Buchungen, Umfragen, Gehaltsabrechnungen und Arbeitsdokumente) und die Meldungen an seine Leitung oder Personalabteilung—, geht <strong>von der E-Mail des Zentrums aus</strong>: über den Server unter <strong>Verwaltung → Einstellungen</strong>, Bereich <strong>Mailserver des Zentrums</strong> und mit der Adresse aus «Absenderadresse der E-Mails». Wer sie erhält, sieht den Namen des Zentrums als Absender und schreibt bei einer Antwort an das Zentrum.
   </p>
 
   <p>
     Solange das Zentrum noch testet und keinen Server eingerichtet hat, gehen diese E-Mails über den der Plattform.
     <strong>Ein Zentrum im Echtbetrieb ohne eingerichteten Server verschickt sie nicht</strong>, und Turnera weist darauf hin: Oben auf jedem Bildschirm erscheint ein roter Hinweis, mit dem Link zu den Einstellungen für alle, die ihn einrichten dürfen, und was von Hand verschickt wird (eine Geschenkkarte erneut senden, eine Umfrage, die Stundenübersicht, die Sendung ans Lohnbüro), antwortet, dass es nicht hinausgehen kann und warum. Über die Plattform gehen nur die Meldungen von Turnera an das Zentrum: Gebührenänderungen, technische Störungen, der Datenexport oder die Integrationen.
+  </p>
+
+  <p>
+    Wenn der Mailserver des Zentrums den Versand ablehnt – falscher Benutzername oder falsches Passwort, der Server antwortet nicht, Port oder Verschlüsselung passen nicht –, antwortet das, was von Hand gesendet wird, mit <strong>„Die E-Mail konnte nicht gesendet werden. Bitte überprüfen Sie die SMTP-Einstellungen.“</strong> Behoben wird es unter <strong>Verwaltung → Einstellungen</strong>, Bereich <strong>Mailserver des Zentrums</strong>, und gleich dort sendet die Schaltfläche «Test-E-Mail senden» eine und zeigt den genauen Grund, den der Server angibt.
   </p>
 
   <h4 id="correo-direcciones">Was an jede Adresse geht</h4>
@@ -5713,7 +5723,7 @@ footer{
       <em>Code in Lohnabrechnung oder ERP</em> gesucht (die Nummer, unter der das Lohnbüro sie kennt und die in ihrer Karteikarte steht), und die Liste wird nach Name, nach Stelle oder nach diesem Code sortiert. Unter dem Namen jeder Person stehen ihre Stelle und ihr Code. In <em>Personal → Mitarbeitende</em> wird nach denselben Angaben gesucht und sortiert.</li>
     <li><strong>Was von selbst kommt.</strong> Für jede Person die gearbeiteten Stunden und Tage, Überstunden, Nachtstunden, Sonn- und Feiertagsstunden, Urlaub, jede Abwesenheitsart mit ihren Tagen, Tage mit Schicht ohne Stempelung und die Vorfälle bei den Stempelungen. Es ist dasselbe, was in der Stundenübersicht der Sendung ans Lohnbüro steht.</li>
     <li><strong>Was eingetragen wird.</strong> Mit <em>Posten eintragen</em> wählt man die Person und den Posten aus einer festen Liste: Zusatztätigkeit, Zulage oder Prämie, Spesen und Kilometergeld, Vorschuss, Pfändung, von der Person gewünschter Steuerabzug (in Prozent) und vereinbarter Abzug. Er trägt seinen Betrag und bei Bedarf ein Detail. Eine Pfändung, die das Lohnbüro berechnet, kann ohne Betrag eingetragen werden, mit dem Beschluss im Detail.</li>
-    <li><strong>Wie lange es gilt.</strong> <em>Nur diesen Monat</em>, <em>Bis auf Weiteres</em> (jeden Monat ab diesem, wie eine Pfändung oder ein in Raten abgezogener Vorschuss) oder <em>Bis zu einem Monat</em>. Was sich wiederholt, beendet man mit
+    <li><strong>Wie lange es gilt.</strong> <em>Nur diesen Monat</em>, <em>Bis auf Weiteres</em> (jeden Monat ab diesem, wie eine Pfändung oder ein in Raten abgezogener Vorschuss) oder <em>Bis zum Monat …</em> (danach wählt man den letzten Monat, der mit eingeschlossen ist). Was sich wiederholt, beendet man mit
       <em>Diesen Monat beenden</em>.</li>
     <li><strong>Entfernen</strong> ist für versehentlich Eingetragenes. Was schon in einer Sendung ans Lohnbüro war, wird nicht entfernt, sondern beendet, damit das Gesendete stimmig bleibt.</li>
   </ul>

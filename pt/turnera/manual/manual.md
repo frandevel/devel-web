@@ -132,6 +132,10 @@ Por vezes aparece uma faixa no topo, também no ecrã de entrada e no portal de 
 
 Enquanto se instala uma versão nova, o aviso diz que durante alguns minutos a aplicação pode interromper-se por um momento e que, quando a instalação terminar, será avisado no mesmo sítio. Então aparece um aviso com o botão *Recarregar agora*: guarde o que estiver a fazer e recarregue a página para ter a versão nova.
 
+### Quando o Turnera diz que não pode
+
+Cada mensagem de erro diz **o que aconteceu** e **o que fazer**, no idioma do ecrã. A mesma causa diz sempre o mesmo, e causas diferentes nunca partilham texto: por exemplo, um documento que «não existe» não se confunde com um carregamento, um comunicado ou um acidente que não existem; um pagamento repartido com uma só forma de pagamento não se confunde com um cujas partes não somam; e um campo do Relatório mestre que falha por falta de permissão não se confunde com o que falha porque o centro não tem o módulo.
+
 ### Pesquisar por palavras em qualquer lista
 
 As pesquisas das listas —produtos, pacotes de sessões, serviços, fornecedores, profissionais, grupos de serviços, manutenção, valores em dívida, utilizadores…— funcionam todas da mesma maneira: cada palavra escrita depois de um espaço é mais um filtro. As palavras procuram-se **em qualquer ordem** e sem importar maiúsculas nem acentos; só aparecem os que cumprem todas as palavras. Com «pacote 3 depi» aparecem os pacotes de 3 sessões de depilação, ainda que o nome diga «Depilação laser · pacote de 3».
@@ -2385,9 +2389,11 @@ Por baixo do texto principal há uma secção por idioma, opcional. Ao cliente q
 
 ### O email do centro
 
-Tudo o que tem a ver com o centro —o que envia aos clientes, à equipa e ao gabinete de salários (cartões-oferta, links de pagamento, o acesso ao portal, reservas, inquéritos, recibos e documentos laborais) e os avisos à sua Direção ou aos RH— sai **do email do centro**: pelo servidor de **Preferências → Servidor de correio do centro** e com o endereço de «Endereço de onde saem os emails». Quem o recebe vê o nome do centro como remetente e, se responder, escreve ao centro.
+Tudo o que tem a ver com o centro —o que envia aos clientes, à equipa e ao gabinete de salários (cartões-oferta, links de pagamento, o acesso ao portal, reservas, inquéritos, recibos e documentos laborais) e os avisos à sua Direção ou aos RH— sai **do email do centro**: pelo servidor de **Administração → Preferências**, secção **Servidor de correio do centro** e com o endereço de «Endereço de onde saem os emails». Quem o recebe vê o nome do centro como remetente e, se responder, escreve ao centro.
 
 Enquanto o centro está em testes e não tem servidor configurado, esses emails saem pelo da plataforma. **Um centro em produção sem servidor configurado não os envia**, e o Turnera avisa: no topo de todos os ecrãs aparece um aviso vermelho, com a ligação às Preferências para quem pode configurá-lo, e o que se envia à mão (reenviar um cartão-oferta, um inquérito, o resumo de horas, o envio ao gabinete de salários) responde que não pode sair e porquê. Pela plataforma só saem os avisos do Turnera ao centro: alterações de mensalidade, incidências técnicas, a exportação de dados ou as integrações.
+
+Se o servidor de correio do centro recusar o envio —utilizador ou palavra-passe errados, o servidor não responde, a porta ou a encriptação não batem certo— o que se envia à mão responde **«Não foi possível enviar o e-mail. Por favor, verifique a configuração SMTP.»** Corrige-se em **Administração → Preferências**, secção **Servidor de correio do centro**, e aí mesmo o botão «Enviar um email de teste» envia um e mostra o motivo exato que o servidor dá.
 
 #### O que chega a cada endereço
 
@@ -3145,7 +3151,7 @@ O mês de cada pessoa tal como chega ao gabinete de salários, para o rever ante
 - **Pesquisar e ordenar.** Em cima pesquisa-se uma pessoa pelo seu nome, o seu posto ou o seu *Código de salários ou ERP* (o número pelo qual a assessoria a conhece, que se põe na sua ficha), e a lista ordena-se por nome, por posto ou por esse código. Por baixo do nome de cada pessoa aparecem o seu posto e o seu código. Em *Pessoal → Profissionais* pesquisa-se e ordena-se pelo mesmo.
 - **O que vem sozinho.** De cada pessoa, as horas trabalhadas e os dias, as extra, as noturnas, as de domingo e feriado, as férias, cada tipo de ausência com os seus dias, os dias com turno sem marcação e as incidências das marcações. É o mesmo que vai no resumo de horas do envio ao gabinete de salários.
 - **O que se regista.** Com *Registar um conceito* escolhe-se a pessoa e o conceito, de uma lista fechada: atividade extra, prémio ou gratificação, ajudas de custo e quilometragem, adiantamento, penhora, retenção de IRS pedida pela pessoa (em percentagem) e desconto acordado. Leva o seu valor e, se for preciso, um detalhe. Uma penhora que o gabinete calcula pode ir sem valor, com a decisão no detalhe.
-- **Quanto dura.** *Só este mês*, *Até nova ordem* (todos os meses a partir desse, como uma penhora ou um adiantamento descontado em prestações) ou *Até um mês*. O que se repete termina-se com *Terminar este mês*.
+- **Quanto dura.** *Só este mês*, *Até nova ordem* (todos os meses a partir desse, como uma penhora ou um adiantamento descontado em prestações) ou *Até ao mês…* (depois escolhe-se o último mês, que fica incluído). O que se repete termina-se com *Terminar este mês*.
 - **Remover** é para o registado por engano. O que já foi num envio ao gabinete de salários não se retira: termina-se, para que o enviado continue a bater certo.
 
 O registado vai no envio do mês ao gabinete de salários, numa folha própria do Excel e no seu próprio CSV. Se se registar algo depois de enviar o mês, em Enviar as horas ao gabinete de salários aparece quem mudou para enviar uma retificação, que leva só o dessas pessoas.

@@ -679,6 +679,7 @@ footer{
   <h2>Novidades do Turnera</h2>
   <p>O mais recente, em cima</p>
   <ol>
+    <li><a href="#2026-12-04">4 de dezembro de 2026</a></li>
     <li><a href="#2026-12-03">3 de dezembro de 2026</a></li>
     <li><a href="#2026-12-01">1 de dezembro de 2026</a></li>
     <li><a href="#2026-11-28">28 de novembro de 2026</a></li>
@@ -740,10 +741,45 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Erros corrigidos</strong>: o que falhava e já não falha.</span></li>
 </ul>
 
+<section id="2026-12-04" class="version">
+  <div class="version__cabecera">
+    <h2>4 de dezembro de 2026</h2>
+    <span class="version__sello">Última versão</span>
+  </div>
+  <p class="version__numero">Versão <span translate="no">1.21.0-5503048</span></p>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Melhorias</h3>
+    <h4>Mensagens de erro com a causa e o que fazer</h4>
+    <ul>
+      <li>Cada mensagem de erro diz o que aconteceu e o que fazer, no idioma do ecrã. Causas diferentes já não partilham texto: por exemplo, um pagamento repartido com uma só forma de pagamento já não se confunde com um cujas partes não somam, nem um campo do Relatório mestre sem permissão com um cujo módulo o centro não tem.</li>
+      <li>Se o servidor de correio do centro recusar um envio, o aviso já não diz que falta o e-mail: pede para rever o servidor de correio em Administração → Preferências, onde «Enviar um email de teste» mostra o motivo exato.</li>
+    </ul>
+    <h4>Tabelas no telemóvel</h4>
+    <ul>
+      <li>Em ecrãs estreitos, como o do telemóvel, as tabelas já não saem do seu cartão: cada linha empilha-se, com a etiqueta de cada dado ao lado do seu valor.</li>
+      <li>Os totais do rodapé continuam à vista, como no Livro de faturas e na Caixa, e o paginador fica em anterior, página atual e seguinte.</li>
+    </ul>
+    <h4>Tabelas e diálogos</h4>
+    <ul>
+      <li>Os cabeçalhos das colunas de montante, data e estado cabem numa só linha e os montantes ficam alinhados à direita, em mais tabelas.</li>
+      <li>As listas dos menus pendentes dentro de uma janela abrem-se sempre junto ao seu campo e dentro do ecrã.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Erros corrigidos</h3>
+    <ul>
+      <li>Os montantes já não aparecem com um espaço antes da vírgula («0 ,00 €»).</li>
+      <li>Cabeçalhos como «A pagar» já não se partem em duas linhas em liquidações, serviços e stock.</li>
+      <li>Em Recibos, a duração «Até um mês» lia-se como «durante um mês»: agora é «Até ao mês…» e escolhe-se o último mês, que fica incluído.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-12-03" class="version">
   <div class="version__cabecera">
     <h2>3 de dezembro de 2026</h2>
-    <span class="version__sello">Última versão</span>
   </div>
   <p class="version__numero">Versão <span translate="no">1.21.0-353215e</span></p>
 

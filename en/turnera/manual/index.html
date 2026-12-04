@@ -685,6 +685,7 @@ footer{
     <li><a href="#sala-de-espera" class="sub">Waiting room: a screen that calls whoever can go in</a></li>
     <li><a href="#montar-pantalla-sala" class="sub">Setting up the waiting-room screen</a></li>
         <li><a href="#aviso-general" class="sub">Notices from Turnera</a></li>
+        <li><a href="#mensajes-de-error" class="sub">When Turnera says it can't</a></li>
     <li><a href="#ordenar" class="sub">Sorting any list</a></li>
     <li><a href="#idiomas" class="sub">Languages</a></li>
     <li><a href="#recomienda" class="sub">Recommend Turnera</a></li>
@@ -1045,6 +1046,11 @@ footer{
   </p>
   <p>
     While a new version is being installed, the notice says that for a few minutes the application may be interrupted for a moment and that, when the installation finishes, you will be told in the same place. Then a notice appears with the button <em>Reload now</em>: save what you are doing and reload the page to get the new version.
+  </p>
+
+  <h3 id="mensajes-de-error">When Turnera says it can't</h3>
+  <p>
+    Every error message says <strong>what has happened</strong> and <strong>what to do</strong>, in the language of the screen. The same cause always says the same thing, and different causes never share a text: for example, a document that “does not exist” is not confused with an upload, a notice or an accident that do not exist; a payment split with a single payment method is not confused with one whose parts do not add up; and a Master report field that fails for lack of permission is not confused with one that fails because the centre does not have the module.
   </p>
 
   <h3 id="buscar-palabras">Search by words in any list</h3>
@@ -4404,12 +4410,16 @@ footer{
   <h3 id="correo-del-centro">The centre's email</h3>
 
   <p>
-    Everything to do with the centre —what it sends to its customers, its staff and its payroll advisor (gift cards, payment links, portal access, bookings, surveys, payslips and labour documents) and the notices to its Management or HR— goes out <strong>from the centre's email</strong>: through the server in <strong>Preferences → Centre mail server</strong> and with the address in «Address emails are sent from». Whoever receives it sees the centre's name as sender and, if they reply, writes to the centre.
+    Everything to do with the centre —what it sends to its customers, its staff and its payroll advisor (gift cards, payment links, portal access, bookings, surveys, payslips and labour documents) and the notices to its Management or HR— goes out <strong>from the centre's email</strong>: through the server in <strong>Administration → Preferences</strong>, section <strong>Centre mail server</strong> and with the address in «Address emails are sent from». Whoever receives it sees the centre's name as sender and, if they reply, writes to the centre.
   </p>
 
   <p>
     While the centre is still testing and has no server set up, those emails go out through the platform's.
     <strong>A centre in production with no server set up does not send them</strong>, and Turnera says so: a red notice appears at the top of every screen, with a link to Preferences for whoever can set it up, and anything sent by hand (resending a gift card, a survey, the hours summary, the send to the payroll advisor) answers that it cannot go out and why. Only Turnera's notices to the centre go out through the platform: fee changes, technical incidents, the data export or the integrations.
+  </p>
+
+  <p>
+    If the centre's mail server rejects the sending —wrong username or password, the server does not respond, the port or the encryption do not match— what is sent by hand replies <strong>“The email could not be sent. Please check the SMTP settings.”</strong> It is fixed in <strong>Administration → Preferences</strong>, section <strong>Centre mail server</strong>, and right there the «Send a test email» button sends one and shows the exact reason the server gives.
   </p>
 
   <h4 id="correo-direcciones">What reaches each address</h4>
@@ -5708,7 +5718,7 @@ footer{
       <em>Payroll or ERP code</em> (the number the payroll adviser knows them by, set on their record), and the list is sorted by name, by position or by that code. Under each person’s name are their position and their code. In <em>Staff → Professionals</em> you search and sort by the same.</li>
     <li><strong>What comes on its own.</strong> For each person, hours and days worked, overtime, night hours, Sunday and holiday hours, holidays, each type of absence with its days, days with a shift but no clock-in, and clock-in incidents. It is the same as what goes in the hours summary sent to the payroll advisor.</li>
     <li><strong>What is entered.</strong> With <em>Enter an item</em> you choose the person and the item, from a closed list: extra activity, bonus or gratuity, expenses and mileage, advance, garnishment, tax withholding requested by the person (as a percentage) and agreed deduction. It carries its amount and, if needed, a detail. A garnishment calculated by the payroll advisor can go without an amount, with the court order in the detail.</li>
-    <li><strong>How long it lasts.</strong> <em>This month only</em>, <em>Until further notice</em> (every month from that one, like a garnishment or an advance deducted in instalments) or <em>Until a month</em>. What repeats is ended with
+    <li><strong>How long it lasts.</strong> <em>This month only</em>, <em>Until further notice</em> (every month from that one, like a garnishment or an advance deducted in instalments) or <em>Until the month…</em> (you then choose the last month, which is included). What repeats is ended with
       <em>End this month</em>.</li>
     <li><strong>Remove</strong> is for something entered by mistake. What has already gone in a send to the payroll advisor is not removed: it is ended, so that what was sent still adds up.</li>
   </ul>

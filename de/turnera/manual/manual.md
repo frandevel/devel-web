@@ -132,6 +132,10 @@ Manchmal erscheint ganz oben ein Streifen, auch auf der Anmeldeseite und im Buch
 
 Während eine neue Version installiert wird, steht im Hinweis, dass die Anwendung einige Minuten lang kurz unterbrochen werden kann und dass Sie nach der Installation an derselben Stelle benachrichtigt werden. Dann erscheint ein Hinweis mit der Schaltfläche *Jetzt neu laden*: speichern Sie, was Sie gerade tun, und laden Sie die Seite neu, um die neue Version zu erhalten.
 
+### Wenn Turnera sagt, dass es nicht geht
+
+Jede Fehlermeldung sagt **was passiert ist** und **was zu tun ist**, in der Sprache des Bildschirms. Dieselbe Ursache sagt immer dasselbe, und verschiedene Ursachen teilen nie einen Text: Ein Dokument, das „nicht existiert“, wird zum Beispiel nicht mit einem Upload, einer Mitteilung oder einem Unfall verwechselt, die nicht existieren; eine Zahlung, die mit nur einer Zahlungsart aufgeteilt wird, nicht mit einer, deren Teile nicht aufgehen; und ein Feld des Masterberichts, das an einer fehlenden Berechtigung scheitert, nicht mit einem, das scheitert, weil das Zentrum das Modul nicht hat.
+
 ### In jeder Liste nach Wörtern suchen
 
 Die Suchfelder der Listen —Produkte, Wertkarten, Leistungen, Lieferanten, Fachkräfte, Leistungsgruppen, Wartung, offene Zahlungen, Benutzer …— funktionieren alle gleich: Jedes durch ein Leerzeichen getrennte Wort ist ein weiterer Filter. Die Wörter werden gesucht **in beliebiger Reihenfolge** und Groß-/Kleinschreibung und Akzente spielen keine Rolle; es erscheinen nur Treffer, die alle Wörter enthalten. Mit „Wertkarte 3 Haar“ erscheinen die Wertkarten mit 3 Sitzungen zur Haarentfernung, auch wenn der Name „Laser-Haarentfernung · Wertkarte mit 3“ lautet.
@@ -2385,9 +2389,11 @@ Unter dem Haupttext gibt es einen optionalen Abschnitt pro Sprache. Bei einem Ku
 
 ### Die E-Mail des Zentrums
 
-Alles, was das Zentrum betrifft —was es an seine Kunden, sein Team und sein Lohnbüro schickt (Geschenkkarten, Zahlungslinks, Zugang zum Portal, Buchungen, Umfragen, Gehaltsabrechnungen und Arbeitsdokumente) und die Meldungen an seine Leitung oder Personalabteilung—, geht **von der E-Mail des Zentrums aus**: über den Server unter **Einstellungen → Mailserver des Zentrums** und mit der Adresse aus «Absenderadresse der E-Mails». Wer sie erhält, sieht den Namen des Zentrums als Absender und schreibt bei einer Antwort an das Zentrum.
+Alles, was das Zentrum betrifft —was es an seine Kunden, sein Team und sein Lohnbüro schickt (Geschenkkarten, Zahlungslinks, Zugang zum Portal, Buchungen, Umfragen, Gehaltsabrechnungen und Arbeitsdokumente) und die Meldungen an seine Leitung oder Personalabteilung—, geht **von der E-Mail des Zentrums aus**: über den Server unter **Verwaltung → Einstellungen**, Bereich **Mailserver des Zentrums** und mit der Adresse aus «Absenderadresse der E-Mails». Wer sie erhält, sieht den Namen des Zentrums als Absender und schreibt bei einer Antwort an das Zentrum.
 
 Solange das Zentrum noch testet und keinen Server eingerichtet hat, gehen diese E-Mails über den der Plattform. **Ein Zentrum im Echtbetrieb ohne eingerichteten Server verschickt sie nicht**, und Turnera weist darauf hin: Oben auf jedem Bildschirm erscheint ein roter Hinweis, mit dem Link zu den Einstellungen für alle, die ihn einrichten dürfen, und was von Hand verschickt wird (eine Geschenkkarte erneut senden, eine Umfrage, die Stundenübersicht, die Sendung ans Lohnbüro), antwortet, dass es nicht hinausgehen kann und warum. Über die Plattform gehen nur die Meldungen von Turnera an das Zentrum: Gebührenänderungen, technische Störungen, der Datenexport oder die Integrationen.
+
+Wenn der Mailserver des Zentrums den Versand ablehnt – falscher Benutzername oder falsches Passwort, der Server antwortet nicht, Port oder Verschlüsselung passen nicht –, antwortet das, was von Hand gesendet wird, mit **„Die E-Mail konnte nicht gesendet werden. Bitte überprüfen Sie die SMTP-Einstellungen.“** Behoben wird es unter **Verwaltung → Einstellungen**, Bereich **Mailserver des Zentrums**, und gleich dort sendet die Schaltfläche «Test-E-Mail senden» eine und zeigt den genauen Grund, den der Server angibt.
 
 #### Was an jede Adresse geht
 
@@ -3145,7 +3151,7 @@ Der Monat jeder Person so, wie er beim Lohnbüro ankommt, um ihn vor dem Senden 
 - **Suchen und sortieren.** Oben wird eine Person nach ihrem Namen, ihrer Stelle oder ihrem *Code in Lohnabrechnung oder ERP* gesucht (die Nummer, unter der das Lohnbüro sie kennt und die in ihrer Karteikarte steht), und die Liste wird nach Name, nach Stelle oder nach diesem Code sortiert. Unter dem Namen jeder Person stehen ihre Stelle und ihr Code. In *Personal → Mitarbeitende* wird nach denselben Angaben gesucht und sortiert.
 - **Was von selbst kommt.** Für jede Person die gearbeiteten Stunden und Tage, Überstunden, Nachtstunden, Sonn- und Feiertagsstunden, Urlaub, jede Abwesenheitsart mit ihren Tagen, Tage mit Schicht ohne Stempelung und die Vorfälle bei den Stempelungen. Es ist dasselbe, was in der Stundenübersicht der Sendung ans Lohnbüro steht.
 - **Was eingetragen wird.** Mit *Posten eintragen* wählt man die Person und den Posten aus einer festen Liste: Zusatztätigkeit, Zulage oder Prämie, Spesen und Kilometergeld, Vorschuss, Pfändung, von der Person gewünschter Steuerabzug (in Prozent) und vereinbarter Abzug. Er trägt seinen Betrag und bei Bedarf ein Detail. Eine Pfändung, die das Lohnbüro berechnet, kann ohne Betrag eingetragen werden, mit dem Beschluss im Detail.
-- **Wie lange es gilt.** *Nur diesen Monat*, *Bis auf Weiteres* (jeden Monat ab diesem, wie eine Pfändung oder ein in Raten abgezogener Vorschuss) oder *Bis zu einem Monat*. Was sich wiederholt, beendet man mit *Diesen Monat beenden*.
+- **Wie lange es gilt.** *Nur diesen Monat*, *Bis auf Weiteres* (jeden Monat ab diesem, wie eine Pfändung oder ein in Raten abgezogener Vorschuss) oder *Bis zum Monat …* (danach wählt man den letzten Monat, der mit eingeschlossen ist). Was sich wiederholt, beendet man mit *Diesen Monat beenden*.
 - **Entfernen** ist für versehentlich Eingetragenes. Was schon in einer Sendung ans Lohnbüro war, wird nicht entfernt, sondern beendet, damit das Gesendete stimmig bleibt.
 
 Das Eingetragene geht mit der Monatssendung ans Lohnbüro, in einem eigenen Excel-Blatt und einer eigenen CSV-Datei. Wird etwas nach dem Senden des Monats eingetragen, zeigt Die Stunden ans Lohnbüro schicken an, wer sich geändert hat, um eine Korrektursendung zu schicken, die nur diese Personen enthält.
