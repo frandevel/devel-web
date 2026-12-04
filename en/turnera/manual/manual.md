@@ -1,4 +1,4 @@
-<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-03 -->
+<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-04 -->
 
 # The Turnera manual
 
