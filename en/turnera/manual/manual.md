@@ -1,4 +1,4 @@
-<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-04 -->
+<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-06 -->
 
 # The Turnera manual
 
@@ -3331,6 +3331,18 @@ The system administrator and Management have them by default. If you are missing
 ### Report an incident with the lifebuoy
 
 The button with the **lifebuoy**, at the bottom right on every screen for whoever has the permission *Notify support*, opens a ticket without leaving where you are: you tell what happened, choose the urgency and, if it helps, attach a screenshot (images only). With permission to open and view tickets, the result is one more Support ticket, with its number *T-n*, its status and the team's replies; the notice in the window has a button *Open in Support*. The screen you were on, your branch, the last error and your phone number (if you entered it) are written at the end of the first message. Anyone without those permissions still reports the incident by email, and if the ticket service is not available at that moment the app tells you that it went by email and that you will not see it in Support. Here and when writing in a ticket, the smiley button adds an emoji where the cursor is, in case you also want to tell us how you feel about it.
+
+### AI assistant: first help on the support button
+
+If your centre has the module **AI assistant**, the lifebuoy button opens directly an **automatic assistant** instead of the usual menu. It is the first level of support: you write how to do something in Turnera (up to 1,000 characters) or press one of the three examples, and it replies **only with what this manual says**, in your language, with a link to the section it comes from. Then it asks you *Was your question answered?*.
+
+- **If you say no, or the manual does not cover it**, it offers that a person attends you: *Open ticket* creates at once a Support ticket with your name and email, the urgency *Normal* (you can change it, and add a phone number) and **the whole conversation inside**, so you do not have to repeat it. At the bottom of the window you always have *Open ticket* (the usual form) and, if you can see them, *View my tickets*.
+- **Do not write data about patients, residents or customers.** The assistant is automatic and warns you at the top of the window. If your question includes an ID number (DNI or NIE), a phone number, an email, a card or an IBAN, it is not sent to the assistant or stored: it tells you that, for security reasons, it cannot process data about specific people, and offers to open a ticket. Names are not filtered, so it is better not to write them.
+- **Limits**: 10 questions per conversation and 30 per day per person. If it takes more than 20 seconds it shows *Still searching…*, and at 45 seconds it offers to pass you to a person.
+- **What it knows and what it does not**: only what is in the manual, and only the modules and permissions you have. It cannot see the data of your centre or your customers: the AI only receives your language, the screen you are on (without customer or appointment numbers), the active modules and your user's permissions.
+- **Conversations** are kept for 12 months and deleted automatically; they are not shown on any Turnera screen. Only the ones you pass to a ticket reach Support.
+
+**How it is switched on.** It is a module **switched off by default**, also in centres that already existed: DEVEL switches it on at the centre's request (in the operations panel, Centres → Modules → *AI assistant*), with a monthly usage budget. With the module off, or if the service is not available, the lifebuoy button is exactly as before. If the month's budget runs out, the assistant switches off and the button only offers the ticket until the following month (or until DEVEL raises it).
 
 ### Following a ticket
 

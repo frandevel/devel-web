@@ -1,4 +1,4 @@
-<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-12-04 -->
+<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-12-06 -->
 
 # Turnera-Handbuch
 
@@ -3331,6 +3331,18 @@ Der Systemadministrator und die Geschäftsleitung haben sie standardmäßig. Feh
 ### Ein Problem mit dem Rettungsring melden
 
 Die Schaltfläche mit dem **Rettungsring**, unten rechts auf jedem Bildschirm für alle mit der Berechtigung *Support benachrichtigen*, öffnet ein Ticket, ohne dass Sie die aktuelle Stelle verlassen: Sie schildern, was passiert ist, wählen die Dringlichkeit und hängen, wenn es hilft, einen Screenshot an (nur Bilder). Mit der Berechtigung, Tickets zu öffnen und einzusehen, ist das Ergebnis ein weiteres Support-Ticket mit seiner Nummer *T-n*, Status und den Antworten des Teams; die Meldung im Fenster enthält die Schaltfläche *Im Support öffnen*. Der Bildschirm, auf dem Sie waren, Ihre Niederlassung, der letzte Fehler und Ihre Telefonnummer (falls angegeben) stehen am Ende der ersten Nachricht. Wer diese Berechtigungen nicht hat, meldet den Vorfall weiterhin per E-Mail, und wenn der Ticketdienst gerade nicht verfügbar ist, sagt Ihnen die Anwendung, dass er per E-Mail ging und Sie ihn nicht im Support sehen werden. Hier und beim Schreiben in einem Ticket fügt die Schaltfläche mit dem Smiley ein Emoji an der Stelle des Cursors ein, falls Sie uns auch sagen möchten, wie es Ihnen damit geht.
+
+### KI-Assistent: erste Hilfe über die Schaltfläche für Unterstützung
+
+Wenn Ihr Zentrum das Modul aktiviert hat **KI-Assistenten**, öffnet die Rettungsring-Schaltfläche direkt einen **automatischen Assistenten** statt des gewohnten Menüs. Er ist die erste Stufe der Unterstützung: Sie schreiben, wie man etwas in Turnera macht (bis zu 1.000 Zeichen) oder wählen eines der drei Beispiele, und er antwortet **nur mit dem, was in diesem Handbuch steht**, in Ihrer Sprache, mit einem Link zu dem Abschnitt, aus dem die Antwort stammt. Danach fragt er *Ist Ihre Frage damit geklärt?*.
+
+- **Wenn Sie nein sagen oder das Handbuch es nicht abdeckt**, bietet er an, dass Sie eine Person betreut: *Ticket öffnen* erstellt sofort ein Support-Ticket mit Ihrem Namen und Ihrer E-Mail, der Dringlichkeit *Normal* (Sie können sie ändern und eine Telefonnummer hinzufügen) und **das ganze Gespräch darin**, damit Sie es nicht wiederholen müssen. Unten im Fenster haben Sie immer *Ticket öffnen* (das gewohnte Formular) und, wenn Sie sie sehen können, *Meine Tickets ansehen*.
+- **Geben Sie keine Daten von Patienten, Bewohnern oder Kunden ein.** Der Assistent ist automatisch und weist oben im Fenster darauf hin. Wenn Ihre Frage eine DNI- oder NIE-Nummer, eine Telefonnummer, eine E-Mail-Adresse, eine Karte oder eine IBAN enthält, wird sie weder an den Assistenten gesendet noch gespeichert: Er teilt Ihnen mit, dass er aus Sicherheitsgründen keine Daten bestimmter Personen verarbeiten kann, und bietet an, ein Ticket zu öffnen. Namen werden nicht gefiltert, deshalb ist es besser, sie nicht zu schreiben.
+- **Grenzen**: 10 Fragen pro Gespräch und 30 pro Tag und Person. Dauert es länger als 20 Sekunden, zeigt er *Suche läuft noch…*, und nach 45 Sekunden bietet er an, Sie an eine Person weiterzuleiten.
+- **Was er weiß und was nicht**: nur das, was im Handbuch steht, und nur die Module und Berechtigungen, die Sie haben. Er sieht weder die Daten Ihres Zentrums noch die Ihrer Kunden: Die KI erhält nur Ihre Sprache, die Seite, auf der Sie sich befinden (ohne Kunden- oder Terminnummern), die aktiven Module und die Berechtigungen Ihres Benutzers.
+- **Die Gespräche** werden 12 Monate lang aufbewahrt und danach automatisch gelöscht; sie werden auf keinem Bildschirm von Turnera angezeigt. An den Support gelangen nur die, die Sie in ein Ticket übernehmen.
+
+**So wird er eingeschaltet.** Es ist ein Modul, **standardmäßig ausgeschaltet**, auch bei Zentren, die schon bestanden: DEVEL schaltet es auf Wunsch des Zentrums ein (im Betriebspanel unter Zentren → Module → *KI-Assistenten*), mit einem monatlichen Nutzungsbudget. Bei ausgeschaltetem Modul oder wenn der Dienst nicht verfügbar ist, ist die Rettungsring-Schaltfläche genau wie vorher. Ist das Monatsbudget aufgebraucht, schaltet sich der Assistent aus und die Schaltfläche bietet bis zum nächsten Monat nur das Ticket an (oder bis DEVEL es erhöht).
 
 ### Ein Ticket verfolgen
 

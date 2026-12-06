@@ -679,6 +679,7 @@ footer{
   <h2>What's new in Turnera</h2>
   <p>Latest first</p>
   <ol>
+    <li><a href="#2026-12-06">6 December 2026</a></li>
     <li><a href="#2026-12-04">4 December 2026</a></li>
     <li><a href="#2026-12-03">3 December 2026</a></li>
     <li><a href="#2026-12-01">1 December 2026</a></li>
@@ -740,10 +741,37 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Bugs fixed</strong>: what failed, and no longer does.</span></li>
 </ul>
 
+<section id="2026-12-06" class="version">
+  <div class="version__cabecera">
+    <h2>6 December 2026</h2>
+    <span class="version__sello">Latest release</span>
+  </div>
+  <p class="version__numero">Version <span translate="no">1.21.0-7074713</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>New features</h3>
+    <h4>Assistant on the help button</h4>
+    <ul>
+      <li>The help button now has an assistant that answers your questions about how to use Turnera, using the information in the manual. At the end it asks whether your question has been answered.</li>
+      <li>If it has not been answered, it offers to open a ticket with the whole conversation included, so that a person can deal with it without you having to repeat yourself.</li>
+      <li>For security, it does not accept data about specific people (ID number, phone, email, card or bank account): it asks you to rephrase the question without them.</li>
+      <li>It is an optional module, switched off by default: a centre that wants it asks Support.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Bugs fixed</h3>
+    <ul>
+      <li>Overtime and the hours bank for the year now count night shifts with a break after midnight correctly.</li>
+      <li>On the home screen of centres with staff, the “Holidays and absences” and “Hours this month” cards no longer overflow with long names or dates.</li>
+      <li>In Payslips, for a night shift with a break after midnight, the hours after the break count the Sunday or holiday bonus of the day they are worked.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-12-04" class="version">
   <div class="version__cabecera">
     <h2>4 December 2026</h2>
-    <span class="version__sello">Latest release</span>
   </div>
   <p class="version__numero">Version <span translate="no">1.21.0-5503048</span></p>
 

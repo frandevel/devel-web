@@ -1,4 +1,4 @@
-<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-12-04 -->
+<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-12-06 -->
 
 # Manual de Turnera
 
@@ -3331,6 +3331,18 @@ De serie los tienen el administrador del sistema y Dirección. Si te falta algun
 ### Contar una incidencia con el salvavidas
 
 El botón del **salvavidas**, abajo a la derecha en todas las pantallas para quien tiene el permiso *Avisar a soporte*, abre un ticket sin salir de donde estás: cuentas qué ha pasado, eliges la urgencia y, si ayuda, adjuntas un pantallazo (solo imágenes). Con permiso para abrir y ver tickets, el resultado es un ticket más de Soporte, con su número *T-n*, su estado y las respuestas del equipo; el aviso de la ventana tiene un botón *Ver en Soporte*. La pantalla en la que estabas, tu delegación, el último error y tu teléfono (si lo pusiste) quedan escritos al final del primer mensaje. Quien no tiene esos permisos sigue contando la incidencia por correo, y si el servicio de tickets no está disponible en ese momento la aplicación te avisa de que ha ido por correo y de que no la verás en Soporte. Aquí y al escribir en un ticket, el botón de la carita añade un emoji donde está el cursor, por si quieres contarnos también cómo te sienta.
+
+### Asistente IA: primera ayuda en el botón de soporte
+
+Si tu centro tiene activado el módulo **Asistente IA**, el botón del salvavidas abre directamente un **asistente automático** en lugar del menú de siempre. Es el primer nivel de soporte: escribes cómo hacer algo en Turnera (hasta 1.000 caracteres) o pulsas uno de los tres ejemplos, y te contesta **solo con lo que dice este manual**, en tu idioma, con un enlace a la sección de donde sale. Después te pregunta *¿Se ha resuelto tu duda?*.
+
+- **Si dices que no, o el manual no lo cubre**, te ofrece que te atienda una persona: *Abrir ticket* crea al instante un ticket de Soporte con tu nombre y tu correo, la urgencia *Normal* (puedes cambiarla, y añadir un teléfono) y **toda la conversación dentro**, para que no tengas que repetirla. En el pie de la ventana tienes siempre *Abrir ticket* (el formulario de siempre) y, si puedes verlos, *Ver mis tickets*.
+- **No escribas datos de pacientes, residentes ni clientes.** El asistente es automático y lo avisa en lo alto de la ventana. Si tu pregunta lleva un DNI o NIE, un teléfono, un correo, una tarjeta o un IBAN, no se envía al asistente ni se guarda: te dice que por seguridad no puede procesar datos de personas concretas y te ofrece abrir un ticket. Los nombres no se filtran: por eso conviene no escribirlos.
+- **Límites**: 10 preguntas por conversación y 30 al día por persona. Si tarda más de 20 segundos pone *Sigue buscando…*, y a los 45 ofrece pasar a una persona.
+- **Qué sabe y qué no**: solo lo que está en el manual y solo de los módulos y permisos que tienes. No ve los datos de tu centro ni de tus clientes: a la IA solo le llegan tu idioma, la pantalla en la que estás (sin números de cliente ni de cita), los módulos activos y los permisos de tu usuario.
+- **Las conversaciones** se guardan 12 meses y se borran solas; no se muestran en ninguna pantalla de Turnera. Al soporte solo llegan las que tú pasas a un ticket.
+
+**Cómo se activa.** Es un módulo **apagado de serie**, también en los centros que ya existían: lo enciende DEVEL a petición del centro (en el panel de operaciones, Centros → Módulos → *Asistente IA*), con un presupuesto mensual de uso. Con el módulo apagado, o si el servicio no está disponible, el botón del salvavidas es exactamente el de antes. Si se agota el presupuesto del mes, el asistente se apaga y el botón solo ofrece el ticket hasta el mes siguiente (o hasta que DEVEL lo amplíe).
 
 ### Seguir un ticket
 
