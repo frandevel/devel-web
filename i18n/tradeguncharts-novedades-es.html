@@ -632,6 +632,7 @@ footer{
   <h2>Novedades de TradegunCharts</h2>
   <p>Lo último, arriba</p>
   <ol>
+    <li><a href="#2026-12-07">7 de diciembre de 2026</a></li>
     <li><a href="#2026-12-04">4 de diciembre de 2026</a></li>
     <li><a href="#2026-12-03">3 de diciembre de 2026</a></li>
     <li><a href="#2026-12-02">2 de diciembre de 2026</a></li>
@@ -660,10 +661,75 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"/></svg></span><span><strong>Errores corregidos</strong>: lo que fallaba, y ya no.</span></li>
 </ul>
 
+<section id="2026-12-07" class="version">
+  <div class="version__cabecera">
+    <h2>7 de diciembre de 2026</h2>
+    <span class="version__sello">Última versión</span>
+  </div>
+  <p class="version__numero">Versión <span translate="no">2.21.3</span></p>
+  <p class="version__numero">Estable en Windows y Linux. macOS sigue en la 2.10.2.</p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"/></svg></span>Nuevas características</h3>
+    <h4>Panel de operativa en cada gráfico</h4>
+    <ul>
+      <li>Cada gráfico, el principal o cualquier lateral, en la ventana principal o en las secundarias, tiene su propio panel de operativa, con su instrumento, sus contratos y su stop y objetivo.</li>
+      <li>Se abre y se cierra con el botón de la barra del gráfico o con la tecla T. Los paneles que estaban abiertos al cerrar la aplicación se vuelven a abrir.</li>
+    </ul>
+    <h4>Ocultar la estrategia de opciones en un gráfico</h4>
+    <ul>
+      <li>Clic derecho en el gráfico → «Mostrar estrategia de opciones». Quita la caja de la estrategia abierta (por ejemplo, un iron condor) solo en ese gráfico; los datos no cambian.</li>
+      <li>Lo recuerda al cerrar y volver a abrir la aplicación.</li>
+    </ul>
+    <h4>El HUD, ahora un indicador, con aviso al activarse la tendencia</h4>
+    <ul>
+      <li>El HUD está en el catálogo de indicadores, como cualquier otro: se añade o se quita, y su modo de una sola línea está en sus ajustes.</li>
+      <li>Aviso opcional cuando la tendencia se activa: por sonido, por correo o al móvil. Todo viene desactivado.</li>
+    </ul>
+    <h4>Sonidos al conectar y desconectar del bróker</h4>
+    <ul>
+      <li>Dos sonidos nuevos, «Enganche» y «Desenganche», para cada conexión con el bróker. Suenan una vez por cada cambio, no una vez por ventana.</li>
+      <li>Una caída que vuelve en unos segundos no suena: hay un margen de 8 segundos.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Mejoras</h3>
+    <h4>Big Trades: por defecto, operaciones de 25 veces la media</h4>
+    <ul>
+      <li>«Veces el tamaño medio de la sesión» pasa de 8 a 25 por defecto.</li>
+      <li>Los gráficos que tenían el valor de fábrica anterior pasan a 25; los valores que elegiste a mano se respetan.</li>
+    </ul>
+    <h4>Fibonacci: valores de los niveles a la derecha</h4>
+    <ul>
+      <li>En los retrocesos, el valor de cada nivel va pegado al eje de precios, a la derecha. Las extensiones no cambian.</li>
+    </ul>
+    <h4>Mesa de opciones: velas de hoy en el mapa de barreras</h4>
+    <ul>
+      <li>El mapa muestra las velas de la sesión con el mismo eje de precios, a 1, 5 o 15 minutos.</li>
+      <li>Las columnas de estrategia, niveles y posiciones se ensanchan arrastrando su separador, y el ancho queda guardado.</li>
+    </ul>
+    <h4>Régimen de gamma: el estado de Tanuki</h4>
+    <ul>
+      <li>Con el token de Tanuki en Preferencias → Servicios de datos, la barra muestra el estado que publica Tanuki (NEG, POS…), actualizado cada minuto.</li>
+      <li>Sin token, o si Tanuki no responde, usa el cálculo con los datos de CBOE.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"/></svg></span>Errores corregidos</h3>
+    <ul>
+      <li>Con IBKR, un stop puesto a mano por debajo de una compra limitada pendiente se envía al bróker unido a la entrada: se activa solo al ejecutarse la entrada, se cancela con ella y protege aunque la aplicación esté cerrada. Con Rithmic o con la cuenta simulada sigue dependiendo de que la aplicación esté abierta.</li>
+      <li>La etiqueta de gamma salía como «Gamma n/d» por un cambio en la descarga de CBOE; vuelve a funcionar.</li>
+      <li>En Linux, el token de Tanuki, la contraseña del correo, el secreto de Noticias y las contraseñas de conexión se guardan ahora en el llavero del sistema. Antes se perdían al cerrar la aplicación.</li>
+    </ul>
+  </div>
+
+</section>
+
 <section id="2026-12-04" class="version">
   <div class="version__cabecera">
     <h2>4 de diciembre de 2026</h2>
-    <span class="version__sello">Última versión</span>
   </div>
   <p class="version__numero">Versión <span translate="no">2.17.4</span></p>
 
