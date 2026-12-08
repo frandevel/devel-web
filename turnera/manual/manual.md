@@ -1,4 +1,4 @@
-<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-12-06 -->
+<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-12-08 -->
 
 # Manual de Turnera
 
@@ -33,11 +33,13 @@ Turnera se abre en el navegador, con la dirección del centro y el usuario y la 
 
 ### Aceptar las condiciones del servicio
 
-La primera vez que el centro entra en Turnera, o cuando DEVEL prepara una versión nueva de las condiciones, la aplicación no abre la agenda: abre la pantalla de condiciones. Arriba va el resumen de lo contratado — la cuota con la que empieza el centro, la facturación, la puesta en marcha — y debajo, en pestañas, cada documento completo: el contrato de servicio con sus anexos, el registro de actividades y la lista de comprobación del alta. Cada uno se puede leer ahí mismo y descargar.
+Cuando DEVEL prepara la documentación de alta del centro, o una versión nueva de las condiciones, el centro **sigue funcionando con normalidad**: nadie se queda sin agenda ni sin caja. Quien administra el centro (el usuario que lleva las preferencias) ve arriba el aviso *«Tiene las condiciones del servicio pendientes de aceptar»* con el enlace **Revisarlas y aceptarlas**; el resto del personal no ve nada.
 
-Las acepta **quien administra el centro** (el usuario que lleva las preferencias del centro): marca cada documento como leído, escribe su nombre, su DNI y su cargo, declara que puede representar al centro y pulsa **Acepto**. Turnera guarda quién ha aceptado, cuándo, desde qué dirección y la huella exacta de cada texto, y envía una copia por correo al centro y a DEVEL. Hasta ese momento **nadie del centro puede usar Turnera**: el resto de usuarios ven un aviso de que el administrador debe aceptar las condiciones.
+La pantalla de condiciones lleva arriba el resumen de lo contratado — la cuota con la que empieza el centro, la facturación, la puesta en marcha — y debajo, uno tras otro y con su título entero, cada documento completo: el contrato de servicio con sus anexos, el registro de actividades y la lista de comprobación del alta. Cada uno se puede leer ahí mismo y descargar. Para aceptarlas se marca cada documento como leído, se escriben el nombre, el DNI y el cargo, se declara que se puede representar al centro y se pulsa **Acepto**. Turnera guarda quién ha aceptado, cuándo, desde qué dirección y la huella exacta de cada texto, y envía una copia por correo al centro y a DEVEL. Con **Más tarde** se vuelve a la aplicación y el aviso sigue ahí hasta que se acepten.
 
-Si el centro prefiere firmar en papel, DEVEL le hace llegar los documentos, los firma y los devuelve; entonces la pantalla no aparece. Y si más adelante cambian las condiciones o la tarifa, se avisa con antelación y la pantalla vuelve a salir sólo para la versión nueva, con la aceptada anterior guardada en el historial.
+**Aceptarlas sin entrar en Turnera.** Si quien firma por el centro no usa la aplicación (la gerencia, por ejemplo), DEVEL le envía por correo un **enlace personal**. Lo abre, lee los mismos documentos, rellena su nombre, DNI y cargo y pulsa **Aceptar**; recibe después un correo de confirmación. El enlace sirve una sola vez y caduca a los 30 días; si ha caducado o se ha perdido, se pide otro a DEVEL (soporte@devel.es). Basta con aceptar una vez, desde dentro o desde el enlace.
+
+Si el centro prefiere firmar en papel, DEVEL le hace llegar los documentos, los firma y los devuelve; entonces el aviso desaparece. Y si más adelante cambian las condiciones o la tarifa, se avisa con antelación y el aviso vuelve a salir sólo para la versión nueva, con la aceptada anterior guardada en el historial.
 
 ### El menú de la izquierda
 
@@ -707,7 +709,9 @@ Aquí están las visitas que se atendieron sin pagar. Al pulsar una se abre el d
 
 **Al cobrarla se vuelve a mirar si el cliente tiene bono**, porque ha podido comprarlo después de dejarla a deber. Si un bono cubre alguna línea, la forma de pago sale en *Bono*: esas líneas pasan a cero, con la etiqueta *Bono*, y la sesión se descuenta al saldar. Si queda algo más, se elige con qué se paga el resto. Si el bono lo paga todo, no hay nada que cobrar ni ticket que imprimir: solo se gasta la sesión. Y si el cliente prefiere pagar y guardarse la sesión, se elige cualquier otra forma de pago y el bono no se toca.
 
-**Una deuda se puede saldar en uno o varios pagos.** En el diálogo de cobro, el campo *Importe a cobrar* aparece con todo lo pendiente; si escribe menos, lo que se registra es un **abono** y el botón pasa a decir *Cobrar* seguido del importe. La deuda sigue en la lista con lo que queda por pagar y, debajo, lo *cobrado a cuenta*; con el botón *Ver abonos* se ven la fecha, la forma de pago y el importe de cada uno. La ficha del cliente y el panel de inicio cuentan siempre lo que queda por cobrar, ya descontados los abonos.
+**Una deuda se puede saldar en uno o varios pagos.** En el diálogo de cobro, el campo *Importe a cobrar* aparece con todo lo pendiente; si escribe menos, lo que se registra es un **abono** y el botón pasa a decir *Cobrar* seguido del importe. La deuda sigue en la lista con lo que queda por pagar y, debajo, lo *cobrado a cuenta*; con el botón *Ver abonos* se ven la fecha, la forma de pago, el importe y quién cobró cada uno. La ficha del cliente y el panel de inicio cuentan siempre lo que queda por cobrar, ya descontados los abonos.
+
+**Quién cobró.** Cada cobro guarda el usuario con el que se hizo —el de la sesión, no el que se escriba en ningún sitio—: la venta del TPV (con cita o sin ella, con cualquier forma de pago, *Regalo* incluido), el cobro de una deuda o de una cuota de un plan, cada abono, la devolución y la venta de una tarjeta regalo. Si se entró desde un *puesto compartido*, se guarda también el nombre del puesto, y se lee *Cobrado por: esther (Mostrador)*. Lo que paga el cliente desde un enlace no tiene usuario: consta como *Pago online*. Una venta que se deja a deber no tiene cobrador hasta que alguien la salda; una cuenta cobrada en abonos dice quién cobró cada uno. Se ve en el *desglose del cierre de caja* (cobros y *Regalado*), en *Ver abonos* y, en el historial de visitas de la ficha del cliente, bajo el importe de cada visita cobrada —solo a quien ve los importes—. Lo cobrado antes de que se guardara este dato dice *No consta*: no se inventa quién cobró lo que ya se cobró.
 
 **El descuento y los bonos no se aplican en un abono: el descuento se aplica al pagar el resto**, sobre lo que quede por cobrar. Una cuenta que ya tiene abonos tampoco admite bono, y lo que queda se paga con dinero. La factura sigue siendo una sola, por el total de la venta: los abonos no generan facturas nuevas, y la factura y los puntos siguen su curso de siempre cuando se salda la cuenta entera.
 
@@ -1046,8 +1050,8 @@ La pantalla los agrupa por secciones, las mismas del menú: **Agenda**, **Client
 
 | Informe | Responde a |
 | --- | --- |
-| **Caja diaria** | Qué ha entrado hoy y con qué forma de pago. Es el cierre del día. Sólo salen las formas de pago que han movido dinero: lo pagado con bono o regalado vale cero euros y no ocupa una fila. |
-| **Cobros** | Lo cobrado en un rango, repartido por forma de pago. |
+| **Caja diaria** | Qué ha entrado hoy y con qué forma de pago. Es el cierre del día. Sólo salen las formas de pago que han movido dinero: lo pagado con bono o regalado vale cero euros y no ocupa una fila. Un cobro repartido entre varias formas de pago (por ejemplo, 30 € en efectivo y 20 € con tarjeta) suma cada parte a su forma de pago, igual que en el cierre de caja: el efectivo de este informe y el del cierre coinciden siempre. |
+| **Cobros** | Lo cobrado en un rango, una línea por concepto, con su forma de pago. Si el cobro se repartió (por ejemplo, efectivo y tarjeta), la línea enseña todas las formas («Efectivo + Tarjeta») y se encuentra filtrando por cualquiera de ellas. Los totales de hoy por forma de pago del inicio se calculan igual que la Caja diaria y el cierre de caja. |
 | **Citas** | Las citas de un periodo, con filtro por primera visita. |
 | **Anulaciones** | Cuántas se anularon por el cliente, por el centro y por causas externas, y qué clientes anulan más. |
 | **Clientes** | Altas, cumpleaños y de dónde vienen. También quién se ha hecho un servicio: se eligen uno o varios en *Servicios realizados* (sale quien se hizo cualquiera de ellos) y, si hace falta, se acota con la *Fecha de la visita*. |
@@ -1065,11 +1069,11 @@ Menú → Cierre de caja
 
 Al final de cada día se cuadra lo que hay en la caja y lo que ha entrado por el datáfono con lo que Turnera dice que se ha cobrado. La pantalla de entrada es el **buscador de cajas**: un día por fila, con lo cobrado, el descuadre, lo retirado y el estado —*Cerrada*, *Abierta* o *Sin cerrar*, que son los días en que se cobró algo y nadie cerró la caja—. *Caja de hoy* abre la del día; cualquier otro, pulsando su fila.
 
-- **Lo que ha cobrado Turnera**, a la izquierda: el total de cada forma de pago. *Ver desglose* enseña los cobros uno a uno —hora, ticket, cliente e importe—, para encontrar el que no cuadra.
+- **Lo que ha cobrado Turnera**, a la izquierda: el total de cada forma de pago. *Ver desglose* enseña los cobros uno a uno —hora, ticket, cliente, importe y *quién lo cobró*—, para encontrar el que no cuadra y saber a quién preguntar.
 - **Tarjeta**: se escribe lo que dicen los resguardos del datáfono o el banco, y sale el descuadre de tarjeta.
 - **Bizum y transferencia** no están ni en el cajón ni en el datáfono: salen en su línea de lo cobrado, y se comprueban con el extracto del banco.
 - **Efectivo**: la caja inicial —se propone lo que dejó el cierre anterior—, más lo cobrado en efectivo, menos los *pagos por caja* (el mensajero, la floristería), es lo que *debería haber en la caja*. Se escribe el recuento y sale el descuadre de efectivo. Lo que se lleva al banco va en *cantidad retirada*, y lo que queda es la caja inicial del día siguiente.
-- **Regalado**: debajo de lo cobrado, una línea discreta dice cuántas líneas se han saldado con la forma de pago *Regalo* y lo que valían a precio de tarifa. No es dinero, así que no entra en la caja ni en el descuadre. *Ver desglose* enseña cada línea: hora, ticket, cliente, concepto, profesional y precio. Al imprimir el cierre sale la línea con el total.
+- **Regalado**: debajo de lo cobrado, una línea discreta dice cuántas líneas se han saldado con la forma de pago *Regalo* y lo que valían a precio de tarifa. No es dinero, así que no entra en la caja ni en el descuadre. *Ver desglose* enseña cada línea: hora, ticket, cliente, concepto, profesional, precio y quién registró la venta. Al imprimir el cierre sale la línea con el total.
 
 Arriba, grande, **el veredicto**: en verde si la caja cuadra, en rojo con cuánto falta o sobra —negativo es que falta—, repartido entre efectivo y tarjeta. Se recalcula con cada cifra que se teclea, así que se puede ir repasando hasta que cuadre. *Guardar lo contado* deja la caja abierta para seguir luego; *Cerrar caja* la deja fija y vuelve a la lista de cierres, donde aparece como cerrada; pide haber contado el efectivo y la tarjeta. Cualquier cierre de la lista se abre con un clic para consultarlo. Para corregirlo hay que reabrirlo, y queda apuntado quién lo cerró y quién lo reabrió.
 
@@ -3391,7 +3395,17 @@ Una habitación que ya se ha ocupado alguna vez **no se borra**: se retira y dej
 
 **Ausencias**: si una persona se va unos días (hospital, con la familia), se apunta desde su estancia con el motivo, el primer día y, si se sabe, el último. Mientras está fuera sale marcada como tal en las listas y, si lo está todo el día, no cuenta como comida de ese día (el informe de Cocina lo trata aparte, véase más abajo). Al volver se pulsa *Ha vuelto*; una ausencia apuntada por error se anula. Una **salida de ocio** (comer con la familia, un paseo) puede llevar además la **hora de salida** y la **de vuelta** (esta, solo si ya se sabe el último día fuera), si **come en la residencia** —*sin indicar*, *sí* o *no*: lo que no se apunta no se da por supuesto— y **quién se lo lleva**, que se elige de las personas de contacto del residente o se escribe con su nombre.
 
-*[Captura] Una salida de ocio apuntada con sus horas, la comida y quién se lleva al residente.*
+**Motivo de la salida.** El motivo ya no se escribe: se elige de una lista del centro (*Administración › Estancias › Motivos de salida*). De fábrica trae *Asuntos legales*, *Ocio con el centro*, *Ocio con la familia*, *Urgencia médica*, *Visita médica* y *Hospitalización*; cada centro los renombra, añade los suyos y los ordena con las flechas. Cada motivo tiene una **categoría fija** (ocio, médica, legal o administrativa, hospitalización u otra) que es la que decide cómo se trata la salida; cambiar el nombre no la cambia, y cambiar la categoría de un motivo no reescribe las salidas ya apuntadas, que guardan la suya. Un motivo que ya se usó no se borra: se *retira* (ya no se ofrece) y las salidas anteriores lo siguen nombrando. Los motivos que se escribieron antes de existir la lista se conservan tal cual, con la categoría *otra*: no se adivina que «Hospital» era una hospitalización.
+
+**Cómo va y con quién.** Tanto las ausencias como los traslados llevan el **medio de transporte** (vehículo propio o de la familia, *vehículo del centro* —se elige entre los del centro—, ambulancia, taxi u otro) y el **tipo de acompañante**: familiar o persona de contacto (se elige de sus contactos), voluntario/a (con su nombre), trabajador/a del centro (se elige de la plantilla), va solo/a u otro (con su nombre). Lo que no se apunta queda *Sin indicar*; no se supone nada. En los traslados que ya existían antes figura el vehículo del centro solo si tenían vehículo y el trabajador del centro solo si tenían acompañante de la plantilla; el resto, sin indicar. Los dos salen en la ficha, en *Salidas del día* (una sola columna, *Transporte y acompañante*, con el tipo delante del acompañante) y en la pantalla de traslados. El **informe maestro** no lista salidas, así que no las lleva.
+
+**Hospitalización.** Una salida cuyo motivo es de la categoría *hospitalización* se ve distinta en todas partes: no pide hora de salida ni de vuelta, y la ficha, la lista de residentes, *Cocina*, *Salidas del día* e *Ingresos y salidas* dicen **«Hospitalizado/a desde el …»**. Se puede apuntar el **destino** (el hospital). La plaza sigue siendo suya y la **facturación no cambia**: una hospitalización es una ausencia como las demás. Si un traslado de urgencia acaba en ingreso, en *Traslados* el traslado en curso tiene el botón **Se queda ingresado/a**: cierra el traslado en ese momento y abre la ausencia de hospitalización desde hoy, con el mismo destino, transporte, acompañante y observaciones. Así se distingue el ingreso de la urgencia que vuelve el mismo día. Si el centro no tiene ningún motivo de hospitalización activo, el botón lo dice y no hace nada hasta que se active uno.
+
+*[Captura] Una salida de ocio apuntada con sus horas, la comida, el medio de transporte y quién se lleva al residente.*
+
+*[Captura] Motivos de salida del centro: el catálogo de fábrica, con su categoría, que cada centro renombra, ordena y amplía.*
+
+*[Captura] Una hospitalización abierta desde un traslado de urgencia: «Hospitalizado/a desde el…», con su destino y sin hora de vuelta.*
 
 Las **estancias temporales** son las que tienen un final previsto: se ve cuáles terminan en los próximos 30 días.
 
@@ -3409,11 +3423,21 @@ En *Informes*, en su sección **Estancias**, para dirección y administración, 
 - **Salidas del día**: las *salidas* (ausencias que salen o vuelven ese día, con horas, comida y quién se lleva al residente, con su parentesco y teléfono) y las *médicas*, que son los traslados (con acompañante y destino). Quien ni sale ni vuelve ese día (unas vacaciones, un ingreso en el hospital) va al pie, en «Fuera ese día».
 - **Incidencias**: las de Estancias del periodo, con su estado; lo abre quien puede cerrarlas.
 
+**Por zona.** La **zona** es la unidad de estancia del centro (planta, módulo, ala…): la ubicación de trabajo de las habitaciones. Todos los informes que listan residentes (todos menos Ocupación, que cuenta meses y no personas), además de las listas de **Visitas** y de **Dietas**, tienen, junto a las fechas, el filtro **Zona**: se eligen una o varias y la pantalla, el CSV y el PDF llevan solo a sus residentes. La zona de cada residente es la de su última plaza hasta la fecha del informe; quien no tiene plaza, o está en una habitación sin zona, no se pierde: sale como **Sin zona** y se elige igual. Sin ninguna elegida salen todas. **La elección se recuerda por persona y por informe o lista**, así que quien imprime cada día la cocina de una planta la encuentra ya puesta; si una zona deja de existir, se quita sola de la elección. Junto a los botones de CSV y PDF, la casilla **Una hoja por zona** hace que cada zona empiece página con su nombre y sus totales (en Facturación y Registros, los suyos; en los demás, el número de filas), para repartir a cada zona su hoja. Visitas lleva el día elegido; Dietas, la lista de hoy
+
+**Observaciones.** Las ausencias y los traslados llevan un campo de observaciones (hasta 500 caracteres) con avisos rápidos («Llevar abrigo», «Calzado cómodo», «Silla de ruedas propia», «En camilla», «En ayunas», «Llevar informes y medicación») que se añaden al texto con un clic, sin borrar lo escrito. Salen en su propia columna de **Salidas del día**, sin recortar, y en la ficha del residente.
+
 En pantalla no hay barra de desplazamiento lateral (el texto largo baja de línea) y el nombre del residente lleva a su ficha; el Excel y el PDF llevan todas las columnas. Las rutas antiguas de los informes de Estancias llevan a *Informes*.
 
 *[Captura] Cocina: por zona, con la dieta; quien sale o vuelve ese día lleva su hora y *Sin indicar* si no se sabe si come; quien está fuera ese día, al pie.*
 
 *[Captura] Salidas del día: las de ocio (con hora, comida y acompañante) y las médicas (con destino y acompañante).*
+
+*[Captura] Salidas del día limitado a una zona, con la casilla de *Una hoja por zona* para el PDF y las observaciones en su columna.*
+
+*[Captura] Visitas (y Dietas) con el filtro de zona, la casilla *Una hoja por zona* y la descarga en CSV o PDF.*
+
+*[Captura] Las observaciones de una salida, escritas con un aviso rápido, en la ficha del residente.*
 
 *[Captura] La sección Estancias del cuadro de mando: ocupación, facturación, incidencias, registros de planta y más.*
 
@@ -3491,9 +3515,11 @@ La pantalla **Visitas** del menú de Estancias dice quién hay ahora de visita y
 
 Menú → Estancias → Traslados
 
-La pantalla **Traslados** dice quién está fuera ahora, adónde ha ido y con quién. **Nuevo traslado** pide la persona alojada y el **destino** (un hospital, el centro de salud); el motivo, el **chófer**, el **vehículo** y el **acompañante** son opcionales. El chófer se elige entre la plantilla; el acompañante también, o se escribe su nombre si es un familiar. Al volver, **Ha vuelto** apunta la hora. Una persona no puede salir en un traslado mientras sigue fuera en otro, y uno apuntado por error se anula y sigue a la vista.
+La pantalla **Traslados** dice quién está fuera ahora, adónde ha ido y con quién. **Nuevo traslado** pide la persona alojada y el **destino** (un hospital, el centro de salud); el motivo (de la lista del centro), las **observaciones**, el **chófer**, el **medio de transporte** (con el vehículo del centro, si es el caso) y el **tipo de acompañante** son opcionales. El chófer se elige entre la plantilla; el acompañante, según su tipo, entre los contactos del residente, la plantilla o con su nombre. Si el traslado en curso acaba en ingreso, **Se queda ingresado/a** lo cierra y abre la hospitalización (véase Ausencias). Al volver, **Ha vuelto** apunta la hora. Una persona no puede salir en un traslado mientras sigue fuera en otro, y uno apuntado por error se anula y sigue a la vista.
 
 Mientras dura el traslado, la persona sale **fuera** en la planta, en su ficha («Traslado: destino») y en la medicación, igual que en una ausencia, para que nadie le prepare una toma que no va a estar para recibir. La ficha enseña sus últimos traslados y se pueden consultar días anteriores. Los apunta quien hace ingresos o registra en planta. Los **vehículos del centro** (nombre y matrícula) se dan de alta al pie de la misma pantalla, y lo hace quien lleva los ajustes de Estancias; un vehículo que ya se ha usado no se borra, se retira.
+
+*[Captura] Un traslado de urgencia en curso: ambulancia, va solo/a, observaciones y la acción *Se queda ingresado/a*.*
 
 ### Dinero de bolsillo
 

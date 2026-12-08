@@ -679,6 +679,7 @@ footer{
   <h2>Novidades do Turnera</h2>
   <p>O mais recente, em cima</p>
   <ol>
+    <li><a href="#2026-12-08">8 de dezembro de 2026</a></li>
     <li><a href="#2026-12-06">6 de dezembro de 2026</a></li>
     <li><a href="#2026-12-04">4 de dezembro de 2026</a></li>
     <li><a href="#2026-12-03">3 de dezembro de 2026</a></li>
@@ -742,10 +743,86 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Erros corrigidos</strong>: o que falhava e já não falha.</span></li>
 </ul>
 
+<section id="2026-12-08" class="version">
+  <div class="version__cabecera">
+    <h2>8 de dezembro de 2026</h2>
+    <span class="version__sello">Última versão</span>
+  </div>
+  <p class="version__numero">Versão <span translate="no">1.21.0-0fa8455</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>Novas funcionalidades</h3>
+    <h4>Motivos de saída em Estadias</h4>
+    <ul>
+      <li>O motivo de uma saída já não se escreve: escolhe-se de uma lista do centro, em Administração › Estadias › Motivos de saída.</li>
+      <li>De origem traz Assuntos legais, Lazer com o centro, Lazer com a família, Urgência médica, Consulta médica e Hospitalização. Cada centro muda-lhes o nome, acrescenta os seus e ordena-os.</li>
+      <li>Cada motivo tem uma categoria (lazer, médica, legal ou administrativa, hospitalização ou outra). Um motivo que já se usou não se apaga: retira-se, e as saídas anteriores continuam a nomeá-lo.</li>
+    </ul>
+    <h4>Transporte e acompanhante nas saídas e transferências</h4>
+    <ul>
+      <li>As ausências e as transferências registam o meio de transporte (veículo próprio ou da família, veículo do centro, ambulância, táxi ou outro) e quem acompanha: um familiar ou contacto, um voluntário, alguém do pessoal, vai sozinho ou outro.</li>
+      <li>Vê-se na ficha do residente, em Saídas do dia e no ecrã de Transferências. O que não se regista fica «Sem indicar».</li>
+    </ul>
+    <h4>Hospitalização</h4>
+    <ul>
+      <li>Uma saída por hospitalização não pede hora de saída nem de regresso, e a ficha, a lista de residentes, Cozinha, Saídas do dia e Admissões e saídas dizem «Hospitalizado/a desde…». Pode registar-se o hospital.</li>
+      <li>Se uma transferência de urgência acaba em internamento, o botão «Fica internado/a» fecha a transferência e abre a hospitalização com os mesmos dados.</li>
+      <li>A vaga continua a ser do residente e a faturação não muda.</li>
+    </ul>
+    <h4>Relatórios de Estadias por zona</h4>
+    <ul>
+      <li>Os relatórios que listam residentes e as listas de Visitas e de Dietas filtram-se por zona (piso, módulo, ala…). A escolha fica guardada para a próxima vez.</li>
+      <li>Com a caixa «Uma folha por zona», cada zona começa página com o seu nome e os seus totais, para entregar a cada piso a sua folha.</li>
+      <li>As ausências e as transferências têm um campo de observações com avisos rápidos («Levar casaco», «Em jejum», «Cadeira de rodas própria»…). Aparecem em Saídas do dia e na ficha do residente.</li>
+    </ul>
+    <h4>Quem fez cada cobrança</h4>
+    <ul>
+      <li>Cada cobrança guarda quem a fez: vê-se no detalhe do fecho de caixa, em Ver pagamentos parciais e no histórico de visitas da ficha do cliente.</li>
+      <li>Se se cobrou a partir de um posto partilhado, aparece também o posto, por exemplo «Cobrado por: esther (Balcão)». O que o cliente paga a partir de uma ligação consta como «Pagamento online».</li>
+      <li>O que se cobrou antes desta versão diz «Não consta».</li>
+    </ul>
+    <h4>Aceitar as condições sem parar o centro</h4>
+    <ul>
+      <li>Com condições do serviço pendentes de aceitação, o centro continua a funcionar normalmente. Só quem administra o centro vê o aviso, com «Revê-las e aceitá-las» ou «Mais tarde».</li>
+      <li>Se quem assina pelo centro não usa o Turnera, pode aceitá-las a partir de uma ligação pessoal que recebe por correio eletrónico. Serve uma única vez e caduca aos 30 dias.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Melhorias</h3>
+    <h4>Permissões e módulos de imediato</h4>
+    <ul>
+      <li>Um módulo ou uma permissão nova vê-se ao recarregar a aplicação ou ao voltar ao seu separador, sem terminar a sessão.</li>
+    </ul>
+    <h4>Cobranças repartidas no relatório de Cobranças</h4>
+    <ul>
+      <li>Uma cobrança repartida mostra todas as suas formas de pagamento («Numerário + Cartão») e encontra-se filtrando por qualquer uma delas.</li>
+    </ul>
+    <h4>Avisos mais claros no TPV</h4>
+    <ul>
+      <li>Se um serviço não tem o IVA decidido, o aviso diz qual é e o que fazer: indicar-lhe a taxa ou a causa de isenção no catálogo e voltar a cobrar.</li>
+    </ul>
+    <h4>Ecrãs mais arrumados</h4>
+    <ul>
+      <li>O botão «Anotar parâmetros» do TPV é mais pequeno e já não tapa a linha do que foi anotado.</li>
+      <li>Em Administração, em «Reservas externas: portal e integrações», «Fechar o portal a quem tem valor em dívida» tem a quantidade mesmo ao lado, com a unidade na etiqueta («Sessões por pagar», «Euros em dívida» ou «Dias em dívida»).</li>
+      <li>O relatório de saídas de Estadias já não parte as datas em ecrãs estreitos.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Erros corrigidos</h3>
+    <ul>
+      <li>A Caixa diária e os totais de hoje do Início somam cada parte de uma cobrança repartida à sua forma de pagamento: o numerário coincide sempre com o do fecho de caixa.</li>
+      <li>Nos relatórios, o filtro por data de nascimento inclui exatamente o dia «até».</li>
+      <li>O rascunho contabilístico já não traz linhas de fora do intervalo escolhido.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-12-06" class="version">
   <div class="version__cabecera">
     <h2>6 de dezembro de 2026</h2>
-    <span class="version__sello">Última versão</span>
   </div>
   <p class="version__numero">Versão <span translate="no">1.21.0-7074713</span></p>
 

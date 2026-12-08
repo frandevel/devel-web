@@ -1,4 +1,4 @@
-<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-06 -->
+<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-08 -->
 
 # The Turnera manual
 
@@ -33,11 +33,13 @@ Turnera opens in the browser, with the centre's address and the username and pas
 
 ### Accepting the terms of service
 
-The first time the centre enters Turnera, or when DEVEL prepares a new version of the terms, the application does not open the agenda: it opens the terms screen. At the top is the summary of what has been contracted — the fee the centre starts with, the billing, the set-up — and below, in tabs, each complete document: the service contract with its annexes, the record of processing activities and the set-up checklist. Each one can be read right there and downloaded.
+When DEVEL prepares the centre's sign-up documents, or a new version of the terms, the centre **keeps working as usual**: nobody is left without the diary or the till. Whoever runs the centre (the user in charge of the preferences) sees at the top the notice *«You have the terms of service pending acceptance»* with the link **Review and accept them**; the rest of the staff see nothing.
 
-Accepted by **whoever administers the centre** (the user who manages the centre's preferences): they mark each document as read, write their name, ID number and position, declare that they can represent the centre and press **I accept**. Turnera saves who accepted, when, from which address and the exact fingerprint of each text, and sends a copy by email to the centre and to DEVEL. Until then **nobody at the centre can use Turnera**: the other users see a notice that the administrator must accept the terms.
+The terms screen shows at the top the summary of what was contracted — the fee the centre starts with, the invoicing, the onboarding — and below it, one after another and with their full title, each complete document: the service contract with its annexes, the record of processing activities and the onboarding checklist. Each one can be read right there and downloaded. To accept them, you tick each document as read, enter your name, ID number and position, declare that you can represent the centre and press **I accept**. Turnera stores who accepted, when, from which address and the exact fingerprint of each text, and emails a copy to the centre and to DEVEL. With **Later** you go back to the application and the notice stays there until they are accepted.
 
-If the centre prefers to sign on paper, DEVEL sends the documents, signs them and returns them; then the screen does not appear. And if the terms or the fee change later, notice is given in advance and the screen comes back only for the new version, with the previously accepted one kept in the history.
+**Accepting them without logging in to Turnera.** If the person who signs for the centre does not use the application (the management, for example), DEVEL emails them a **personal link**. They open it, read the same documents, fill in their name, ID number and position and press **Accept**; they then receive a confirmation email. The link works only once and expires after 30 days; if it has expired or been lost, ask DEVEL for another (soporte@devel.es). Accepting once is enough, from inside or from the link.
+
+If the centre prefers to sign on paper, DEVEL sends it the documents, it signs and returns them; then the notice disappears. And if the terms or the price change later on, notice is given in advance and the notice comes back only for the new version, with the previously accepted one kept in the history.
 
 ### The menu on the left
 
@@ -707,7 +709,9 @@ Here are the visits that were seen without being paid for. Click one and the pay
 
 **When it is settled, Turnera checks again whether the customer has a voucher**, because they may have bought one after leaving it owed. If a voucher covers any line, the payment method shows *Voucher*: those lines go to zero, labelled *Voucher*, and the session is deducted on settling. If anything else is left, you choose how the rest is paid. If the voucher pays for everything, there is nothing to charge and no ticket to print: only the session is used up. And if the customer prefers to pay and keep the session, choose any other payment method and the voucher is left untouched.
 
-**A debt can be settled in one or several payments.** In the payment dialog, the field *Amount to charge* appears with everything that is pending; if you type less, what is recorded is a **part payment** and the button now says *Charge* followed by the amount. The debt stays in the list with what is left to pay and, below, what is *paid on account*; with the button *View part payments* you can see the date, payment method and amount of each one. The customer record and the home panel always count what is left to collect, with part payments already deducted.
+**A debt can be settled in one or several payments.** In the payment dialog, the field *Amount to charge* appears with everything that is pending; if you type less, what is recorded is a **part payment** and the button now says *Charge* followed by the amount. The debt stays in the list with what is left to pay and, below, what is *paid on account*; with the button *View part payments* you see the date, the payment method, the amount and who took each one. The client's record and the home panel always show what is left to collect, with part payments already deducted.
+
+**Who took the payment.** Every payment stores the user who took it —the one logged in, not whatever is typed anywhere—: the POS sale (with or without an appointment, with any payment method, *Gift* included), collecting a debt or a plan instalment, each part payment, the refund and the sale of a gift card. If you logged in from a *shared station*, the name of the station is stored too, and it reads *Taken by: esther (Front desk)*. What the client pays from a link has no user: it shows as *Online payment*. A sale left owing has no collector until someone settles it; a bill paid in part payments says who took each one. It is shown in the *till closing breakdown* (payments and *Given away*), in *View part payments* and, in the visit history of the client's record, under the amount of each paid visit —only to those who can see amounts—. What was collected before this was stored says *Not recorded*: we do not make up who took what was already taken.
 
 **The discount and vouchers do not apply to a part payment: the discount is applied when paying the rest**, on what is left to collect. An account that already has part payments does not accept a voucher either, and what is left is paid in money. The invoice is still a single one, for the sale total: part payments do not generate new invoices, and the invoice and points follow their usual course when the whole account is settled.
 
@@ -1046,8 +1050,8 @@ The screen groups them in sections, the same as the menu: **Agenda**, **Customer
 
 | Report | Answers |
 | --- | --- |
-| **Daily till** | What came in today and by which payment method. It is the closing of the day. Only the payment methods that moved money are listed: what a voucher paid for, or what was given away, is worth zero euros and takes up no row. |
-| **Payments** | What was charged over a range, split by payment method. |
+| **Daily till** | What came in today and with which payment method. It is the day's closing. Only payment methods that moved money appear: what was paid with a pass or given away is worth zero euros and takes up no row. A payment split across several methods (for example, €30 in cash and €20 by card) adds each part to its own payment method, just like the till closing: the cash in this report and in the closing always match. |
+| **Payments** | What was collected in a range, one line per item, with its payment method. If the payment was split (for example, cash and card), the line shows all the methods («Cash + Card») and is found by filtering by any of them. Today's totals by payment method on the home screen are calculated the same way as the Daily till and the till closing. |
 | **Appointments** | The appointments in a period, with a filter for first visits. |
 | **Cancellations** | How many were cancelled by the customer, by the centre and by external causes, and which customers cancel the most. |
 | **Customers** | Sign-ups, birthdays and where they come from. Also who has had a service: pick one or more in *Services performed* (anyone who had any of them shows up) and, if needed, narrow it down with the *Visit date*. |
@@ -1065,11 +1069,11 @@ Menu → Cash closing
 
 At the end of each day, what is in the till and what has come in through the card terminal is balanced against what Turnera says has been charged. The entry screen is the **cash search**: one day per row, with what was charged, the difference, what was withdrawn and the status —*Closed*, *Open* or *Not closed*, which are the days on which something was charged and nobody closed the cash—. *Today's cash* opens today's; any other one, by clicking its row.
 
-- **What Turnera has charged**, on the left: the total of each payment method. *See breakdown* shows the payments one by one —time, ticket, customer and amount—, to find the one that does not match.
+- **What Turnera has charged**, on the left: the total of each payment method. *See breakdown* shows the payments one by one —time, ticket, client, amount and *who took it*—, to find the one that does not add up and know whom to ask.
 - **Card**: you type what the card terminal receipts or the bank say, and the card difference appears.
 - **Bizum and bank transfer** are neither in the drawer nor in the card terminal: they appear on their own line of what was collected, and are checked against the bank statement.
 - **Cash**: the opening cash —what the previous closing left is suggested—, plus what was charged in cash, minus the *payments out of the till* (the courier, the florist), is what *should be in the till*. You type the count and the cash difference appears. What goes to the bank goes in *amount withdrawn*, and what is left is the opening cash of the next day.
-- **Given away**: below the takings, a discreet line says how many lines were settled with the payment method *Gift* and what they were worth at list price. It is not money, so it does not go into the till or the discrepancy. *See breakdown* shows each line: time, ticket, client, item, professional and price. When the closing is printed, the line comes out with the total.
+- **Given away**: below the takings, a discreet line says how many lines were settled with the payment method *Gift* and what they were worth at list price. It is not money, so it does not go into the till or the discrepancy. *See breakdown* shows each line: time, ticket, client, item, professional, price and who recorded the sale. When the closing is printed, the line with the total is included.
 
 At the top, in large type, **the verdict**: in green if the cash balances, in red with how much is missing or over —negative means missing—, split between cash and card. It is recalculated with each figure you type, so you can keep checking until it balances. *Save the count* leaves the cash open to continue later; *Close till* fixes it and goes back to the list of closings, where it appears as closed; it requires having counted the cash and the card. Any closing in the list opens with a click to look it up. To correct it you have to reopen it, and who closed it and who reopened it is recorded.
 
@@ -3391,7 +3395,17 @@ A room that has ever been occupied **is never deleted**: it is retired and stops
 
 **Absences**: if a person goes away for a few days (hospital, with family), it is recorded from their stay with the reason, the first day and, if known, the last. While they are away they are marked as such in the lists and, if they are away all day, they do not count as a meal that day (the Kitchen report handles this separately, see below). When they return, press *Has returned*; an absence recorded by mistake is annulled. A **leisure outing** (a meal with the family, a walk) can also carry the **time out** and the **time back** (the latter only if the last day away is already known), whether they **eat at the residence** —*not stated*, *yes* or *no*: what is not recorded is not assumed — and **who takes them out**, chosen from the resident's contact people or typed in by name.
 
-*[Captura] A leisure outing recorded with its times, the meal and who takes the resident out.*
+**Reason for the outing.** The reason is no longer typed: it is chosen from a list of the centre (*Administration › Stays › Outing reasons*). Out of the box it comes with *Legal matters*, *Leisure with the centre*, *Leisure with the family*, *Medical emergency*, *Medical appointment* and *Hospitalisation*; each centre renames them, adds its own and orders them with the arrows. Each reason has a **fixed category** (leisure, medical, legal or administrative, hospitalisation or other) which decides how the outing is handled; renaming does not change it, and changing a reason's category does not rewrite outings already recorded, which keep their own. A reason that has been used is not deleted: it is *taken off* (no longer offered) and earlier outings still name it. Reasons typed before the list existed are kept as they were, with the category *other*: we do not guess that «Hospital» was a hospitalisation.
+
+**How they go and with whom.** Both absences and transfers carry the **means of transport** (own or family vehicle, *centre vehicle* —chosen from the centre's vehicles—, ambulance, taxi or other) and the **type of companion**: relative or contact person (chosen from their contacts), volunteer (with their name), centre staff member (chosen from the staff), goes alone or other (with their name). Whatever is not recorded stays *Not stated*; nothing is assumed. In transfers that already existed before, the centre vehicle appears only if they had a vehicle, and the staff member only if they had a companion from the staff; the rest, not stated. Both appear in the record, in *Outings of the day* (a single column, *Transport and companion*, with the type before the companion) and on the transfers screen. The **master report** does not list outings, so it does not include them.
+
+**Hospitalisation.** An outing whose reason belongs to the category *hospitalisation* looks different everywhere: it does not ask for a departure or return time, and the record, the residents list, *Kitchen*, *Outings of the day* and *Admissions and discharges* say **«Hospitalised since …»**. You can record the **destination** (the hospital). The place is still theirs and the **invoicing does not change**: a hospitalisation is an absence like any other. If an emergency transfer ends in admission, in *Transfers* the transfer in progress has the button **Stays in hospital**: it closes the transfer at that moment and opens the hospitalisation absence from today, with the same destination, transport, companion and notes. That way an admission is told apart from an emergency that comes back the same day. If the centre has no active hospitalisation reason, the button says so and does nothing until one is activated.
+
+*[Captura] A leisure outing recorded with its times, the meal, the means of transport and who takes the resident.*
+
+*[Captura] The centre's outing reasons: the default catalogue, with its category, which each centre renames, orders and extends.*
+
+*[Captura] A hospitalisation opened from an emergency transfer: «Hospitalised since…», with its destination and no return time.*
 
 The **temporary stays** are those with an expected end: you can see which ones end within the next 30 days.
 
@@ -3409,11 +3423,21 @@ In *Reports*, in its section **Stays**, for management and administration, on sc
 - **Outings of the day**: the *outings* (absences that leave or come back that day, with times, meal and who takes the resident out, with their relationship and phone) and the *medical* ones, which are the transfers (with companion and destination). Whoever neither leaves nor comes back that day (a holiday, a hospital stay) goes at the foot, under «Away that day».
 - **Incidents**: the Stays incidents of the period, with their status; anyone who can close them can open it.
 
+**By zone.** The **zone** is the centre's stay unit (floor, module, wing…): the working location of the rooms. All reports that list residents (all except Occupancy, which counts months and not people), as well as the lists of **Visits** and for **Diets**, have, next to the dates, the filter **Zone**: you choose one or several and the screen, the CSV and the PDF include only their residents. Each resident's zone is that of their last place up to the report date; anyone without a place, or in a room with no zone, is not lost: they appear as **No zone** and are chosen the same way. With none chosen, all appear. **The choice is remembered per person and per report or list**, so whoever prints the kitchen sheet of one floor every day finds it already set; if a zone stops existing, it is removed from the choice by itself. Next to the CSV and PDF buttons, the checkbox **One sheet per zone** makes each zone start a new page with its name and its totals (in Invoicing and Records, their own; in the rest, the number of rows), so each zone gets its own sheet. Visits uses the chosen day; Diets, today's list
+
+**Notes.** Absences and transfers have a notes field (up to 500 characters) with quick notes («Take a coat», «Comfortable shoes», «Own wheelchair», «On a stretcher», «Fasting», «Take reports and medication») that are added to the text with one click, without deleting what has been written. They appear in their own column in **Outings of the day**, untrimmed, and in the resident's record.
+
 On screen there is no sideways scroll bar (long text wraps) and the resident's name opens their record; Excel and PDF carry every column. The old addresses of the Stays reports lead to *Reports*.
 
 *[Captura] Kitchen: by zone, with the diet; whoever leaves or comes back that day shows their time and *Not stated* if it is not known whether they eat; whoever is away that day, at the foot.*
 
 *[Captura] Outings of the day: leisure ones (with time, meal and companion) and medical ones (with destination and companion).*
+
+*[Captura] Outings of the day limited to one zone, with the checkbox *One sheet per zone* for the PDF and the notes in their column.*
+
+*[Captura] Visits (and Diets) with the zone filter, the checkbox *One sheet per zone* and the CSV or PDF download.*
+
+*[Captura] The notes of an outing, written with a quick note, in the resident's record.*
 
 *[Captura] The Stays section of the scorecard: occupancy, revenue, incidents, floor records and more.*
 
@@ -3491,9 +3515,11 @@ The **Visits** in the Stays menu says who is visiting right now and whom they ha
 
 Menu → Stays → Transfers
 
-The **Transfers** shows who is out right now, where they have gone and with whom. **New transfer** asks for the resident and the **destination** (a hospital, the health centre); the reason, the **driver**, the **vehicle** and the **companion** are optional. The driver is chosen from the staff; so is the companion, or their name is written if it is a relative. On return, **Has returned** records the time. A resident cannot leave on a transfer while still out on another, and one recorded by mistake is annulled and stays visible.
+The **Transfers** shows who is out right now, where they have gone and with whom. **New transfer** asks for the resident and the **destination** (a hospital, the health centre); the reason (from the centre's list), the **notes**, the **driver**, the **means of transport** (with the centre vehicle, if applicable) and the **type of companion** are optional. The driver is chosen from the staff; the companion, depending on its type, from the resident's contacts, the staff or by name. If the transfer in progress ends in admission, **Stays in hospital** closes it and opens the hospitalisation (see Absences). On return, **Has returned** records the time. A resident cannot leave on a transfer while still out on another, and one recorded by mistake is annulled and stays visible.
 
 While the transfer lasts, the resident shows as **out** on the floor, in their record («Transfer: destination») and in medication, just like an absence, so that nobody prepares a dose for someone who will not be there to receive it. The record shows their latest transfers and earlier days can be checked. They are recorded by whoever does admissions or records on the floor. The **centre's vehicles** (name and number plate) are added at the bottom of the same screen, by whoever manages the Stays settings; a vehicle that has already been used is not deleted, it is retired.
+
+*[Captura] An emergency transfer in progress: ambulance, goes alone, notes and the action *Stays in hospital*.*
 
 ### Pocket money
 

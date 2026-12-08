@@ -877,14 +877,32 @@ footer{
 
   <h3 id="condiciones">Die Nutzungsbedingungen akzeptieren</h3>
   <p>
-    Wenn das Zentrum Turnera zum ersten Mal betritt oder wenn DEVEL eine neue Fassung der Bedingungen vorbereitet, öffnet die Anwendung nicht den Terminkalender, sondern den Bildschirm der Bedingungen. Oben steht die Zusammenfassung des Vereinbarten — der Tarif, mit dem das Zentrum startet, die Abrechnung, die Einrichtung — und darunter, in Reitern, jedes vollständige Dokument: der Dienstleistungsvertrag mit seinen Anlagen, das Verzeichnis der Verarbeitungstätigkeiten und die Checkliste der Einrichtung. Jedes lässt sich dort lesen und herunterladen.
+    Wenn DEVEL die Anmeldeunterlagen des Zentrums oder eine neue Fassung der Bedingungen vorbereitet,
+    <strong>arbeitet das Zentrum ganz normal weiter</strong>: niemand steht ohne Terminkalender oder Kasse da. Wer das
+    Zentrum verwaltet (der Benutzer, der die Einstellungen pflegt), sieht oben den Hinweis <em>«Die Servicebedingungen
+    sind noch nicht akzeptiert»</em> mit dem Link <strong>Prüfen und akzeptieren</strong>; das übrige Personal sieht
+    nichts.
   </p>
   <p>
-    Akzeptiert werden sie von <strong>wer das Zentrum verwaltet</strong> (dem Benutzer, der die Einstellungen des Zentrums verwaltet): Er markiert jedes Dokument als gelesen, schreibt seinen Namen, seine Ausweisnummer und seine Funktion, erklärt, dass er das Zentrum vertreten kann, und klickt auf
-    <strong>Ich akzeptiere</strong>. Turnera speichert, wer akzeptiert hat, wann, von welcher Adresse aus und den genauen Fingerabdruck jedes Textes, und schickt dem Zentrum und DEVEL eine Kopie per E-Mail. Bis dahin <strong>niemand im Zentrum kann Turnera nutzen</strong>: Die übrigen Benutzer sehen einen Hinweis, dass der Administrator die Bedingungen akzeptieren muss.
+    Der Bildschirm mit den Bedingungen zeigt oben die Zusammenfassung des Vertrags — die Gebühr, mit der das Zentrum beginnt, die
+    Rechnungsstellung, die Einrichtung — und darunter, eines nach dem anderen und mit vollem Titel, jedes vollständige Dokument: den Servicevertrag mit
+    seinen Anlagen, das Verzeichnis der Verarbeitungstätigkeiten und die Checkliste für die Anmeldung. Jedes lässt sich dort lesen und
+    herunterladen. Zum Akzeptieren markiert man jedes Dokument als gelesen, gibt Name, Ausweisnummer und Funktion ein,
+    erklärt, das Zentrum vertreten zu dürfen, und drückt <strong>Ich akzeptiere</strong>. Turnera speichert, wer akzeptiert hat,
+    wann, von welcher Adresse und den genauen Fingerabdruck jedes Textes, und schickt eine Kopie per E-Mail an das Zentrum und an DEVEL.
+    Mit <strong>Später</strong> kehrt man zur Anwendung zurück, und der Hinweis bleibt, bis sie akzeptiert sind.
   </p>
   <p>
-    Wenn das Zentrum lieber auf Papier unterschreibt, schickt DEVEL ihm die Dokumente, unterschreibt sie und sendet sie zurück; dann erscheint der Bildschirm nicht. Und wenn sich die Bedingungen oder der Tarif später ändern, wird vorher Bescheid gegeben und der Bildschirm erscheint nur für die neue Fassung, die zuvor akzeptierte bleibt im Verlauf gespeichert.
+    <strong>Akzeptieren, ohne Turnera zu öffnen.</strong> Wenn die Person, die für das Zentrum unterschreibt, die Anwendung nicht nutzt (zum Beispiel
+    die Geschäftsleitung), schickt DEVEL ihr per E-Mail einen <strong>persönlichen Link</strong>. Sie öffnet ihn, liest dieselben Dokumente,
+    gibt Name, Ausweisnummer und Funktion ein und drückt <strong>Akzeptieren</strong>; danach erhält sie eine Bestätigung per E-Mail. Der
+    Link gilt nur einmal und läuft nach 30 Tagen ab; ist er abgelaufen oder verloren, fordert man bei DEVEL einen neuen an
+    (soporte@devel.es). Einmal akzeptieren genügt, in der Anwendung oder über den Link.
+  </p>
+  <p>
+    Wenn das Zentrum lieber auf Papier unterschreibt, lässt DEVEL ihm die Dokumente zukommen, es unterschreibt sie und schickt sie zurück; dann
+    verschwindet der Hinweis. Und wenn sich später die Bedingungen oder der Preis ändern, wird rechtzeitig informiert, und der Hinweis
+    erscheint nur für die neue Fassung wieder; die zuvor akzeptierte bleibt im Verlauf gespeichert.
   </p>
   <h3 id="empezar-el-menu-de-la-izquierda">Das Menü links</h3>
   <figure>
@@ -2114,7 +2132,21 @@ footer{
   <p>
     <strong>Eine offene Forderung kann in einer oder mehreren Zahlungen beglichen werden.</strong> Im Zahlungsdialog erscheint das Feld
     <em>Zu kassierender Betrag</em> mit dem gesamten offenen Betrag; geben Sie weniger ein, wird eine
-    <strong>Teilzahlung</strong> und die Schaltfläche lautet dann <em>Kassieren</em> gefolgt vom Betrag. Die Forderung bleibt in der Liste mit dem, was noch zu zahlen ist, und darunter dem, was <em>angezahlt</em>; mit der Schaltfläche <em>Teilzahlungen ansehen</em> sehen Sie Datum, Zahlungsart und Betrag jeder einzelnen. Die Kundenakte und das Startfenster zählen immer, was noch zu kassieren ist, abzüglich der Teilzahlungen.
+    <strong>Teilzahlung</strong> und die Schaltfläche lautet dann <em>Kassieren</em> gefolgt vom Betrag. Die Forderung bleibt in der Liste mit dem, was noch zu zahlen ist, und darunter dem, was <em>angezahlt</em>; mit der Schaltfläche <em>Teilzahlungen ansehen</em> sieht man
+    Datum, Zahlungsart, Betrag und wer jede kassiert hat. Die Kundenakte und die Startseite zeigen
+    immer, was noch offen ist, abzüglich der Teilzahlungen.
+  </p>
+  <p id="quien-cobro">
+    <strong>Wer kassiert hat.</strong> Jede Zahlung speichert den Benutzer, mit dem sie erfolgt ist —den der Sitzung, nicht einen irgendwo
+    eingetippten—: den Verkauf an der Kasse (mit oder ohne Termin, mit jeder Zahlungsart, <em>Geschenk</em>
+    eingeschlossen), das Kassieren einer Schuld oder einer Rate eines Plans, jede Teilzahlung, die Rückerstattung und den Verkauf eines
+    Geschenkgutscheins. Wer sich an einem <em>gemeinsamen Arbeitsplatz</em>angemeldet hat, bei dem wird auch der Name des Platzes gespeichert, und es steht da
+    <em>Kassiert von: esther (Empfang)</em>. Was der Kunde über einen Link bezahlt, hat keinen Benutzer: es steht als
+    <em>Online-Zahlung</em>. Ein Verkauf, der offen bleibt, hat keinen Kassierer, bis jemand ihn begleicht; eine Rechnung,
+    die in Teilzahlungen bezahlt wurde, zeigt, wer jede kassiert hat. Zu sehen ist es in der <em>Aufschlüsselung des Kassenabschlusses</em> (Zahlungen und
+    <em>Verschenkt</em>), unter <em>Teilzahlungen ansehen</em> und im Besuchsverlauf der Kundenakte unter dem Betrag
+    jedes bezahlten Besuchs —nur für wer Beträge sehen darf—. Was kassiert wurde, bevor diese Angabe gespeichert wurde, zeigt
+    <em>Nicht erfasst</em>: Es wird nicht erfunden, wer bereits Kassiertes kassiert hat.
   </p>
 
   <p>
@@ -2728,8 +2760,8 @@ footer{
   <div class="tabla-envoltorio">
   <table>
     <tbody><tr><th>Bericht</th><th>Beantwortet</th></tr>
-    <tr><td><strong>Tageskasse</strong></td><td>Was heute hereingekommen ist und mit welcher Zahlungsart. Das ist der Tagesabschluss. Aufgeführt werden nur die Zahlungsarten, die Geld bewegt haben: was ein Gutschein bezahlt hat oder was verschenkt wurde, ist null Euro wert und belegt keine Zeile.</td></tr>
-    <tr><td><strong>Zahlungen</strong></td><td>Das in einem Zeitraum Kassierte, aufgeteilt nach Zahlungsart.</td></tr>
+    <tr><td><strong>Tageskasse</strong></td><td>Was heute mit welcher Zahlungsart eingegangen ist. Das ist der Tagesabschluss. Es erscheinen nur Zahlungsarten, die Geld bewegt haben: was mit einem Abo bezahlt oder verschenkt wurde, ist null Euro wert und belegt keine Zeile. Eine auf mehrere Zahlungsarten aufgeteilte Zahlung (zum Beispiel 30 € bar und 20 € mit Karte) zählt jeden Teil zu seiner Zahlungsart, genau wie der Kassenabschluss: das Bargeld dieses Berichts und das des Abschlusses stimmen immer überein.</td></tr>
+    <tr><td><strong>Zahlungen</strong></td><td>Was in einem Zeitraum kassiert wurde, eine Zeile pro Posten, mit seiner Zahlungsart. Wurde die Zahlung aufgeteilt (zum Beispiel bar und Karte), zeigt die Zeile alle Arten («Bar + Karte») und wird beim Filtern nach jeder von ihnen gefunden. Die heutigen Summen nach Zahlungsart auf der Startseite werden genauso berechnet wie die Tageskasse und der Kassenabschluss.</td></tr>
     <tr><td><strong>Termine</strong></td><td>Die Termine eines Zeitraums, mit Filter nach Erstbesuch.</td></tr>
     <tr><td><strong>Stornierungen</strong></td><td>Wie viele vom Kunden, vom Zentrum und aus externen Gründen storniert wurden, und welche Kunden am meisten stornieren.</td></tr>
     <tr><td><strong><a href="#rol-clientes">Kunden</a></strong></td><td>Neuanmeldungen, Geburtstage und woher sie kommen. Außerdem, wer eine Leistung erhalten hat: Man wählt eine oder mehrere unter <em>Durchgeführte Leistungen</em> (es erscheint, wer irgendeine davon erhalten hat), gegebenenfalls eingegrenzt durch das <em>Besuchsdatum</em>.</td></tr>
@@ -2753,11 +2785,13 @@ footer{
     Am Ende jedes Tages wird abgeglichen, was in der Kasse liegt und was über das Kartenterminal eingegangen ist, mit dem, was laut Turnera kassiert wurde. Der Einstieg ist die <strong>Kassensuche</strong>: ein Tag pro Zeile, mit Einnahmen, Differenz, Entnahme und Status —<em>Geschlossen</em>, <em>Offen</em> oder <em>Nicht geschlossen</em>, das sind die Tage, an denen etwas kassiert und die Kasse nicht geschlossen wurde—. <em>Heutige Kasse</em> öffnet die heutige; jede andere per Klick auf ihre Zeile.
   </p>
   <ul>
-    <li><strong>Was Turnera kassiert hat</strong>, links: die Summe jeder Zahlungsart. <em>Aufschlüsselung ansehen</em> zeigt die Zahlungen einzeln —Uhrzeit, Bon, Kunde und Betrag—, um die zu finden, die nicht stimmt.</li>
+    <li><strong>Was Turnera kassiert hat</strong>, links: die Summe jeder Zahlungsart. <em>Aufschlüsselung ansehen</em> zeigt die Zahlungen einzeln —Uhrzeit, Beleg, Kunde, Betrag und <em>wer kassiert hat</em>—, um
+      die zu finden, die nicht stimmt, und zu wissen, wen man fragen muss.</li>
     <li><strong>Karte</strong>: Man trägt ein, was die Belege des Kartenterminals oder die Bank sagen, und die Kartendifferenz erscheint.</li>
     <li><strong>Bizum und Überweisung</strong> liegen weder in der Kasse noch im Kartenterminal: sie erscheinen in ihrer eigenen Zeile des Kassierten und werden mit dem Kontoauszug abgeglichen.</li>
     <li><strong>Bargeld</strong>: der Anfangsbestand —vorgeschlagen wird, was der letzte Abschluss hinterlassen hat—, plus die Bareinnahmen, minus die <em>Auszahlungen aus der Kasse</em> (der Kurier, der Blumenladen), ist das, was <em>in der Kasse liegen sollte</em>. Man trägt die Zählung ein, und die Bardifferenz erscheint. Was zur Bank geht, kommt in <em>entnommener Betrag</em>, und was bleibt, ist der Anfangsbestand des nächsten Tages.</li>
-    <li><strong>Verschenkt</strong>: unter den Einnahmen zeigt eine unauffällige Zeile, wie viele Positionen mit der Zahlungsart <em>Geschenk</em> beglichen wurden und was sie zum Listenpreis wert waren. Es ist kein Geld und fließt daher weder in die Kasse noch in die Differenz ein. <em>Aufschlüsselung ansehen</em> zeigt jede Position: Uhrzeit, Beleg, Kunde, Bezeichnung, Fachkraft und Preis. Beim Drucken des Abschlusses erscheint die Zeile mit der Summe.</li>
+    <li><strong>Verschenkt</strong>: unter den Einnahmen zeigt eine unauffällige Zeile, wie viele Positionen mit der Zahlungsart <em>Geschenk</em> beglichen wurden und was sie zum Listenpreis wert waren. Es ist kein Geld und fließt daher weder in die Kasse noch in die Differenz ein. <em>Aufschlüsselung ansehen</em> zeigt jede Zeile: Uhrzeit, Beleg, Kunde, Posten,
+      Fachkraft, Preis und wer den Verkauf erfasst hat. Beim Drucken des Abschlusses erscheint die Zeile mit der Summe.</li>
   </ul>
   <p>
     Oben, groß, <strong>das Ergebnis</strong>: grün, wenn die Kasse stimmt, rot mit dem Fehlbetrag oder Überschuss —negativ heißt Fehlbetrag—, aufgeteilt nach Bargeld und Karte. Es wird bei jeder eingegebenen Zahl neu berechnet, sodass man prüfen kann, bis es stimmt. <em>Zählung speichern</em> lässt die Kasse offen, um später weiterzumachen;
@@ -6107,9 +6141,48 @@ footer{
     —<em>nicht angegeben</em>, <em>ja</em> oder <em>nein</em>: Was nicht eingetragen ist, wird nicht angenommen — und
     <strong>wer ihn abholt</strong>enthalten, ausgewählt aus den Kontaktpersonen des Bewohners oder mit Namen eingetragen.
   </p>
+  <p>
+    <strong>Grund des Ausgangs.</strong> Der Grund wird nicht mehr eingetippt: Er wird aus einer Liste des Zentrums gewählt (<em>Verwaltung ›
+    Aufenthalte › Ausgangsgründe</em>). Ab Werk enthält sie <em>Rechtliche Angelegenheiten</em>, <em>Freizeit mit dem Zentrum</em>, <em>Freizeit mit
+    der Familie</em>, <em>Medizinischer Notfall</em>, <em>Arzttermin</em> und <em>Krankenhausaufenthalt</em>; jedes Zentrum benennt sie um,
+    fügt eigene hinzu und ordnet sie mit den Pfeilen. Jeder Grund hat eine <strong>feste Kategorie</strong> (Freizeit, medizinisch, rechtlich oder
+    behördlich, Krankenhausaufenthalt oder sonstige), die bestimmt, wie der Ausgang behandelt wird; eine Umbenennung ändert sie nicht, und
+    eine geänderte Kategorie schreibt bereits erfasste Ausgänge nicht um, sie behalten ihre eigene. Ein bereits verwendeter Grund wird
+    nicht gelöscht, sondern <em>aus der Warteliste</em> (nicht mehr angeboten), und frühere Ausgänge nennen ihn weiterhin. Gründe, die eingetippt wurden,
+    bevor es die Liste gab, bleiben wie sie sind, mit der Kategorie <em>sonstige</em>: Es wird nicht erraten, dass «Krankenhaus» ein
+    Krankenhausaufenthalt war.
+  </p>
+  <p>
+    <strong>Wie und mit wem.</strong> Sowohl Abwesenheiten als auch <a href="#estancias-traslados">Transfers</a> enthalten das
+    <strong>Verkehrsmittel</strong> (eigenes Fahrzeug oder das der Familie, <em>Fahrzeug des Zentrums</em> —aus denen des Zentrums
+    gewählt—, Krankenwagen, Taxi oder sonstiges) und die <strong>Art der Begleitung</strong>: Angehörige oder Kontaktperson (aus
+    ihren Kontakten gewählt), Ehrenamtliche (mit Namen), Mitarbeitende des Zentrums (aus dem Personal gewählt), geht allein oder sonstige (mit
+    Namen). Was nicht erfasst wird, bleibt <em>Nicht angegeben</em>; nichts wird angenommen. Bei bereits vorher bestehenden Transfers erscheint
+    das Fahrzeug des Zentrums nur, wenn sie ein Fahrzeug hatten, und die Mitarbeitende nur, wenn sie eine Begleitung aus dem Personal hatten; der
+    Rest: nicht angegeben. Beides erscheint in der Akte, in <em>Ausflüge des Tages</em> (eine einzige Spalte, <em>Transport und Begleitung</em>, mit der Art vor
+    der Begleitung) und auf dem Transfer-Bildschirm. Der <strong>Hauptbericht</strong> listet keine Ausgänge auf, daher enthält er sie nicht.
+  </p>
+  <p>
+    <strong>Krankenhausaufenthalt.</strong> Ein Ausgang, dessen Grund zur Kategorie <em>Krankenhausaufenthalt</em> gehört, sieht überall
+    anders aus: Er fragt nicht nach Abfahrts- oder Rückkehrzeit, und die Akte, die Bewohnerliste, <em>Küche</em>, <em>Ausflüge des Tages</em>
+    und <em>Aufnahmen und Entlassungen</em> zeigen <strong>«Im Krankenhaus seit …»</strong>. Man kann das <strong>Ziel</strong>
+    erfassen (das Krankenhaus). Der Platz bleibt ihrer, und die <strong>Abrechnung ändert sich nicht</strong>: Ein Krankenhausaufenthalt ist eine Abwesenheit wie
+    jede andere. Endet ein Notfalltransfer mit einer Aufnahme, hat in <em>Transfers</em> der laufende Transfer die Schaltfläche
+    <strong>Bleibt im Krankenhaus</strong>: Sie schließt den Transfer in diesem Moment und öffnet die Abwesenheit wegen Krankenhausaufenthalt ab heute, mit
+    demselben Ziel, Transport, derselben Begleitung und denselben Bemerkungen. So unterscheidet man die Aufnahme vom Notfall, der am selben Tag zurückkommt.
+    Hat das Zentrum keinen aktiven Grund der Kategorie Krankenhausaufenthalt, sagt die Schaltfläche das und tut nichts, bis einer aktiviert wird.
+  </p>
   <figure>
     <img src="/turnera/manual/imagenes/estancias-salida-con-horas.png" alt="Die Akte des Bewohners mit einer Abwesenheit mit Abgangs- und Rückkehrzeit, Mahlzeit und Begleitung" loading="lazy">
-    <figcaption>Ein Freizeitausflug mit Uhrzeiten, Mahlzeit und der Person, die den Bewohner abholt.</figcaption>
+    <figcaption>Ein Freizeitausgang mit seinen Uhrzeiten, der Mahlzeit, dem Verkehrsmittel und wer den Bewohner abholt.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-motivos-de-salida.png" alt="Verwaltung der Aufenthalte: die Ausgangsgründe mit ihrer Kategorie, zum Ordnen, Umbenennen oder Zurückziehen" loading="lazy">
+    <figcaption>Die Ausgangsgründe des Zentrums: der Katalog ab Werk, mit seiner Kategorie, den jedes Zentrum umbenennt, ordnet und erweitert.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-hospitalizado.png" alt="Die Akte mit einem Krankenhausaufenthalt: im Krankenhaus seit dem Tag, Ziel, Transport und Bemerkungen" loading="lazy">
+    <figcaption>Ein Krankenhausaufenthalt, eröffnet aus einem Notfalltransfer: «Im Krankenhaus seit…», mit Ziel und ohne Rückkehrzeit.</figcaption>
   </figure>
   <p>
     Die <strong>befristeten Aufenthalte</strong> sind die mit voraussichtlichem Ende: Man sieht, welche in den nächsten 30 Tagen enden.
@@ -6134,6 +6207,23 @@ footer{
     <li><strong>Vorfälle</strong>: die Vorfälle der Aufenthalte im Zeitraum, mit ihrem Status; öffnen kann ihn, wer sie schließen darf.</li>
   </ul>
   <p>
+    <strong>Nach Zone.</strong> Das <strong>Bereich</strong> ist die Aufenthaltseinheit des Zentrums (Stockwerk, Modul, Flügel…): der Arbeitsort
+    der Zimmer. Alle Berichte, die Bewohner auflisten (alle außer Auslastung, die Monate und nicht
+    Personen zählt), sowie die Listen <strong>Besuche</strong> und von <strong>Diäten</strong>haben neben den Daten den
+    Filter <strong>Zone</strong>: Man wählt eine oder mehrere, und Bildschirm, CSV und PDF enthalten nur deren Bewohner. Die Zone
+    jedes Bewohners ist die seines letzten Platzes bis zum Datum des Berichts; wer keinen Platz hat oder in einem Zimmer ohne Zone ist,
+    geht nicht verloren: er erscheint als <strong>Ohne Zone</strong> und wird genauso gewählt. Ist keine gewählt, erscheinen alle. <strong>Die Auswahl wird
+    pro Person und pro Bericht oder Liste gespeichert</strong>, sodass, wer jeden Tag die Küchenliste eines Stockwerks druckt, sie schon
+    eingestellt findet; verschwindet eine Zone, wird sie von selbst aus der Auswahl entfernt. Neben den Schaltflächen CSV und PDF sorgt das Kästchen
+    <strong>Ein Blatt pro Zone</strong> dafür, dass jede Zone mit ihrem Namen und ihren Summen auf einer neuen Seite beginnt (bei Rechnungsstellung und
+    Einträgen die eigenen; bei den anderen die Anzahl der Zeilen), damit jede Zone ihr eigenes Blatt bekommt. Besuche nimmt den gewählten Tag;
+    Diäten die heutige Liste</p>
+  <p>
+    <strong>Bemerkungen.</strong> Abwesenheiten und Transfers haben ein Bemerkungsfeld (bis zu 500 Zeichen)
+    mit Schnellhinweisen («Mantel mitnehmen», «Bequeme Schuhe», «Eigener Rollstuhl», «Auf der Trage», «Nüchtern», «Befunde und Medikamente mitnehmen»), die mit einem Klick zum Text hinzugefügt werden, ohne das
+    Geschriebene zu löschen. Sie erscheinen in einer eigenen Spalte in <strong>Ausflüge des Tages</strong>, ungekürzt, und in der Akte des Bewohners.
+  </p>
+  <p>
     Auf dem Bildschirm gibt es keine seitliche Bildlaufleiste (langer Text bricht um), und der Name des Bewohners öffnet seine Akte; Excel und PDF enthalten alle Spalten. Die alten Adressen der Aufenthaltsberichte führen zu
     <em>Berichte</em>.
   </p>
@@ -6145,6 +6235,19 @@ footer{
   <figure>
     <img src="/turnera/manual/imagenes/estancias-informe-salidas.png" alt="Der Bericht Ausflüge des Tages mit Freizeit- und medizinischen Ausflügen" loading="lazy">
     <figcaption>Ausflüge des Tages: die Freizeitausflüge (mit Uhrzeit, Mahlzeit und Begleitung) und die medizinischen (mit Ziel und Begleitung).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-por-unidad.png" alt="Ausflüge des Tages nach einer Zone gefiltert, mit dem Kästchen Ein Blatt pro Zone und den Bemerkungen des Ausgangs" loading="lazy">
+    <figcaption>Ausflüge des Tages auf eine Zone beschränkt, mit dem Kästchen <em>Ein Blatt pro Zone</em> für das PDF und den Bemerkungen in ihrer Spalte.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-visitas-por-zona.png" alt="Die Besuchsliste nach einer Zone gefiltert, mit dem Kästchen Ein Blatt pro Zone und den Schaltflächen CSV und PDF" loading="lazy">
+    <figcaption>Besuche (und Diäten) mit dem Zonenfilter, dem Kästchen <em>Ein Blatt pro Zone</em> und dem Download als CSV oder PDF.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-salida-observaciones.png" alt="Eine Abwesenheit in der Akte mit ihren Bemerkungen" loading="lazy">
+    <figcaption>Die Bemerkungen eines Ausgangs, mit einem Schnellhinweis geschrieben, in der Akte des Bewohners.</figcaption>
   </figure>
 
   <figure>
@@ -6269,12 +6372,21 @@ footer{
   <h3 id="estancias-traslados">Transfers</h3>
   <span class="ruta">Menü → Aufenthalte → Transfers</span>
   <p>
-    Die Seite <strong>Transfers</strong> zeigt, wer gerade außer Haus ist, wohin und mit wem. <strong>Neuer Transfer</strong> fragt nach dem Bewohner und dem <strong>Ziel</strong> (ein Krankenhaus, das Gesundheitszentrum); der Grund, der <strong>Fahrer</strong>, <strong>Fahrzeug</strong> und <strong>Begleitung</strong> sind optional. Der Fahrer wird aus dem Personal gewählt; die Begleitung ebenso, oder man schreibt ihren Namen, wenn es ein Angehöriger ist. Bei der Rückkehr notiert
+    Die Seite <strong>Transfers</strong> zeigt, wer gerade außer Haus ist, wohin und mit wem. <strong>Neuer Transfer</strong> fragt nach dem Bewohner und dem <strong>Ziel</strong> (ein Krankenhaus, das Gesundheitszentrum); der
+    Grund (aus der Liste des Zentrums), die <strong>Bemerkungen</strong>, <strong>Fahrer</strong>, <strong>Verkehrsmittel</strong> (gegebenenfalls mit dem Fahrzeug des Zentrums) und die <strong>Art der Begleitung</strong> sind optional.
+    Der Fahrer wird aus dem Personal gewählt; die Begleitung je nach Art aus den Kontakten des Bewohners, dem Personal oder mit
+    Namen. Endet der laufende Transfer mit einer Aufnahme, <strong>Bleibt im Krankenhaus</strong> schließt ihn und öffnet den Krankenhausaufenthalt
+    (siehe <a href="#estancias-reservas">Abwesenheiten</a>). Bei der Rückkehr
     <strong>Ist zurück</strong> die Uhrzeit. Ein Bewohner kann nicht zu einem Transfer aufbrechen, solange er noch bei einem anderen unterwegs ist, und ein irrtümlich erfasster wird storniert und bleibt sichtbar.
   </p>
   <p>
     Während des Transfers erscheint der Bewohner als <strong>außer Haus</strong> auf der Station, in seiner Akte («Transfer: Ziel») und in der Medikation, genau wie bei einer Abwesenheit, damit niemand eine Gabe vorbereitet für jemanden, der nicht da ist. Die Akte zeigt seine letzten Transfers, und frühere Tage lassen sich abrufen. Erfasst werden sie von wer Aufnahmen macht oder auf der Station dokumentiert. Die <strong>Fahrzeuge des Zentrums</strong> (Name und Kennzeichen) werden unten auf demselben Bildschirm angelegt, von wer die Einstellungen der Aufenthalte verwaltet; ein bereits benutztes Fahrzeug wird nicht gelöscht, sondern stillgelegt.
   </p>
+
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-traslado-de-urgencia.png" alt="Der Transfer-Bildschirm mit einem laufenden Notfall, im Krankenwagen, und der Schaltfläche Bleibt im Krankenhaus" loading="lazy">
+    <figcaption>Ein laufender Notfalltransfer: Krankenwagen, geht allein, Bemerkungen und die Aktion <em>Bleibt im Krankenhaus</em>.</figcaption>
+  </figure>
 
   <h3 id="estancias-bolsillo">Taschengeld</h3>
   <p>

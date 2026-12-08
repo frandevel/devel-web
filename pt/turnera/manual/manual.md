@@ -1,4 +1,4 @@
-<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-12-06 -->
+<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-12-08 -->
 
 # Manual do Turnera
 
@@ -33,11 +33,13 @@ O Turnera abre-se no navegador, com o endereço do centro e o utilizador e a pal
 
 ### Aceitar as condições do serviço
 
-A primeira vez que o centro entra no Turnera, ou quando a DEVEL prepara uma nova versão das condições, a aplicação não abre a agenda: abre o ecrã das condições. Em cima vai o resumo do contratado — a mensalidade com que o centro começa, a faturação, a colocação em funcionamento — e por baixo, em separadores, cada documento completo: o contrato de serviço com os seus anexos, o registo de atividades e a lista de verificação do arranque. Cada um pode ser lido ali mesmo e descarregado.
+Quando a DEVEL prepara a documentação de adesão do centro, ou uma versão nova das condições, o centro **continua a funcionar normalmente**: ninguém fica sem agenda nem sem caixa. Quem administra o centro (o utilizador que gere as preferências) vê em cima o aviso *«Tem as condições do serviço pendentes de aceitação»* com a ligação **Revê-las e aceitá-las**; o resto do pessoal não vê nada.
 
-Quem as aceita é **quem administra o centro** (o utilizador que gere as preferências do centro): marca cada documento como lido, escreve o seu nome, o seu NIF e o seu cargo, declara que pode representar o centro e carrega em **Aceito**. O Turnera guarda quem aceitou, quando, a partir de que endereço e a impressão digital exata de cada texto, e envia uma cópia por email ao centro e à DEVEL. Até esse momento **ninguém do centro pode usar o Turnera**: os restantes utilizadores veem um aviso de que o administrador tem de aceitar as condições.
+O ecrã das condições mostra em cima o resumo do contratado — a mensalidade com que o centro começa, a faturação, o arranque — e por baixo, um após o outro e com o título completo, cada documento integral: o contrato de serviço com os seus anexos, o registo de atividades e a lista de verificação da adesão. Cada um pode ler-se ali mesmo e descarregar-se. Para as aceitar, marca-se cada documento como lido, escrevem-se o nome, o número de identificação e o cargo, declara-se que se pode representar o centro e carrega-se em **Aceito**. O Turnera guarda quem aceitou, quando, a partir de que endereço e a impressão digital exata de cada texto, e envia uma cópia por correio eletrónico ao centro e à DEVEL. Com **Mais tarde** volta-se à aplicação e o aviso continua lá até serem aceites.
 
-Se o centro preferir assinar em papel, a DEVEL envia-lhe os documentos, assina-os e devolve-os; nesse caso o ecrã não aparece. E se mais tarde mudarem as condições ou a tarifa, avisa-se com antecedência e o ecrã volta a aparecer só para a nova versão, ficando a aceite anteriormente guardada no histórico.
+**Aceitá-las sem entrar no Turnera.** Se quem assina pelo centro não usa a aplicação (a gerência, por exemplo), a DEVEL envia-lhe por correio eletrónico uma **ligação pessoal**. Abre-a, lê os mesmos documentos, preenche o nome, o número de identificação e o cargo e carrega em **Aceitar**; depois recebe um correio de confirmação. A ligação serve uma única vez e caduca aos 30 dias; se tiver caducado ou se se tiver perdido, pede-se outra à DEVEL (soporte@devel.es). Basta aceitar uma vez, a partir de dentro ou da ligação.
+
+Se o centro preferir assinar em papel, a DEVEL faz-lhe chegar os documentos, assina-os e devolve-os; então o aviso desaparece. E se mais tarde mudarem as condições ou a tarifa, avisa-se com antecedência e o aviso volta a aparecer só para a versão nova, com a aceite anterior guardada no histórico.
 
 ### O menu da esquerda
 
@@ -707,7 +709,9 @@ Aqui estão as visitas que foram atendidas sem pagar. Ao premir uma abre-se a ca
 
 **Ao cobrá-la volta a verificar-se se o cliente tem pacote de sessões**, porque pode tê-lo comprado depois de a deixar em dívida. Se um pacote de sessões cobrir alguma linha, a forma de pagamento aparece em *Pacote de sessões*: essas linhas passam a zero, com a etiqueta *Pacote de sessões*, e a sessão desconta-se ao saldar. Se ficar mais alguma coisa, escolhe-se com que se paga o resto. Se o pacote de sessões paga tudo, não há nada a cobrar nem talão a imprimir: só se gasta a sessão. E se o cliente preferir pagar e guardar a sessão, escolhe-se qualquer outra forma de pagamento e o pacote de sessões não é tocado.
 
-**Uma dívida pode saldar-se num ou em vários pagamentos.** Na caixa de diálogo de cobrança, o campo *Valor a cobrar* aparece com tudo o que está pendente; se escrever menos, o que se regista é um **pagamento parcial** e o botão passa a dizer *Cobrar* seguido do valor. A dívida continua na lista com o que falta pagar e, por baixo, o que está *cobrado por conta*; com o botão *Ver pagamentos parciais* vê-se a data, a forma de pagamento e o valor de cada um. A ficha do cliente e o painel de início contam sempre o que falta cobrar, já descontados os pagamentos parciais.
+**Uma dívida pode saldar-se num ou em vários pagamentos.** Na caixa de diálogo de cobrança, o campo *Valor a cobrar* aparece com tudo o que está pendente; se escrever menos, o que se regista é um **pagamento parcial** e o botão passa a dizer *Cobrar* seguido do valor. A dívida continua na lista com o que falta pagar e, por baixo, o que está *cobrado por conta*; com o botão *Ver pagamentos parciais* veem-se a data, a forma de pagamento, o montante e quem cobrou cada um. A ficha do cliente e o painel inicial mostram sempre o que falta cobrar, já descontados os pagamentos parciais.
+
+**Quem cobrou.** Cada cobrança guarda o utilizador com que foi feita —o da sessão, não o que se escreva em algum sítio—: a venda do TPV (com ou sem marcação, com qualquer forma de pagamento, *Oferta* incluída), a cobrança de uma dívida ou de uma prestação de um plano, cada pagamento parcial, a devolução e a venda de um cartão oferta. Se se entrou a partir de um *posto partilhado*, guarda-se também o nome do posto, e lê-se *Cobrado por: esther (Balcão)*. O que o cliente paga a partir de uma ligação não tem utilizador: consta como *Pagamento online*. Uma venda que fica a dever não tem cobrador até alguém a saldar; uma conta paga em pagamentos parciais diz quem cobrou cada um. Vê-se no *detalhe do fecho de caixa* (cobranças e *Oferecido*), em *Ver pagamentos parciais* e, no histórico de visitas da ficha do cliente, por baixo do montante de cada visita cobrada —só para quem vê os montantes—. O que se cobrou antes de se guardar este dado diz *Não consta*: não se inventa quem cobrou o que já estava cobrado.
 
 **O desconto e os vales não se aplicam num pagamento parcial: o desconto aplica-se ao pagar o resto**, sobre o que falta cobrar. Uma conta que já tem pagamentos parciais também não admite vale, e o que falta paga-se com dinheiro. A fatura continua a ser uma só, pelo total da venda: os pagamentos parciais não geram faturas novas, e a fatura e os pontos seguem o seu curso habitual quando se salda a conta inteira.
 
@@ -1046,8 +1050,8 @@ O ecrã agrupa-os por secções, as mesmas do menu: **Agenda**, **Clientes**, **
 
 | Relatório | Responde a |
 | --- | --- |
-| **Caixa diária** | O que entrou hoje e com que forma de pagamento. É o fecho do dia. Só aparecem as formas de pagamento que movimentaram dinheiro: o que foi pago com pacote de sessões ou oferecido vale zero euros e não ocupa uma linha. |
-| **Cobranças** | O cobrado num intervalo, repartido por forma de pagamento. |
+| **Caixa diária** | O que entrou hoje e com que forma de pagamento. É o fecho do dia. Só aparecem as formas de pagamento que movimentaram dinheiro: o que se pagou com pacote ou se ofereceu vale zero euros e não ocupa uma linha. Uma cobrança repartida por várias formas de pagamento (por exemplo, 30 € em numerário e 20 € com cartão) soma cada parte à sua forma de pagamento, tal como no fecho de caixa: o numerário deste relatório e o do fecho coincidem sempre. |
+| **Cobranças** | O que se cobrou num intervalo, uma linha por conceito, com a sua forma de pagamento. Se a cobrança foi repartida (por exemplo, numerário e cartão), a linha mostra todas as formas («Numerário + Cartão») e encontra-se filtrando por qualquer uma delas. Os totais de hoje por forma de pagamento do início calculam-se como a Caixa diária e o fecho de caixa. |
 | **Marcações** | As marcações de um período, com filtro por primeira visita. |
 | **Anulações** | Quantas foram anuladas pelo cliente, pelo centro e por causas externas, e que clientes mais anulam. |
 | **Clientes** | Registos, aniversários e de onde vêm. Também quem fez um serviço: escolhem-se um ou vários em *Serviços realizados* (aparece quem fez qualquer um deles) e, se for preciso, restringe-se com a *Data da visita*. |
@@ -1065,11 +1069,11 @@ Menu → Fecho de caixa
 
 No fim de cada dia acerta-se o que há na caixa e o que entrou pelo terminal de pagamento com o que o Turnera diz que foi cobrado. O ecrã de entrada é o **pesquisa de caixas**: um dia por linha, com o cobrado, a diferença, o retirado e o estado —*Fechada*, *Aberta* ou *Por fechar*, que são os dias em que se cobrou algo e ninguém fechou a caixa—. *Caixa de hoje* abre a do dia; qualquer outro, clicando na sua linha.
 
-- **O que o Turnera cobrou**, à esquerda: o total de cada forma de pagamento. *Ver detalhe* mostra as cobranças uma a uma —hora, talão, cliente e valor—, para encontrar a que não bate certo.
+- **O que o Turnera cobrou**, à esquerda: o total de cada forma de pagamento. *Ver detalhe* mostra as cobranças uma a uma —hora, talão, cliente, montante e *quem a cobrou*—, para encontrar a que não bate certo e saber a quem perguntar.
 - **Cartão**: escreve-se o que dizem os talões do terminal de pagamento ou o banco, e aparece a diferença de cartão.
 - **Bizum e transferência** não estão nem na gaveta nem no terminal: aparecem na sua linha do cobrado, e confirmam-se com o extrato do banco.
 - **Numerário**: a caixa inicial —propõe-se o que deixou o fecho anterior—, mais o cobrado em numerário, menos os *pagamentos por caixa* (o estafeta, a florista), é o que *devia haver na caixa*. Escreve-se a contagem e aparece a diferença de numerário. O que se leva ao banco vai em *quantia retirada*, e o que fica é a caixa inicial do dia seguinte.
-- **Oferecido**: por baixo do recebido, uma linha discreta diz quantas linhas foram saldadas com a forma de pagamento *Oferta* e quanto valiam a preço de tabela. Não é dinheiro, por isso não entra na caixa nem na diferença. *Ver detalhe* mostra cada linha: hora, talão, cliente, conceito, profissional e preço. Ao imprimir o fecho sai a linha com o total.
+- **Oferecido**: por baixo do recebido, uma linha discreta diz quantas linhas foram saldadas com a forma de pagamento *Oferta* e quanto valiam a preço de tabela. Não é dinheiro, por isso não entra na caixa nem na diferença. *Ver detalhe* mostra cada linha: hora, talão, cliente, conceito, profissional, preço e quem registou a venda. Ao imprimir o fecho sai a linha com o total.
 
 Em cima, grande, **o veredicto**: a verde se a caixa bate certo, a vermelho com quanto falta ou sobra —negativo é que falta—, repartido entre numerário e cartão. Recalcula-se com cada valor que se digita, por isso se pode ir revendo até bater certo. *Guardar o contado* deixa a caixa aberta para continuar depois; *Fechar caixa* fixa-a e volta à lista de fechos, onde aparece como fechada; exige ter contado o numerário e o cartão. Qualquer fecho da lista abre-se com um clique para consulta. Para o corrigir tem de se reabrir, e fica registado quem o fechou e quem o reabriu.
 
@@ -3391,7 +3395,17 @@ Um quarto que já tenha sido ocupado alguma vez **não se apaga**: é retirado e
 
 **Ausências**: se uma pessoa sai uns dias (hospital, com a família), regista-se a partir da sua estadia com o motivo, o primeiro dia e, se se souber, o último. Enquanto está fora aparece assinalada nas listas e, se estiver fora o dia todo, não conta como refeição nesse dia (o relatório de Cozinha trata isto à parte, ver abaixo). Ao regressar, carrega-se em *Regressou*; uma ausência registada por engano anula-se. Uma **saída de lazer** (almoçar com a família, um passeio) pode levar ainda a **hora de saída** e o **de regresso** (esta, só se já se souber o último dia fora), se **come na residência** —*sem indicar*, *sim* ou *não*: o que não se regista não se dá por certo — e **quem o leva**, escolhido entre as pessoas de contacto do residente ou escrito com o nome.
 
-*[Captura] Uma saída de lazer registada com as horas, a refeição e quem leva o residente.*
+**Motivo da saída.** O motivo já não se escreve: escolhe-se de uma lista do centro (*Administração › Estadias › Motivos de saída*). De origem traz *Assuntos legais*, *Lazer com o centro*, *Lazer com a família*, *Urgência médica*, *Consulta médica* e *Hospitalização*; cada centro muda-lhes o nome, acrescenta os seus e ordena-os com as setas. Cada motivo tem uma **categoria fixa** (lazer, médica, legal ou administrativa, hospitalização ou outra) que é a que decide como se trata a saída; mudar o nome não a muda, e mudar a categoria de um motivo não reescreve as saídas já registadas, que guardam a sua. Um motivo que já se usou não se apaga: *é retirada* (já não se oferece) e as saídas anteriores continuam a nomeá-lo. Os motivos que se escreveram antes de existir a lista conservam-se tal como estão, com a categoria *outra*: não se adivinha que «Hospital» era uma hospitalização.
+
+**Como vai e com quem.** Tanto as ausências como as transferências levam o **meio de transporte** (veículo próprio ou da família, *veículo do centro* —escolhe-se entre os do centro—, ambulância, táxi ou outro) e o **tipo de acompanhante**: familiar ou pessoa de contacto (escolhe-se dos seus contactos), voluntário/a (com o nome), trabalhador/a do centro (escolhe-se do pessoal), vai sozinho/a ou outro (com o nome). O que não se regista fica *Sem indicar*; não se supõe nada. Nas transferências que já existiam antes figura o veículo do centro só se tinham veículo e o trabalhador do centro só se tinham acompanhante do pessoal; o resto, sem indicar. Os dois aparecem na ficha, em *Saídas do dia* (uma única coluna, *Transporte e acompanhante*, com o tipo antes do acompanhante) e no ecrã das transferências. O **relatório mestre** não lista saídas, por isso não as inclui.
+
+**Hospitalização.** Uma saída cujo motivo é da categoria *hospitalização* vê-se diferente em todo o lado: não pede hora de saída nem de regresso, e a ficha, a lista de residentes, *Cozinha*, *Saídas do dia* e *Admissões e saídas* dizem **«Hospitalizado/a desde …»**. Pode registar-se o **destino** (o hospital). A vaga continua a ser sua e a **faturação não muda**: uma hospitalização é uma ausência como as outras. Se uma transferência de urgência acaba em internamento, em *Transferências* a transferência em curso tem o botão **Fica internado/a**: fecha a transferência nesse momento e abre a ausência de hospitalização a partir de hoje, com o mesmo destino, transporte, acompanhante e observações. Assim distingue-se o internamento da urgência que regressa no mesmo dia. Se o centro não tiver nenhum motivo de hospitalização ativo, o botão di-lo e não faz nada até se ativar um.
+
+*[Captura] Uma saída de lazer registada com as suas horas, a refeição, o meio de transporte e quem leva o residente.*
+
+*[Captura] Motivos de saída do centro: o catálogo de origem, com a sua categoria, que cada centro renomeia, ordena e amplia.*
+
+*[Captura] Uma hospitalização aberta a partir de uma transferência de urgência: «Hospitalizado/a desde…», com o destino e sem hora de regresso.*
 
 As **estadias temporárias** são as que têm um fim previsto: vê-se quais terminam nos próximos 30 dias.
 
@@ -3409,11 +3423,21 @@ Em *Relatórios*, na sua secção **Estadias**, para a direção e a administra�
 - **Saídas do dia**: as *saídas* (ausências que saem ou regressam nesse dia, com horas, refeição e quem leva o residente, com o parentesco e o telefone) e as *médicas*, que são as deslocações (com acompanhante e destino). Quem nem sai nem regressa nesse dia (umas férias, um internamento) fica no fundo, em «Fora nesse dia».
 - **Ocorrências**: os incidentes de Estadias do período, com o seu estado; abre-o quem os pode fechar.
 
+**Por zona.** A **zona** é a unidade de estadia do centro (piso, módulo, ala…): a localização de trabalho dos quartos. Todos os relatórios que listam residentes (todos menos Ocupação, que conta meses e não pessoas), além das listas de **Visitas** e de **Dietas**, têm, junto às datas, o filtro **Zona**: escolhem-se uma ou várias e o ecrã, o CSV e o PDF levam só os seus residentes. A zona de cada residente é a da sua última vaga até à data do relatório; quem não tem vaga, ou está num quarto sem zona, não se perde: aparece como **Sem zona** e escolhe-se da mesma forma. Sem nenhuma escolhida aparecem todas. **A escolha fica guardada por pessoa e por relatório ou lista**, por isso quem imprime todos os dias a cozinha de um piso encontra-a já definida; se uma zona deixar de existir, sai sozinha da escolha. Junto aos botões de CSV e PDF, a caixa **Uma folha por zona** faz com que cada zona comece página com o seu nome e os seus totais (em Faturação e Registos, os seus; nos outros, o número de linhas), para entregar a cada zona a sua folha. Visitas leva o dia escolhido; Dietas, a lista de hoje
+
+**Observações.** As ausências e as transferências têm um campo de observações (até 500 caracteres) com avisos rápidos («Levar casaco», «Calçado confortável», «Cadeira de rodas própria», «De maca», «Em jejum», «Levar relatórios e medicação») que se acrescentam ao texto com um clique, sem apagar o que está escrito. Aparecem numa coluna própria de **Saídas do dia**, sem cortes, e na ficha do residente.
+
 No ecrã não há barra de deslocamento lateral (o texto longo passa para a linha seguinte) e o nome do residente abre a sua ficha; o Excel e o PDF levam todas as colunas. Os endereços antigos dos relatórios de Estadias levam a *Relatórios*.
 
 *[Captura] Cozinha: por zona, com a dieta; quem sai ou regressa nesse dia leva a hora e *Sem indicar* se não se sabe se come; quem está fora nesse dia, no fundo.*
 
 *[Captura] Saídas do dia: as de lazer (com hora, refeição e acompanhante) e as médicas (com destino e acompanhante).*
+
+*[Captura] Saídas do dia limitado a uma zona, com a caixa *Uma folha por zona* para o PDF e as observações na sua coluna.*
+
+*[Captura] Visitas (e Dietas) com o filtro de zona, a caixa *Uma folha por zona* e a descarga em CSV ou PDF.*
+
+*[Captura] As observações de uma saída, escritas com um aviso rápido, na ficha do residente.*
 
 *[Captura] A secção Estadias do painel de indicadores: ocupação, faturação, ocorrências, registos de piso e mais.*
 
@@ -3491,9 +3515,11 @@ O ecrã **Visitas** do menu Estadias diz quem está agora de visita e quem veio 
 
 Menu → Estadias → Transferências
 
-O ecrã **Transferências** mostra quem está fora agora, para onde foi e com quem. **Nova transferência** pede o residente e o **destino** (um hospital, o centro de saúde); o motivo, o **motorista**, o **veículo** e o **acompanhante** são opcionais. O motorista escolhe-se entre o pessoal; o acompanhante também, ou escreve-se o nome se for um familiar. No regresso, **Regressou** regista a hora. Um residente não pode sair numa transferência enquanto ainda está fora noutra, e uma registada por engano anula-se e continua visível.
+O ecrã **Transferências** mostra quem está fora agora, para onde foi e com quem. **Nova transferência** pede o residente e o **destino** (um hospital, o centro de saúde); o motivo (da lista do centro), as **observações**, o **motorista**, o **meio de transporte** (com o veículo do centro, se for o caso) e o **tipo de acompanhante** são opcionais. O motorista escolhe-se entre o pessoal; o acompanhante, conforme o tipo, entre os contactos do residente, o pessoal ou pelo nome. Se a transferência em curso acaba em internamento, **Fica internado/a** fecha-a e abre a hospitalização (ver Ausências). Ao regressar, **Regressou** regista a hora. Um residente não pode sair numa transferência enquanto ainda está fora noutra, e uma registada por engano anula-se e continua visível.
 
 Enquanto dura a transferência, o residente aparece como **fora** no piso, na sua ficha («Transferência: destino») e na medicação, tal como numa ausência, para que ninguém prepare uma toma a quem não vai estar para a receber. A ficha mostra as suas últimas transferências e podem consultar-se dias anteriores. Registam-nas quem faz admissões ou regista no piso. Os **veículos do centro** (nome e matrícula) dão-se de alta no fundo do mesmo ecrã, por quem gere as definições de Estadias; um veículo que já foi usado não se apaga, retira-se.
+
+*[Captura] Uma transferência de urgência em curso: ambulância, vai sozinho/a, observações e a ação *Fica internado/a*.*
 
 ### Dinheiro de bolso
 

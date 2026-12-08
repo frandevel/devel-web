@@ -877,14 +877,32 @@ footer{
 
   <h3 id="condiciones">Accepting the terms of service</h3>
   <p>
-    The first time the centre enters Turnera, or when DEVEL prepares a new version of the terms, the application does not open the agenda: it opens the terms screen. At the top is the summary of what has been contracted — the fee the centre starts with, the billing, the set-up — and below, in tabs, each complete document: the service contract with its annexes, the record of processing activities and the set-up checklist. Each one can be read right there and downloaded.
+    When DEVEL prepares the centre's sign-up documents, or a new version of the terms, the centre
+    <strong>keeps working as usual</strong>: nobody is left without the diary or the till. Whoever runs the
+    centre (the user in charge of the preferences) sees at the top the notice <em>«You have the terms of service
+    pending acceptance»</em> with the link <strong>Review and accept them</strong>; the rest of the staff see
+    nothing.
   </p>
   <p>
-    Accepted by <strong>whoever administers the centre</strong> (the user who manages the centre's preferences): they mark each document as read, write their name, ID number and position, declare that they can represent the centre and press
-    <strong>I accept</strong>. Turnera saves who accepted, when, from which address and the exact fingerprint of each text, and sends a copy by email to the centre and to DEVEL. Until then <strong>nobody at the centre can use Turnera</strong>: the other users see a notice that the administrator must accept the terms.
+    The terms screen shows at the top the summary of what was contracted — the fee the centre starts with, the
+    invoicing, the onboarding — and below it, one after another and with their full title, each complete document: the service contract with
+    its annexes, the record of processing activities and the onboarding checklist. Each one can be read right there and
+    downloaded. To accept them, you tick each document as read, enter your name, ID number and position,
+    declare that you can represent the centre and press <strong>I accept</strong>. Turnera stores who accepted,
+    when, from which address and the exact fingerprint of each text, and emails a copy to the centre and to DEVEL.
+    With <strong>Later</strong> you go back to the application and the notice stays there until they are accepted.
   </p>
   <p>
-    If the centre prefers to sign on paper, DEVEL sends the documents, signs them and returns them; then the screen does not appear. And if the terms or the fee change later, notice is given in advance and the screen comes back only for the new version, with the previously accepted one kept in the history.
+    <strong>Accepting them without logging in to Turnera.</strong> If the person who signs for the centre does not use the application (the management,
+    for example), DEVEL emails them a <strong>personal link</strong>. They open it, read the same documents,
+    fill in their name, ID number and position and press <strong>Accept</strong>; they then receive a confirmation email. The
+    link works only once and expires after 30 days; if it has expired or been lost, ask DEVEL for another
+    (soporte@devel.es). Accepting once is enough, from inside or from the link.
+  </p>
+  <p>
+    If the centre prefers to sign on paper, DEVEL sends it the documents, it signs and returns them; then
+    the notice disappears. And if the terms or the price change later on, notice is given in advance and the notice
+    comes back only for the new version, with the previously accepted one kept in the history.
   </p>
   <h3 id="empezar-el-menu-de-la-izquierda">The menu on the left</h3>
   <figure>
@@ -2113,7 +2131,21 @@ footer{
   <p>
     <strong>A debt can be settled in one or several payments.</strong> In the payment dialog, the field
     <em>Amount to charge</em> appears with everything that is pending; if you type less, what is recorded is a
-    <strong>part payment</strong> and the button now says <em>Charge</em> followed by the amount. The debt stays in the list with what is left to pay and, below, what is <em>paid on account</em>; with the button <em>View part payments</em> you can see the date, payment method and amount of each one. The customer record and the home panel always count what is left to collect, with part payments already deducted.
+    <strong>part payment</strong> and the button now says <em>Charge</em> followed by the amount. The debt stays in the list with what is left to pay and, below, what is <em>paid on account</em>; with the button <em>View part payments</em> you see the
+    date, the payment method, the amount and who took each one. The client's record and the home panel always show
+    what is left to collect, with part payments already deducted.
+  </p>
+  <p id="quien-cobro">
+    <strong>Who took the payment.</strong> Every payment stores the user who took it —the one logged in, not whatever
+    is typed anywhere—: the POS sale (with or without an appointment, with any payment method, <em>Gift</em>
+    included), collecting a debt or a plan instalment, each part payment, the refund and the sale of a gift
+    card. If you logged in from a <em>shared station</em>, the name of the station is stored too, and it reads
+    <em>Taken by: esther (Front desk)</em>. What the client pays from a link has no user: it shows as
+    <em>Online payment</em>. A sale left owing has no collector until someone settles it; a bill
+    paid in part payments says who took each one. It is shown in the <em>till closing breakdown</em> (payments and
+    <em>Given away</em>), in <em>View part payments</em> and, in the visit history of the client's record, under the amount
+    of each paid visit —only to those who can see amounts—. What was collected before this was stored says
+    <em>Not recorded</em>: we do not make up who took what was already taken.
   </p>
 
   <p>
@@ -2725,8 +2757,8 @@ footer{
   <div class="tabla-envoltorio">
   <table>
     <tbody><tr><th>Report</th><th>Answers</th></tr>
-    <tr><td><strong>Daily till</strong></td><td>What came in today and by which payment method. It is the closing of the day. Only the payment methods that moved money are listed: what a voucher paid for, or what was given away, is worth zero euros and takes up no row.</td></tr>
-    <tr><td><strong>Payments</strong></td><td>What was charged over a range, split by payment method.</td></tr>
+    <tr><td><strong>Daily till</strong></td><td>What came in today and with which payment method. It is the day's closing. Only payment methods that moved money appear: what was paid with a pass or given away is worth zero euros and takes up no row. A payment split across several methods (for example, €30 in cash and €20 by card) adds each part to its own payment method, just like the till closing: the cash in this report and in the closing always match.</td></tr>
+    <tr><td><strong>Payments</strong></td><td>What was collected in a range, one line per item, with its payment method. If the payment was split (for example, cash and card), the line shows all the methods («Cash + Card») and is found by filtering by any of them. Today's totals by payment method on the home screen are calculated the same way as the Daily till and the till closing.</td></tr>
     <tr><td><strong>Appointments</strong></td><td>The appointments in a period, with a filter for first visits.</td></tr>
     <tr><td><strong>Cancellations</strong></td><td>How many were cancelled by the customer, by the centre and by external causes, and which customers cancel the most.</td></tr>
     <tr><td><strong><a href="#rol-clientes">Customers</a></strong></td><td>Sign-ups, birthdays and where they come from. Also who has had a service: pick one or more in <em>Services performed</em> (anyone who had any of them shows up) and, if needed, narrow it down with the <em>Visit date</em>.</td></tr>
@@ -2750,11 +2782,13 @@ footer{
     At the end of each day, what is in the till and what has come in through the card terminal is balanced against what Turnera says has been charged. The entry screen is the <strong>cash search</strong>: one day per row, with what was charged, the difference, what was withdrawn and the status —<em>Closed</em>, <em>Open</em> or <em>Not closed</em>, which are the days on which something was charged and nobody closed the cash—. <em>Today's cash</em> opens today's; any other one, by clicking its row.
   </p>
   <ul>
-    <li><strong>What Turnera has charged</strong>, on the left: the total of each payment method. <em>See breakdown</em> shows the payments one by one —time, ticket, customer and amount—, to find the one that does not match.</li>
+    <li><strong>What Turnera has charged</strong>, on the left: the total of each payment method. <em>See breakdown</em> shows the payments one by one —time, ticket, client, amount and <em>who took it</em>—, to
+      find the one that does not add up and know whom to ask.</li>
     <li><strong>Card</strong>: you type what the card terminal receipts or the bank say, and the card difference appears.</li>
     <li><strong>Bizum and bank transfer</strong> are neither in the drawer nor in the card terminal: they appear on their own line of what was collected, and are checked against the bank statement.</li>
     <li><strong>Cash</strong>: the opening cash —what the previous closing left is suggested—, plus what was charged in cash, minus the <em>payments out of the till</em> (the courier, the florist), is what <em>should be in the till</em>. You type the count and the cash difference appears. What goes to the bank goes in <em>amount withdrawn</em>, and what is left is the opening cash of the next day.</li>
-    <li><strong>Given away</strong>: below the takings, a discreet line says how many lines were settled with the payment method <em>Gift</em> and what they were worth at list price. It is not money, so it does not go into the till or the discrepancy. <em>See breakdown</em> shows each line: time, ticket, client, item, professional and price. When the closing is printed, the line comes out with the total.</li>
+    <li><strong>Given away</strong>: below the takings, a discreet line says how many lines were settled with the payment method <em>Gift</em> and what they were worth at list price. It is not money, so it does not go into the till or the discrepancy. <em>See breakdown</em> shows each line: time, ticket, client, item,
+      professional, price and who recorded the sale. When the closing is printed, the line with the total is included.</li>
   </ul>
   <p>
     At the top, in large type, <strong>the verdict</strong>: in green if the cash balances, in red with how much is missing or over —negative means missing—, split between cash and card. It is recalculated with each figure you type, so you can keep checking until it balances. <em>Save the count</em> leaves the cash open to continue later;
@@ -6102,9 +6136,48 @@ footer{
     —<em>not stated</em>, <em>yes</em> or <em>no</em>: what is not recorded is not assumed — and
     <strong>who takes them out</strong>, chosen from the resident's contact people or typed in by name.
   </p>
+  <p>
+    <strong>Reason for the outing.</strong> The reason is no longer typed: it is chosen from a list of the centre (<em>Administration ›
+    Stays › Outing reasons</em>). Out of the box it comes with <em>Legal matters</em>, <em>Leisure with the centre</em>, <em>Leisure with
+    the family</em>, <em>Medical emergency</em>, <em>Medical appointment</em> and <em>Hospitalisation</em>; each centre renames them,
+    adds its own and orders them with the arrows. Each reason has a <strong>fixed category</strong> (leisure, medical, legal or
+    administrative, hospitalisation or other) which decides how the outing is handled; renaming does not change it, and
+    changing a reason's category does not rewrite outings already recorded, which keep their own. A reason that has been used is not
+    deleted: it is <em>taken off</em> (no longer offered) and earlier outings still name it. Reasons typed
+    before the list existed are kept as they were, with the category <em>other</em>: we do not guess that «Hospital» was a
+    hospitalisation.
+  </p>
+  <p>
+    <strong>How they go and with whom.</strong> Both absences and <a href="#estancias-traslados">transfers</a> carry the
+    <strong>means of transport</strong> (own or family vehicle, <em>centre vehicle</em> —chosen from the centre's
+    vehicles—, ambulance, taxi or other) and the <strong>type of companion</strong>: relative or contact person (chosen from
+    their contacts), volunteer (with their name), centre staff member (chosen from the staff), goes alone or other (with their
+    name). Whatever is not recorded stays <em>Not stated</em>; nothing is assumed. In transfers that already existed before, the
+    centre vehicle appears only if they had a vehicle, and the staff member only if they had a companion from the staff; the
+    rest, not stated. Both appear in the record, in <em>Outings of the day</em> (a single column, <em>Transport and companion</em>, with the type before
+    the companion) and on the transfers screen. The <strong>master report</strong> does not list outings, so it does not include them.
+  </p>
+  <p>
+    <strong>Hospitalisation.</strong> An outing whose reason belongs to the category <em>hospitalisation</em> looks different
+    everywhere: it does not ask for a departure or return time, and the record, the residents list, <em>Kitchen</em>, <em>Outings of the day</em>
+    and <em>Admissions and discharges</em> say <strong>«Hospitalised since …»</strong>. You can record the <strong>destination</strong>
+    (the hospital). The place is still theirs and the <strong>invoicing does not change</strong>: a hospitalisation is an absence like
+    any other. If an emergency transfer ends in admission, in <em>Transfers</em> the transfer in progress has the button
+    <strong>Stays in hospital</strong>: it closes the transfer at that moment and opens the hospitalisation absence from today, with the
+    same destination, transport, companion and notes. That way an admission is told apart from an emergency that comes back the same day.
+    If the centre has no active hospitalisation reason, the button says so and does nothing until one is activated.
+  </p>
   <figure>
     <img src="/turnera/manual/imagenes/estancias-salida-con-horas.png" alt="The resident's record with an absence that has a time out and back, meal and companion" loading="lazy">
-    <figcaption>A leisure outing recorded with its times, the meal and who takes the resident out.</figcaption>
+    <figcaption>A leisure outing recorded with its times, the meal, the means of transport and who takes the resident.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-motivos-de-salida.png" alt="Stays administration: the outing reasons with their category, to order, rename or retire" loading="lazy">
+    <figcaption>The centre's outing reasons: the default catalogue, with its category, which each centre renames, orders and extends.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-hospitalizado.png" alt="The record with a hospitalisation: hospitalised since the day, destination, transport and notes" loading="lazy">
+    <figcaption>A hospitalisation opened from an emergency transfer: «Hospitalised since…», with its destination and no return time.</figcaption>
   </figure>
   <p>
     The <strong>temporary stays</strong> are those with an expected end: you can see which ones end within the next 30 days.
@@ -6129,6 +6202,23 @@ footer{
     <li><strong>Incidents</strong>: the Stays incidents of the period, with their status; anyone who can close them can open it.</li>
   </ul>
   <p>
+    <strong>By zone.</strong> The <strong>zone</strong> is the centre's stay unit (floor, module, wing…): the working location
+    of the rooms. All reports that list residents (all except Occupancy, which counts months and not
+    people), as well as the lists of <strong>Visits</strong> and for <strong>Diets</strong>, have, next to the dates, the
+    filter <strong>Zone</strong>: you choose one or several and the screen, the CSV and the PDF include only their residents. Each
+    resident's zone is that of their last place up to the report date; anyone without a place, or in a room with no zone,
+    is not lost: they appear as <strong>No zone</strong> and are chosen the same way. With none chosen, all appear. <strong>The choice is
+    remembered per person and per report or list</strong>, so whoever prints the kitchen sheet of one floor every day finds it already
+    set; if a zone stops existing, it is removed from the choice by itself. Next to the CSV and PDF buttons, the checkbox
+    <strong>One sheet per zone</strong> makes each zone start a new page with its name and its totals (in Invoicing and
+    Records, their own; in the rest, the number of rows), so each zone gets its own sheet. Visits uses the chosen day;
+    Diets, today's list</p>
+  <p>
+    <strong>Notes.</strong> Absences and transfers have a notes field (up to 500 characters)
+    with quick notes («Take a coat», «Comfortable shoes», «Own wheelchair», «On a stretcher», «Fasting», «Take reports and medication») that are added to the text with one click, without deleting what
+    has been written. They appear in their own column in <strong>Outings of the day</strong>, untrimmed, and in the resident's record.
+  </p>
+  <p>
     On screen there is no sideways scroll bar (long text wraps) and the resident's name opens their record; Excel and PDF carry every column. The old addresses of the Stays reports lead to
     <em>Reports</em>.
   </p>
@@ -6140,6 +6230,19 @@ footer{
   <figure>
     <img src="/turnera/manual/imagenes/estancias-informe-salidas.png" alt="The Outings of the day report with leisure and medical outings" loading="lazy">
     <figcaption>Outings of the day: leisure ones (with time, meal and companion) and medical ones (with destination and companion).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-informe-por-unidad.png" alt="Outings of the day filtered by one zone, with the One sheet per zone checkbox and the notes of the outing" loading="lazy">
+    <figcaption>Outings of the day limited to one zone, with the checkbox <em>One sheet per zone</em> for the PDF and the notes in their column.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-visitas-por-zona.png" alt="The Visits list filtered by one zone, with the One sheet per zone checkbox and the CSV and PDF buttons" loading="lazy">
+    <figcaption>Visits (and Diets) with the zone filter, the checkbox <em>One sheet per zone</em> and the CSV or PDF download.</figcaption>
+  </figure>
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-salida-observaciones.png" alt="An absence in the record with its notes" loading="lazy">
+    <figcaption>The notes of an outing, written with a quick note, in the resident's record.</figcaption>
   </figure>
 
   <figure>
@@ -6264,12 +6367,22 @@ footer{
   <h3 id="estancias-traslados">Transfers</h3>
   <span class="ruta">Menu → Stays → Transfers</span>
   <p>
-    The <strong>Transfers</strong> shows who is out right now, where they have gone and with whom. <strong>New transfer</strong> asks for the resident and the <strong>destination</strong> (a hospital, the health centre); the reason, the <strong>driver</strong>, the <strong>vehicle</strong> and the <strong>companion</strong> are optional. The driver is chosen from the staff; so is the companion, or their name is written if it is a relative. On return,
+    The <strong>Transfers</strong> shows who is out right now, where they have gone and with whom. <strong>New transfer</strong> asks for the resident and the <strong>destination</strong> (a hospital, the health centre); the
+    reason (from the centre's list), the <strong>notes</strong>, the <strong>driver</strong>, the <strong>means of
+    transport</strong> (with the centre vehicle, if applicable) and the <strong>type of companion</strong> are optional.
+    The driver is chosen from the staff; the companion, depending on its type, from the resident's contacts, the staff or by
+    name. If the transfer in progress ends in admission, <strong>Stays in hospital</strong> closes it and opens the hospitalisation
+    (see <a href="#estancias-reservas">Absences</a>). On return,
     <strong>Has returned</strong> records the time. A resident cannot leave on a transfer while still out on another, and one recorded by mistake is annulled and stays visible.
   </p>
   <p>
     While the transfer lasts, the resident shows as <strong>out</strong> on the floor, in their record («Transfer: destination») and in medication, just like an absence, so that nobody prepares a dose for someone who will not be there to receive it. The record shows their latest transfers and earlier days can be checked. They are recorded by whoever does admissions or records on the floor. The <strong>centre's vehicles</strong> (name and number plate) are added at the bottom of the same screen, by whoever manages the Stays settings; a vehicle that has already been used is not deleted, it is retired.
   </p>
+
+  <figure>
+    <img src="/turnera/manual/imagenes/estancias-traslado-de-urgencia.png" alt="The transfers screen with an emergency in progress, by ambulance, and the Stays in hospital button" loading="lazy">
+    <figcaption>An emergency transfer in progress: ambulance, goes alone, notes and the action <em>Stays in hospital</em>.</figcaption>
+  </figure>
 
   <h3 id="estancias-bolsillo">Pocket money</h3>
   <p>

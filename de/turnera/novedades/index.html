@@ -679,6 +679,7 @@ footer{
   <h2>Neuigkeiten in Turnera</h2>
   <p>Das Neueste zuerst</p>
   <ol>
+    <li><a href="#2026-12-08">8. Dezember 2026</a></li>
     <li><a href="#2026-12-06">6. Dezember 2026</a></li>
     <li><a href="#2026-12-04">4. Dezember 2026</a></li>
     <li><a href="#2026-12-03">3. Dezember 2026</a></li>
@@ -741,10 +742,86 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Behobene Fehler</strong>: was nicht funktionierte und jetzt funktioniert.</span></li>
 </ul>
 
+<section id="2026-12-08" class="version">
+  <div class="version__cabecera">
+    <h2>8. Dezember 2026</h2>
+    <span class="version__sello">Neueste Version</span>
+  </div>
+  <p class="version__numero">Version <span translate="no">1.21.0-0fa8455</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>Neue Funktionen</h3>
+    <h4>Ausgangsgründe in Aufenthalte</h4>
+    <ul>
+      <li>Der Grund eines Ausgangs wird nicht mehr eingetippt: Er wird aus einer Liste des Zentrums gewählt, unter Verwaltung › Aufenthalte › Ausgangsgründe.</li>
+      <li>Ab Werk enthält sie Rechtliche Angelegenheiten, Freizeit mit dem Zentrum, Freizeit mit der Familie, Medizinischer Notfall, Arzttermin und Krankenhausaufenthalt. Jedes Zentrum benennt sie um, fügt eigene hinzu und ordnet sie.</li>
+      <li>Jeder Grund hat eine Kategorie (Freizeit, medizinisch, rechtlich oder behördlich, Krankenhausaufenthalt oder sonstige). Ein bereits verwendeter Grund wird nicht gelöscht, sondern zurückgezogen, und frühere Ausgänge nennen ihn weiterhin.</li>
+    </ul>
+    <h4>Transport und Begleitung bei Ausgängen und Transfers</h4>
+    <ul>
+      <li>Abwesenheiten und Transfers erfassen das Verkehrsmittel (eigenes Fahrzeug oder das der Familie, Fahrzeug des Zentrums, Krankenwagen, Taxi oder sonstiges) und wer begleitet: Angehörige oder Kontaktperson, Ehrenamtliche, Mitarbeitende, allein oder sonstige.</li>
+      <li>Zu sehen in der Akte des Bewohners, in Ausflüge des Tages und auf dem Transfer-Bildschirm. Was nicht erfasst wird, bleibt «Nicht angegeben».</li>
+    </ul>
+    <h4>Krankenhausaufenthalt</h4>
+    <ul>
+      <li>Ein Ausgang wegen Krankenhausaufenthalt fragt nicht nach Abfahrts- oder Rückkehrzeit, und die Akte, die Bewohnerliste, Küche, Ausflüge des Tages und Aufnahmen und Entlassungen zeigen «Im Krankenhaus seit…». Das Krankenhaus kann erfasst werden.</li>
+      <li>Endet ein Notfalltransfer mit einer Aufnahme, schließt die Schaltfläche «Bleibt im Krankenhaus» den Transfer und öffnet den Krankenhausaufenthalt mit denselben Angaben.</li>
+      <li>Der Platz bleibt dem Bewohner, und die Abrechnung ändert sich nicht.</li>
+    </ul>
+    <h4>Berichte der Aufenthalte nach Zone</h4>
+    <ul>
+      <li>Berichte, die Bewohner auflisten, sowie die Listen Besuche und Diäten lassen sich nach Zone filtern (Stockwerk, Modul, Flügel…). Die Auswahl wird für das nächste Mal gespeichert.</li>
+      <li>Mit dem Kästchen «Ein Blatt pro Zone» beginnt jede Zone eine neue Seite mit ihrem Namen und ihren Summen, damit jedes Stockwerk sein eigenes Blatt bekommt.</li>
+      <li>Abwesenheiten und Transfers haben ein Bemerkungsfeld mit Schnellhinweisen («Mantel mitnehmen», «Nüchtern», «Eigener Rollstuhl»…). Sie erscheinen in Ausflüge des Tages und in der Akte des Bewohners.</li>
+    </ul>
+    <h4>Wer jede Zahlung kassiert hat</h4>
+    <ul>
+      <li>Jede Zahlung speichert, wer sie kassiert hat: zu sehen in der Aufschlüsselung des Kassenabschlusses, unter Teilzahlungen ansehen und im Besuchsverlauf der Kundenakte.</li>
+      <li>Wurde an einem gemeinsamen Arbeitsplatz kassiert, erscheint auch dieser, zum Beispiel «Kassiert von: esther (Empfang)». Was der Kunde über einen Link bezahlt, steht als «Online-Zahlung».</li>
+      <li>Was vor dieser Version kassiert wurde, zeigt «Nicht erfasst».</li>
+    </ul>
+    <h4>Bedingungen akzeptieren, ohne das Zentrum anzuhalten</h4>
+    <ul>
+      <li>Solange Servicebedingungen noch nicht akzeptiert sind, arbeitet das Zentrum ganz normal weiter. Nur wer das Zentrum verwaltet, sieht den Hinweis, mit «Prüfen und akzeptieren» oder «Später».</li>
+      <li>Nutzt die Person, die für das Zentrum unterschreibt, Turnera nicht, kann sie über einen persönlichen Link akzeptieren, den sie per E-Mail erhält. Er gilt nur einmal und läuft nach 30 Tagen ab.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Verbesserungen</h3>
+    <h4>Berechtigungen und Module sofort</h4>
+    <ul>
+      <li>Ein neues Modul oder eine neue Berechtigung ist sichtbar, sobald man die Anwendung neu lädt oder zu ihrem Tab zurückkehrt, ohne sich abzumelden.</li>
+    </ul>
+    <h4>Aufgeteilte Zahlungen im Zahlungsbericht</h4>
+    <ul>
+      <li>Eine aufgeteilte Zahlung zeigt alle ihre Zahlungsarten («Bar + Karte») und wird beim Filtern nach jeder von ihnen gefunden.</li>
+    </ul>
+    <h4>Klarere Hinweise an der Kasse</h4>
+    <ul>
+      <li>Hat eine Leistung keine Mehrwertsteuer festgelegt, sagt der Hinweis, welche es ist und was zu tun ist: Satz oder Befreiungsgrund im Katalog eintragen und erneut kassieren.</li>
+    </ul>
+    <h4>Aufgeräumtere Bildschirme</h4>
+    <ul>
+      <li>Die Schaltfläche «Parameter erfassen» an der Kasse ist kleiner und verdeckt die Zeile mit dem Erfassten nicht mehr.</li>
+      <li>Unter Verwaltung, bei «Externe Buchungen: Portal und Integrationen», steht der Betrag von «Portal bei offenen Beträgen sperren» direkt daneben, mit der Einheit in der Beschriftung («Unbezahlte Sitzungen», «Geschuldete Euro» oder «Tage im Rückstand»).</li>
+      <li>Der Ausgangsbericht der Aufenthalte trennt Daten auf schmalen Bildschirmen nicht mehr.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Behobene Fehler</h3>
+    <ul>
+      <li>Die Tageskasse und die heutigen Summen auf der Startseite zählen jeden Teil einer aufgeteilten Zahlung zu seiner Zahlungsart: das Bargeld stimmt immer mit dem Kassenabschluss überein.</li>
+      <li>In den Berichten schließt der Filter nach Geburtsdatum den «bis»-Tag genau ein.</li>
+      <li>Der Buchhaltungsentwurf enthält keine Zeilen mehr außerhalb des gewählten Zeitraums.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-12-06" class="version">
   <div class="version__cabecera">
     <h2>6. Dezember 2026</h2>
-    <span class="version__sello">Neueste Version</span>
   </div>
   <p class="version__numero">Version <span translate="no">1.21.0-7074713</span></p>
 
