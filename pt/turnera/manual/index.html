@@ -1820,12 +1820,28 @@ footer{
     no dia em que se comprou o pacote, e no segundo não entra dinheiro.
   </p>
 
+  <h4>Tornar sócio e remover</h4>
+
+  <p>
+    O cartão <em>Pontos do clube</em> só aparece na ficha de um sócio. Para quem ainda não o é, a ficha mostra um cartão pequeno com o botão <strong>Tornar sócio do clube</strong>; confirma-se e o cartão de pontos aparece de imediato, com o saldo a zero. Se o cliente já foi sócio e foi removido,
+    <strong>recupera o saldo e o histórico tal como os deixou</strong>. O Turnera não lhe envia nenhum aviso: nem ao inscrevê-lo nem ao removê-lo.
+  </p>
+
+  <p>
+    Para deixar de ser sócio, o cartão tem <strong>Remover do clube</strong>, que pede confirmação. Se o cliente tem pontos por usar, a confirmação avisa: <strong>nada é apagado</strong>: o saldo e o histórico ficam guardados, mas enquanto não for sócio não os pode usar. A inscrição e a remoção ficam registadas no histórico do cliente, com quem o fez e quando.
+  </p>
+
+  <p>
+    Os dois botões só existem se o centro tiver o clube ativado em <em>Administração → Preferências</em>; caso contrário, não aparece nem o botão nem o cartão. Pode usá-los quem tiver a permissão
+    <a href="#perm-club-membership-manage">Inscrever e remover sócios do clube</a>: Receção, Direção e a função de módulo Clientes. É uma permissão diferente de <em>Ajustar pontos manualmente</em>: tornar ou deixar de ser sócio não oferece pontos, e por isso não é preciso ser administrador.
+  </p>
+
   <h4>De onde vem o saldo</h4>
 
   <p>
     A ficha de um sócio tem o seu saldo e, por baixo, <strong>o histórico de movimentos</strong>: cada linha
     diz o que aconteceu, quantos pontos mudaram e com quantos ficou. Uma compra, uma troca, a anulação de uma
-    venda, um ajuste manual ou a fusão de duas fichas.
+    venda, um ajuste manual, a fusão de duas fichas ou a inscrição e a remoção do clube (estas sem pontos envolvidos).
   </p>
 
   <div class="ojo">
@@ -1852,6 +1868,21 @@ footer{
   <p>
     O saldo não pode ficar abaixo de zero: se se tentar retirar mais do que tem, o Turnera avisa e
     não faz nada.
+  </p>
+
+  <h4>Relatório de ajustes de pontos</h4>
+
+  <p>
+    Todo o ajuste manual fica também num relatório, em <em>Relatórios</em>, junto aos de clientes:
+    <strong>quando</strong>, <strong>quem</strong> o fez (o nome, não só o utilizador),
+    <strong>a que cliente</strong> (com ligação à sua ficha), <strong>quantos pontos</strong> se deram ou retiraram,
+    <strong>com quantos ficou</strong> e <strong>o motivo</strong>. Pode filtrar-se por datas, por quem o fez e por cliente, e descarrega-se para Excel como os outros relatórios. É o que se revê para confirmar que ninguém oferece pontos sem motivo.
+  </p>
+
+  <p>
+    Vê-lo precisa da permissão <a href="#perm-reports-club-adjustments">Relatório de ajustes de pontos</a>
+    (Direção e a função de módulo Clientes) e descarregá-lo, além disso,
+    <a href="#perm-reports-export">Descarregar relatórios para ficheiro</a>. Só conta os ajustes manuais da delegação ativa: as compras, as trocas e as inscrições e remoções não aparecem.
   </p>
 
   <h3 id="avisos">Avisos</h3>
@@ -3433,14 +3464,14 @@ footer{
   <div class="tabla-envoltorio">
   <table>
     <tbody><tr><th>Função</th><th>Para que serve</th><th>Permissões de fábrica</th></tr>
-    <tr><td><strong><a href="#rol-recepcion">Receção</a></strong></td><td>Marca horas, atende ao balcão e cobra.</td><td>33</td></tr>
+    <tr><td><strong><a href="#rol-recepcion">Receção</a></strong></td><td>Marca horas, atende ao balcão e cobra.</td><td>34</td></tr>
     <tr><td><strong><a href="#rol-profesional">Profissional</a></strong></td><td>A sua agenda, os seus clientes e o processo clínico.</td><td>18</td></tr>
-    <tr><td><strong><a href="#rol-direccion">Direção</a></strong></td><td>Dirige o centro: catálogo, pessoal, relatórios e definições. Também trata dos utilizadores: alterar-lhes o nome ou a unidade, desbloqueá-los e repor-lhes a palavra-passe.</td><td>98</td></tr>
+    <tr><td><strong><a href="#rol-direccion">Direção</a></strong></td><td>Dirige o centro: catálogo, pessoal, relatórios e definições. Também trata dos utilizadores: alterar-lhes o nome ou a unidade, desbloqueá-los e repor-lhes a palavra-passe.</td><td>100</td></tr>
     <tr><td><strong><a href="#rol-rrhh">RH</a></strong></td><td>Calendários laborais, profissionais e agenda.</td><td>19</td></tr>
     <tr><td><strong><a href="#rol-mantenimiento">Manutenção</a></strong></td><td>Gere as ordens de manutenção, as suas zonas e os seus equipamentos.</td><td>7</td></tr>
     <tr><td><strong><a href="#rol-activaciones">Ativações</a></strong></td><td>Gere os pontos de ativação e os seus pedidos.</td><td>2</td></tr>
     <tr><td><strong><a href="#rol-firmas">Assinaturas</a></strong></td><td>Só o ecrã de assinaturas: recolhe no tablet as assinaturas que a receção pede.</td><td>1</td></tr>
-    <tr><td><strong><a href="#rol-clientes">Clientes</a></strong></td><td>Função de módulo: as fichas, os seus avisos, os seus pontos e o relatório de clientes.</td><td>11</td></tr>
+    <tr><td><strong><a href="#rol-clientes">Clientes</a></strong></td><td>Função de módulo: as fichas, os seus avisos, os seus pontos e o relatório de clientes.</td><td>13</td></tr>
     <tr><td><strong><a href="#rol-catalogo">Catálogo</a></strong></td><td>Função de módulo: serviços, pacotes, produtos, fornecedores e stock, com os seus relatórios.</td><td>15</td></tr>
     <tr><td><strong><a href="#rol-agenda">Agenda</a></strong></td><td>Função de módulo: marcações, lista de espera, cabinas, aparelhos e o relatório de marcações.</td><td>14</td></tr>
     <tr><td><strong><a href="#rol-historia-clinica">Histórico clínico</a></strong></td><td>Perfil de módulo: o acompanhamento dos casos (ver, escrever e imprimir o histórico clínico).</td><td>3</td></tr>
@@ -3636,8 +3667,10 @@ footer{
 <tr id="perm-customers-history-amounts"><td><strong>Ver os valores e os talões do histórico</strong></td><td>No histórico de uma pessoa mostra o que foi cobrado em cada visita e o botão para obter o talão. Sem ela, o histórico mostra o que foi feito e quando, mas não quanto custou.</td><td><a href="#rol-recepcion">Receção</a>, <a href="#rol-profesional">Profissional</a>, <a href="#rol-direccion">Direção</a>, <a href="#rol-clientes">Clientes</a></td></tr>
     <tr id="perm-customers-export"><td><strong>Exportar a lista de clientes</strong></td><td>Exporta a lista completa de clientes para um ficheiro: equivale a levar a base de dados do centro.</td><td><strong><a href="#roles-sensibles">Sensível</a>:</strong> apenas o Administrador do sistema</td></tr>
     <tr id="perm-club-credits-view"><td><strong>Ver os pontos dos clientes</strong></td><td>Mostra o saldo de pontos de cada ficha e o seu historial. Não permite alterá-los.</td><td><a href="#rol-recepcion">Receção</a>, <a href="#rol-profesional">Profissional</a>, <a href="#rol-direccion">Direção</a>, <a href="#rol-clientes">Clientes</a></td></tr>
+    <tr id="perm-club-membership-manage"><td><strong>Inscrever e remover sócios do clube</strong></td><td>Torna um cliente sócio do clube a partir da sua ficha, ou remove-o. A remoção não apaga o saldo nem o histórico. Não permite dar nem retirar pontos: isso é «Ajustar pontos manualmente».</td><td><a href="#rol-recepcion">Receção</a>, <a href="#rol-direccion">Direção</a>, <a href="#rol-clientes">Clientes</a></td></tr>
     <tr id="perm-club-credits-adjust"><td><strong>Ajustar pontos manualmente</strong></td><td>Soma ou subtrai pontos à mão, sem que venham de uma compra.</td><td><strong><a href="#roles-sensibles">Sensível</a>:</strong> apenas o Administrador do sistema</td></tr>
     <tr id="perm-reports-customers"><td><strong>Relatório de clientes</strong></td><td>Abre o relatório de clientes. Exportá-lo para ficheiro exige também «Exportar a lista de clientes».</td><td><a href="#rol-direccion">Direção</a>, <a href="#rol-clientes">Clientes</a></td></tr>
+    <tr id="perm-reports-club-adjustments"><td><strong>Relatório de ajustes de pontos</strong></td><td>Abre a lista dos ajustes de pontos feitos manualmente: quem, quando, a quem e porquê. Descarregá-la para ficheiro precisa também de «Descarregar relatórios para ficheiro».</td><td><a href="#rol-direccion">Direção</a>, <a href="#rol-clientes">Clientes</a></td></tr>
     <tr id="perm-centre-import"><td><strong>Importar de outro programa</strong></td><td>Traz de uma vez os clientes, serviços, pacotes de sessões e marcações que outro programa exporta, e permite desfazer.</td><td><strong><a href="#roles-sensibles">Sensível</a>:</strong> apenas o Administrador do sistema</td></tr>
     <tr id="permisos-historia-clinica-y-consentimientos"><th colspan="3">Processo clínico e consentimentos</th></tr>
     <tr id="perm-clinic-view"><td><strong>Ver o processo clínico</strong></td><td>Abre o processo clínico de uma pessoa. É só de consulta: escrever nele exige «Escrever no processo clínico».</td><td><a href="#rol-profesional">Profissional</a>, <a href="#rol-historia-clinica">Histórico clínico</a></td></tr>
@@ -3764,15 +3797,15 @@ footer{
 
   <nav class="rol-selector" aria-label="Ir para uma função">
     <p class="rol-selector__titulo">Funções gerais</p>
-    <div class="chips"><a class="chip r-recepcion" href="#rol-recepcion">Receção <small>33</small></a>
+    <div class="chips"><a class="chip r-recepcion" href="#rol-recepcion">Receção <small>34</small></a>
       <a class="chip r-profesional" href="#rol-profesional">Profissional <small>18</small></a>
-      <a class="chip r-direccion" href="#rol-direccion">Direção <small>98</small></a>
+      <a class="chip r-direccion" href="#rol-direccion">Direção <small>100</small></a>
       <a class="chip r-rrhh" href="#rol-rrhh">RH <small>19</small></a>
       <a class="chip r-mantenimiento" href="#rol-mantenimiento">Manutenção <small>7</small></a>
       <a class="chip r-activaciones" href="#rol-activaciones">Ativações <small>2</small></a>
       <a class="chip r-activaciones" href="#rol-firmas">Assinaturas <small>1</small></a></div>
     <p class="rol-selector__titulo">Funções de módulo (tudo o que não é sensível num módulo)</p>
-    <div class="chips"><a class="chip r-clientes" href="#rol-clientes">Clientes <small>11</small></a>
+    <div class="chips"><a class="chip r-clientes" href="#rol-clientes">Clientes <small>13</small></a>
       <a class="chip r-catalogo" href="#rol-catalogo">Catálogo <small>15</small></a>
       <a class="chip r-agenda" href="#rol-agenda">Agenda <small>14</small></a>
       <a class="chip r-historia-clinica" href="#rol-historia-clinica">Histórico clínico <small>8</small></a>
@@ -3788,7 +3821,7 @@ footer{
 
   <article class="rol-card r-recepcion familia-general" id="rol-recepcion">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Receção</h5><span class="rc-cuenta">33 permissões</span><span class="rc-familia">Função geral</span></div>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Receção</h5><span class="rc-cuenta">34 permissões</span><span class="rc-familia">Função geral</span></div>
       <p class="rc-para">Para quem atende ao balcão: marca horas, atende o cliente e cobra.</p>
     </header>
     <div class="rc-cuerpo">
@@ -3800,7 +3833,7 @@ footer{
         <li class="rc-perm"><a href="#perm-appointments-print">Imprimir a agenda</a><span class="rc-desc">Permite usar o botão de imprimir a folha do dia.</span></li>
         <li class="rc-perm"><a href="#perm-waiting-list-manage">Lista de espera</a><span class="rc-desc">Permite pôr clientes na lista de espera de uma hora ocupada e consultar essa lista.</span></li>
       </ul>
-      <h6 class="rc-modulo"><a href="#permisos-clientes">Clientes</a> <span class="n">· 6</span></h6>
+      <h6 class="rc-modulo"><a href="#permisos-clientes">Clientes</a> <span class="n">· 7</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-customers-view">Ver as fichas de clientes</a><span class="rc-desc">Abre a pesquisa de clientes e a ficha de cada um.</span></li>
         <li class="rc-perm"><a href="#perm-customers-create">Registar clientes</a><span class="rc-desc">Permite usar o botão para criar novos clientes.</span></li>
@@ -3808,6 +3841,7 @@ footer{
         <li class="rc-perm"><a href="#perm-customers-contact-details">Ver telefones e emails</a><span class="rc-desc">Mostra o telefone, o email e a morada dos clientes.</span></li>
         <li class="rc-perm"><a href="#perm-customers-alerts">Escrever e retirar avisos</a><span class="rc-desc">Permite escrever e retirar os avisos que aparecem ao marcar e ao cobrar.</span></li>
         <li class="rc-perm"><a href="#perm-club-credits-view">Ver os pontos dos clientes</a><span class="rc-desc">Mostra o saldo de pontos de cada ficha e o seu historial.</span></li>
+        <li class="rc-perm"><a href="#perm-club-membership-manage">Inscrever e remover sócios do clube</a><span class="rc-desc">Torna um cliente sócio do clube a partir da sua ficha, ou remove-o.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Processo clínico e consentimentos</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -3899,7 +3933,7 @@ footer{
 
   <article class="rol-card r-direccion familia-general" id="rol-direccion">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Direção</h5><span class="rc-cuenta">98 permissões</span><span class="rc-familia">Função geral</span></div>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Direção</h5><span class="rc-cuenta">100 permissões</span><span class="rc-familia">Função geral</span></div>
       <p class="rc-para">Para quem dirige o centro: catálogo, pessoal, relatórios e definições.</p>
     </header>
     <div class="rc-cuerpo">
@@ -3916,7 +3950,7 @@ footer{
         <li class="rc-perm"><a href="#perm-centre-resources">Cabines, campos e salas</a><span class="rc-desc">Permite gerir as cabines, campos e salas, e quantos aparecem na agenda.</span></li>
         <li class="rc-perm"><a href="#perm-centre-equipment">Registar aparelhos</a><span class="rc-desc">Permite registar aparelhos e decidir que serviços os usam.</span></li>
       </ul>
-      <h6 class="rc-modulo"><a href="#permisos-clientes">Clientes</a> <span class="n">· 10</span></h6>
+      <h6 class="rc-modulo"><a href="#permisos-clientes">Clientes</a> <span class="n">· 12</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-customers-view">Ver as fichas de clientes</a><span class="rc-desc">Abre a pesquisa de clientes e a ficha de cada um.</span></li>
         <li class="rc-perm"><a href="#perm-customers-create">Registar clientes</a><span class="rc-desc">Permite usar o botão para criar novos clientes.</span></li>
@@ -3927,7 +3961,9 @@ footer{
         <li class="rc-perm"><a href="#perm-customers-merge">Fundir fichas repetidas</a><span class="rc-desc">Funde duas fichas repetidas numa só.</span></li>
         <li class="rc-perm"><a href="#perm-customers-erase">Apagar os dados de clientes que o peçam</a><span class="rc-desc">Direito ao apagamento: apaga os dados pessoais da pessoa e anonimiza a sua ficha.</span></li>
         <li class="rc-perm"><a href="#perm-club-credits-view">Ver os pontos dos clientes</a><span class="rc-desc">Mostra o saldo de pontos de cada ficha e o seu historial.</span></li>
+        <li class="rc-perm"><a href="#perm-club-membership-manage">Inscrever e remover sócios do clube</a><span class="rc-desc">Torna um cliente sócio do clube a partir da sua ficha, ou remove-o.</span></li>
         <li class="rc-perm"><a href="#perm-reports-customers">Relatório de clientes</a><span class="rc-desc">Abre o relatório de clientes.</span></li>
+        <li class="rc-perm"><a href="#perm-reports-club-adjustments">Relatório de ajustes de pontos</a><span class="rc-desc">Abre a lista dos ajustes de pontos feitos manualmente.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Processo clínico e consentimentos</a> <span class="n">· 4</span></h6>
       <ul class="rc-lista">
@@ -4137,11 +4173,11 @@ footer{
 
   <article class="rol-card r-clientes familia-modulo" id="rol-clientes">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Clientes</h5><span class="rc-cuenta">11 permissões</span><span class="rc-familia">Função de módulo</span></div>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Clientes</h5><span class="rc-cuenta">13 permissões</span><span class="rc-familia">Função de módulo</span></div>
       <p class="rc-para">Função de módulo, para quem tem de poder fazer tudo o que diz respeito às fichas de clientes. Leva todas as permissões não sensíveis do seu módulo, e só essas.</p>
     </header>
     <div class="rc-cuerpo">
-      <h6 class="rc-modulo"><a href="#permisos-clientes">Clientes</a> <span class="n">· 11</span></h6>
+      <h6 class="rc-modulo"><a href="#permisos-clientes">Clientes</a> <span class="n">· 13</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-customers-view">Ver as fichas de clientes</a><span class="rc-desc">Abre a pesquisa de clientes e a ficha de cada um.</span></li>
         <li class="rc-perm"><a href="#perm-customers-create">Registar clientes</a><span class="rc-desc">Permite usar o botão para criar novos clientes.</span></li>
@@ -4153,7 +4189,9 @@ footer{
         <li class="rc-perm"><a href="#perm-customers-erase">Apagar os dados de clientes que o peçam</a><span class="rc-desc">Direito ao apagamento: apaga os dados pessoais da pessoa e anonimiza a sua ficha.</span></li>
         <li class="rc-perm"><a href="#perm-customers-history-download">Descarregar o historial de uma pessoa</a><span class="rc-desc">Permite descarregar em PDF o historial da pessoa para lho entregar.</span></li>
         <li class="rc-perm"><a href="#perm-club-credits-view">Ver os pontos dos clientes</a><span class="rc-desc">Mostra o saldo de pontos de cada ficha e o seu historial.</span></li>
+        <li class="rc-perm"><a href="#perm-club-membership-manage">Inscrever e remover sócios do clube</a><span class="rc-desc">Torna um cliente sócio do clube a partir da sua ficha, ou remove-o.</span></li>
         <li class="rc-perm"><a href="#perm-reports-customers">Relatório de clientes</a><span class="rc-desc">Abre o relatório de clientes.</span></li>
+        <li class="rc-perm"><a href="#perm-reports-club-adjustments">Relatório de ajustes de pontos</a><span class="rc-desc">Abre a lista dos ajustes de pontos feitos manualmente.</span></li>
       </ul>
     </div>
   </article>
@@ -4451,8 +4489,10 @@ footer{
     <tr><td><a href="#perm-customers-history-download">Descarregar o historial de uma pessoa</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Clientes</a></td></tr>
     <tr><td><a href="#perm-customers-export">Exportar a lista de clientes</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensível</em></td></tr>
     <tr><td><a href="#perm-club-credits-view">Ver os pontos dos clientes</a></td><td class="marca">✓</td><td class="marca">✓</td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Clientes</a></td></tr>
+    <tr><td><a href="#perm-club-membership-manage">Inscrever e remover sócios do clube</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Clientes</a></td></tr>
     <tr><td><a href="#perm-club-credits-adjust">Ajustar pontos manualmente</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensível</em></td></tr>
     <tr><td><a href="#perm-reports-customers">Relatório de clientes</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Clientes</a></td></tr>
+    <tr><td><a href="#perm-reports-club-adjustments">Relatório de ajustes de pontos</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Clientes</a></td></tr>
     <tr><td><a href="#perm-centre-import">Importar de outro programa</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensível</em></td></tr>
     <tr><th colspan="8"><a href="#permisos-historia-clinica-y-consentimientos">Processo clínico e consentimentos</a></th></tr>
     <tr><td><a href="#perm-clinic-view">Ver o processo clínico</a></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-historia-clinica">Histórico clínico</a></td></tr>

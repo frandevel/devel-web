@@ -1709,10 +1709,26 @@ footer{
     Neither paying with a voucher nor paying with points gives points, for the obvious reason: with the first the money came in the day the voucher was bought, and with the second no money comes in.
   </p>
 
+  <h4>Making members and removing them</h4>
+
+  <p>
+    The <em>Club points</em> card only shows on a member's record. For someone who is not one yet, the record shows a small card with the <strong>Make club member</strong>button; once confirmed, the points card appears at once, with a zero balance. If the customer was a member before and left,
+    <strong>they get back their balance and history exactly as they left them</strong>. Turnera sends them no message: neither when they join nor when they leave.
+  </p>
+
+  <p>
+    To stop being a member, the card has <strong>Remove from the club</strong>, which asks for confirmation. If the customer has points left, the confirmation warns about it: <strong>nothing is deleted</strong>: the balance and history are kept, but they cannot use them while they are not a member. Joining and leaving are recorded in the customer's history, with who did it and when.
+  </p>
+
+  <p>
+    Both buttons only exist if the centre has the club switched on in <em>Administration → Preferences</em>; otherwise neither the button nor the card shows. They can be used by anyone with the permission
+    <a href="#perm-club-membership-manage">Add and remove club members</a>: Reception, Management and the Customers module role. It is a different permission from <em>Adjust points by hand</em>: making or removing a member gives away no points, so there is no need to be an administrator.
+  </p>
+
   <h4>Where the balance comes from</h4>
 
   <p>
-    A member's record carries their balance and, underneath, <strong>the history of movements</strong>: every line says what happened, how many points changed and what they were left with. A purchase, a redemption, a cancelled sale, an adjustment by hand or two records merged.
+    A member's record carries their balance and, underneath, <strong>the history of movements</strong>: every line says what happened, how many points changed and what they were left with. A purchase, a redemption, a cancelled sale, an adjustment by hand, two records merged, or joining and leaving the club (these without any points involved).
   </p>
 
   <div class="ojo">
@@ -1733,6 +1749,21 @@ footer{
 
   <p>
     The balance cannot go below zero: if you try to take away more than they have, Turnera says so and does nothing.
+  </p>
+
+  <h4>Points adjustments report</h4>
+
+  <p>
+    Every adjustment by hand also goes into a report, in <em>Reports</em>, next to the customer reports:
+    <strong>when</strong>, <strong>who</strong> did it (their name, not just their username),
+    <strong>which customer</strong> (with a link to their record), <strong>how many points</strong> were given or taken,
+    <strong>what they were left with</strong> and <strong>the reason</strong>. It can be filtered by dates, by who did it and by customer, and downloaded to Excel like the other reports. It is what you check to make sure nobody gives away points without a reason.
+  </p>
+
+  <p>
+    Seeing it needs the permission <a href="#perm-reports-club-adjustments">Points adjustments report</a>
+    (Management and the Customers module role), and downloading it also needs
+    <a href="#perm-reports-export">Download reports as files</a>. It only counts the adjustments by hand of the active location: purchases, redemptions, joining and leaving do not show.
   </p>
 
   <h3 id="avisos">Alerts</h3>
@@ -3135,14 +3166,14 @@ footer{
   <div class="tabla-envoltorio">
   <table>
     <tbody><tr><th>Role</th><th>What it is for</th><th>Built-in permissions</th></tr>
-    <tr><td><strong><a href="#rol-recepcion">Reception</a></strong></td><td>Books appointments, serves the front desk and takes payments.</td><td>33</td></tr>
+    <tr><td><strong><a href="#rol-recepcion">Reception</a></strong></td><td>Books appointments, serves the front desk and takes payments.</td><td>34</td></tr>
     <tr><td><strong><a href="#rol-profesional">Professional</a></strong></td><td>Their own agenda, their clients and the clinical record.</td><td>18</td></tr>
-    <tr><td><strong><a href="#rol-direccion">Management</a></strong></td><td>Runs the centre: catalogue, staff, reports and settings. Also looks after the users: changing their name or delegation, unlocking them and resetting their password.</td><td>98</td></tr>
+    <tr><td><strong><a href="#rol-direccion">Management</a></strong></td><td>Runs the centre: catalogue, staff, reports and settings. Also looks after the users: changing their name or delegation, unlocking them and resetting their password.</td><td>100</td></tr>
     <tr><td><strong><a href="#rol-rrhh">HR</a></strong></td><td>Work calendars, practitioners and agenda.</td><td>19</td></tr>
     <tr><td><strong><a href="#rol-mantenimiento">Maintenance</a></strong></td><td>Handles maintenance orders, their zones and their equipment.</td><td>7</td></tr>
     <tr><td><strong><a href="#rol-activaciones">Activations</a></strong></td><td>Handles the activation points and their requests.</td><td>2</td></tr>
     <tr><td><strong><a href="#rol-firmas">Signatures</a></strong></td><td>Only the signing screen: collects on the tablet the signatures the front desk requests.</td><td>1</td></tr>
-    <tr><td><strong><a href="#rol-clientes">Customers</a></strong></td><td>Module role: the client records, their alerts, their points and the clients report.</td><td>11</td></tr>
+    <tr><td><strong><a href="#rol-clientes">Customers</a></strong></td><td>Module role: the client records, their alerts, their points and the clients report.</td><td>13</td></tr>
     <tr><td><strong><a href="#rol-catalogo">Catalogue</a></strong></td><td>Module role: services, packages, products, suppliers and stock, with their reports.</td><td>15</td></tr>
     <tr><td><strong><a href="#rol-agenda">Agenda</a></strong></td><td>Module role: appointments, waiting list, booths, devices and the appointments report.</td><td>14</td></tr>
     <tr><td><strong><a href="#rol-historia-clinica">Clinical record</a></strong></td><td>Module role: following up cases (seeing, writing and printing the clinical record).</td><td>3</td></tr>
@@ -3324,8 +3355,10 @@ footer{
 <tr id="perm-customers-history-amounts"><td><strong>View amounts and tickets in the history</strong></td><td>In a person’s history it shows what was charged on each visit and the button to get its ticket. Without it, the history shows what was done and when, but not what it cost.</td><td><a href="#rol-recepcion">Reception</a>, <a href="#rol-profesional">Professional</a>, <a href="#rol-direccion">Management</a>, <a href="#rol-clientes">Customers</a></td></tr>
     <tr id="perm-customers-export"><td><strong>Export the customer list</strong></td><td>Exports the complete list of clients to a file: it amounts to taking the centre’s database away.</td><td><strong><a href="#roles-sensibles">Delicate</a>:</strong> only the System administrator</td></tr>
     <tr id="perm-club-credits-view"><td><strong>See clients’ points</strong></td><td>Shows the points balance of each record and its history. It does not allow changing them.</td><td><a href="#rol-recepcion">Reception</a>, <a href="#rol-profesional">Professional</a>, <a href="#rol-direccion">Management</a>, <a href="#rol-clientes">Customers</a></td></tr>
+    <tr id="perm-club-membership-manage"><td><strong>Add and remove club members</strong></td><td>Makes a customer a club member from their record, or removes them. Removing does not delete their balance or history. It does not allow giving or taking points: that is «Adjust points by hand».</td><td><a href="#rol-recepcion">Reception</a>, <a href="#rol-direccion">Management</a>, <a href="#rol-clientes">Customers</a></td></tr>
     <tr id="perm-club-credits-adjust"><td><strong>Adjust points by hand</strong></td><td>Adds or subtracts points manually, without them coming from a purchase.</td><td><strong><a href="#roles-sensibles">Delicate</a>:</strong> only the System administrator</td></tr>
     <tr id="perm-reports-customers"><td><strong>Customers report</strong></td><td>Opens the clients report. Taking it out to a file also needs “Export the clients list”.</td><td><a href="#rol-direccion">Management</a>, <a href="#rol-clientes">Customers</a></td></tr>
+    <tr id="perm-reports-club-adjustments"><td><strong>Points adjustments report</strong></td><td>Opens the list of points adjusted by hand: who, when, for whom and why. Downloading it to a file also needs «Download reports as files».</td><td><a href="#rol-direccion">Management</a>, <a href="#rol-clientes">Customers</a></td></tr>
     <tr id="perm-centre-import"><td><strong>Import from another program</strong></td><td>Brings in at once the clients, services, vouchers and appointments that another program exports, and allows undoing it.</td><td><strong><a href="#roles-sensibles">Delicate</a>:</strong> only the System administrator</td></tr>
     <tr id="permisos-historia-clinica-y-consentimientos"><th colspan="3">Clinical record and consent forms</th></tr>
     <tr id="perm-clinic-view"><td><strong>View the clinical record</strong></td><td>Opens a person’s clinical record. View only: writing in it needs “Write in the clinical record”.</td><td><a href="#rol-profesional">Professional</a>, <a href="#rol-historia-clinica">Clinical record</a></td></tr>
@@ -3452,15 +3485,15 @@ footer{
 
   <nav class="rol-selector" aria-label="Go to a role">
     <p class="rol-selector__titulo">General roles</p>
-    <div class="chips"><a class="chip r-recepcion" href="#rol-recepcion">Reception <small>33</small></a>
+    <div class="chips"><a class="chip r-recepcion" href="#rol-recepcion">Reception <small>34</small></a>
       <a class="chip r-profesional" href="#rol-profesional">Professional <small>18</small></a>
-      <a class="chip r-direccion" href="#rol-direccion">Management <small>98</small></a>
+      <a class="chip r-direccion" href="#rol-direccion">Management <small>100</small></a>
       <a class="chip r-rrhh" href="#rol-rrhh">HR <small>19</small></a>
       <a class="chip r-mantenimiento" href="#rol-mantenimiento">Maintenance <small>7</small></a>
       <a class="chip r-activaciones" href="#rol-activaciones">Activations <small>2</small></a>
       <a class="chip r-activaciones" href="#rol-firmas">Signatures <small>1</small></a></div>
     <p class="rol-selector__titulo">Module roles (everything not delicate in a module)</p>
-    <div class="chips"><a class="chip r-clientes" href="#rol-clientes">Customers <small>11</small></a>
+    <div class="chips"><a class="chip r-clientes" href="#rol-clientes">Customers <small>13</small></a>
       <a class="chip r-catalogo" href="#rol-catalogo">Catalogue <small>15</small></a>
       <a class="chip r-agenda" href="#rol-agenda">Agenda <small>14</small></a>
       <a class="chip r-historia-clinica" href="#rol-historia-clinica">Clinical record <small>8</small></a>
@@ -3476,7 +3509,7 @@ footer{
 
   <article class="rol-card r-recepcion familia-general" id="rol-recepcion">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Reception</h5><span class="rc-cuenta">33 permissions</span><span class="rc-familia">General role</span></div>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Reception</h5><span class="rc-cuenta">34 permissions</span><span class="rc-familia">General role</span></div>
       <p class="rc-para">For whoever works the front desk: books appointments, looks after the client and takes payments.</p>
     </header>
     <div class="rc-cuerpo">
@@ -3488,7 +3521,7 @@ footer{
         <li class="rc-perm"><a href="#perm-appointments-print">Printing the agenda</a><span class="rc-desc">Allows using the button that prints the day sheet.</span></li>
         <li class="rc-perm"><a href="#perm-waiting-list-manage">Waiting list</a><span class="rc-desc">Allows adding clients to the waiting list for a busy time and reviewing that list.</span></li>
       </ul>
-      <h6 class="rc-modulo"><a href="#permisos-clientes">Customers</a> <span class="n">· 6</span></h6>
+      <h6 class="rc-modulo"><a href="#permisos-clientes">Customers</a> <span class="n">· 7</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-customers-view">See customer records</a><span class="rc-desc">Opens the customer search and each customer’s record.</span></li>
         <li class="rc-perm"><a href="#perm-customers-create">Register customers</a><span class="rc-desc">Allows using the button to create new clients.</span></li>
@@ -3496,6 +3529,7 @@ footer{
         <li class="rc-perm"><a href="#perm-customers-contact-details">See phones and emails</a><span class="rc-desc">Shows the phone, email and address of clients.</span></li>
         <li class="rc-perm"><a href="#perm-customers-alerts">Write and remove alerts</a><span class="rc-desc">Allows writing and removing the alerts that pop up when booking and when charging.</span></li>
         <li class="rc-perm"><a href="#perm-club-credits-view">See clients’ points</a><span class="rc-desc">Shows the points balance of each record and its history.</span></li>
+        <li class="rc-perm"><a href="#perm-club-membership-manage">Add and remove club members</a><span class="rc-desc">Makes a customer a club member from their record, or removes them.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Clinical record and consent forms</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -3587,7 +3621,7 @@ footer{
 
   <article class="rol-card r-direccion familia-general" id="rol-direccion">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Management</h5><span class="rc-cuenta">98 permissions</span><span class="rc-familia">General role</span></div>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Management</h5><span class="rc-cuenta">100 permissions</span><span class="rc-familia">General role</span></div>
       <p class="rc-para">For whoever runs the centre: catalogue, staff, reports and settings.</p>
     </header>
     <div class="rc-cuerpo">
@@ -3604,7 +3638,7 @@ footer{
         <li class="rc-perm"><a href="#perm-centre-resources">Rooms, courts and studios</a><span class="rc-desc">Allows managing the booths, courts and rooms, and how many of them show in the agenda.</span></li>
         <li class="rc-perm"><a href="#perm-centre-equipment">Register devices</a><span class="rc-desc">Allows adding equipment and deciding which services use it.</span></li>
       </ul>
-      <h6 class="rc-modulo"><a href="#permisos-clientes">Customers</a> <span class="n">· 10</span></h6>
+      <h6 class="rc-modulo"><a href="#permisos-clientes">Customers</a> <span class="n">· 12</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-customers-view">See customer records</a><span class="rc-desc">Opens the customer search and each customer’s record.</span></li>
         <li class="rc-perm"><a href="#perm-customers-create">Register customers</a><span class="rc-desc">Allows using the button to create new clients.</span></li>
@@ -3615,7 +3649,9 @@ footer{
         <li class="rc-perm"><a href="#perm-customers-merge">Merge duplicate records</a><span class="rc-desc">Merges two duplicate records into one.</span></li>
         <li class="rc-perm"><a href="#perm-customers-erase">Erase the data of clients who request it</a><span class="rc-desc">Right to erasure: deletes the person’s personal data and anonymises the record.</span></li>
         <li class="rc-perm"><a href="#perm-club-credits-view">See clients’ points</a><span class="rc-desc">Shows the points balance of each record and its history.</span></li>
+        <li class="rc-perm"><a href="#perm-club-membership-manage">Add and remove club members</a><span class="rc-desc">Makes a customer a club member from their record, or removes them.</span></li>
         <li class="rc-perm"><a href="#perm-reports-customers">Customers report</a><span class="rc-desc">Opens the clients report.</span></li>
+        <li class="rc-perm"><a href="#perm-reports-club-adjustments">Points adjustments report</a><span class="rc-desc">Opens the list of points adjusted by hand.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Clinical record and consent forms</a> <span class="n">· 4</span></h6>
       <ul class="rc-lista">
@@ -3825,11 +3861,11 @@ footer{
 
   <article class="rol-card r-clientes familia-modulo" id="rol-clientes">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Customers</h5><span class="rc-cuenta">11 permissions</span><span class="rc-familia">Module role</span></div>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Customers</h5><span class="rc-cuenta">13 permissions</span><span class="rc-familia">Module role</span></div>
       <p class="rc-para">Module role, for whoever has to be able to do everything on the client records. It carries all the non-delicate permissions of its module and only those.</p>
     </header>
     <div class="rc-cuerpo">
-      <h6 class="rc-modulo"><a href="#permisos-clientes">Customers</a> <span class="n">· 11</span></h6>
+      <h6 class="rc-modulo"><a href="#permisos-clientes">Customers</a> <span class="n">· 13</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-customers-view">See customer records</a><span class="rc-desc">Opens the customer search and each customer’s record.</span></li>
         <li class="rc-perm"><a href="#perm-customers-create">Register customers</a><span class="rc-desc">Allows using the button to create new clients.</span></li>
@@ -3841,7 +3877,9 @@ footer{
         <li class="rc-perm"><a href="#perm-customers-erase">Erase the data of clients who request it</a><span class="rc-desc">Right to erasure: deletes the person’s personal data and anonymises the record.</span></li>
         <li class="rc-perm"><a href="#perm-customers-history-download">Download a person’s history</a><span class="rc-desc">Allows downloading the person’s history as a PDF to hand over.</span></li>
         <li class="rc-perm"><a href="#perm-club-credits-view">See clients’ points</a><span class="rc-desc">Shows the points balance of each record and its history.</span></li>
+        <li class="rc-perm"><a href="#perm-club-membership-manage">Add and remove club members</a><span class="rc-desc">Makes a customer a club member from their record, or removes them.</span></li>
         <li class="rc-perm"><a href="#perm-reports-customers">Customers report</a><span class="rc-desc">Opens the clients report.</span></li>
+        <li class="rc-perm"><a href="#perm-reports-club-adjustments">Points adjustments report</a><span class="rc-desc">Opens the list of points adjusted by hand.</span></li>
       </ul>
     </div>
   </article>
@@ -4139,8 +4177,10 @@ footer{
     <tr><td><a href="#perm-customers-history-download">Download a person’s history</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Customers</a></td></tr>
     <tr><td><a href="#perm-customers-export">Export the customer list</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>delicate</em></td></tr>
     <tr><td><a href="#perm-club-credits-view">See clients’ points</a></td><td class="marca">✓</td><td class="marca">✓</td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Customers</a></td></tr>
+    <tr><td><a href="#perm-club-membership-manage">Add and remove club members</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Customers</a></td></tr>
     <tr><td><a href="#perm-club-credits-adjust">Adjust points by hand</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>delicate</em></td></tr>
     <tr><td><a href="#perm-reports-customers">Customers report</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Customers</a></td></tr>
+    <tr><td><a href="#perm-reports-club-adjustments">Points adjustments report</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Customers</a></td></tr>
     <tr><td><a href="#perm-centre-import">Import from another program</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>delicate</em></td></tr>
     <tr><th colspan="8"><a href="#permisos-historia-clinica-y-consentimientos">Clinical record and consent forms</a></th></tr>
     <tr><td><a href="#perm-clinic-view">View the clinical record</a></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-historia-clinica">Clinical record</a></td></tr>

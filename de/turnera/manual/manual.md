@@ -1,4 +1,4 @@
-<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-12-08 -->
+<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-12-09 -->
 
 # Turnera-Handbuch
 
@@ -482,9 +482,17 @@ Schaltet der Betrieb das unter *Verwaltung → Einstellungen*ein, gibt jeder Ein
 
 Weder die Zahlung mit einem Block noch die Zahlung mit Punkten gibt Punkte, aus dem naheliegenden Grund: beim ersten kam das Geld am Tag des Blockkaufs herein, beim zweiten kommt gar kein Geld herein.
 
+#### Mitglieder aufnehmen und austragen
+
+Die Karte *Clubpunkte* erscheint nur in der Kundenakte eines Mitglieds. Für jemanden, der es noch nicht ist, zeigt die Akte eine kleine Karte mit der Schaltfläche **Zum Clubmitglied machen**; nach der Bestätigung erscheint die Punktekarte sofort, mit Kontostand null. War der Kunde schon einmal Mitglied und wurde ausgetragen, **erhält er Kontostand und Verlauf genau so zurück, wie er sie verlassen hat**. Turnera schickt ihm keine Nachricht: weder bei der Aufnahme noch beim Austragen.
+
+Um die Mitgliedschaft zu beenden, hat die Karte **Aus dem Club austragen**, das eine Bestätigung verlangt. Hat der Kunde noch Punkte, weist die Bestätigung darauf hin: **nichts wird gelöscht**: Kontostand und Verlauf bleiben erhalten, können aber ohne Mitgliedschaft nicht genutzt werden. Aufnahme und Austragung stehen im Verlauf des Kunden, mit wer und wann.
+
+Beide Schaltflächen gibt es nur, wenn das Zentrum den Club eingeschaltet hat, unter *Verwaltung → Einstellungen*; sonst erscheinen weder Schaltfläche noch Karte. Nutzen kann sie, wer die Berechtigung hat Clubmitglieder aufnehmen und entfernen: Empfang, Leitung und die Modulrolle Kunden. Es ist eine andere Berechtigung als *Punkte von Hand anpassen*: Mitglieder aufnehmen oder austragen verschenkt keine Punkte, deshalb muss man dafür kein Administrator sein.
+
 #### Woher der Saldo kommt
 
-Die Karte eines Mitglieds zeigt seinen Saldo und darunter **den Verlauf der Bewegungen**: jede Zeile sagt, was passiert ist, wie viele Punkte sich geändert haben und womit er dastand. Ein Kauf, eine Einlösung, die Stornierung eines Verkaufs, eine Korrektur von Hand oder das Zusammenführen zweier Karten.
+Die Karte eines Mitglieds zeigt seinen Saldo und darunter **den Verlauf der Bewegungen**: jede Zeile sagt, was passiert ist, wie viele Punkte sich geändert haben und womit er dastand. Ein Kauf, eine Einlösung, die Stornierung eines Verkaufs, eine Korrektur von Hand, das Zusammenführen zweier Karten oder Aufnahme und Austragung im Club (diese ohne Punkte).
 
 **Das ist es, was man zeigt, wenn ein Kunde seinen Saldo bestreitet.** Früher war der Saldo eine lose Zahl, die ohne Spur stieg und fiel; solange nur die Kasse sie anfasste, ging das, aber sobald die Leitung Punkte verschenken kann, muss sich jeder einzelne erklären lassen.
 
@@ -497,6 +505,12 @@ An der Kasse sind Punkte eine weitere Zahlungsart, mit dem Namen des Betriebs da
 Mit *Punkte anpassen* werden sie gegeben oder abgezogen, positiv oder negativ, und **der Grund ist Pflicht**: er wird wörtlich gespeichert und im Verlauf angezeigt. Erforderlich ist die Berechtigung **Administrator**, denn Punkte zu verschenken heißt Geld zu verschenken und ist keine Aufgabe des Empfangs.
 
 Der Saldo kann nicht unter null fallen: beim Versuch, mehr abzuziehen als vorhanden ist, sagt Turnera das und tut nichts.
+
+#### Bericht über Punktekorrekturen
+
+Jede Korrektur von Hand landet außerdem in einem Bericht, unter *Berichte*, neben den Kundenberichten: **wann**, **wer** sie gemacht hat (mit Namen, nicht nur Benutzer), **bei welchem Kunden** (mit Link zur Akte), **wie viele Punkte** gutgeschrieben oder abgezogen wurden, **womit er dastand** und **der Grund**. Er lässt sich nach Datum, nach Person und nach Kunde filtern und wie die anderen Berichte nach Excel herunterladen. Damit prüft man, dass niemand ohne Grund Punkte verschenkt.
+
+Zum Ansehen braucht man die Berechtigung Bericht über Punktekorrekturen (Leitung und die Modulrolle Kunden), zum Herunterladen zusätzlich Berichte als Datei herunterladen. Er zählt nur die Korrekturen von Hand der aktiven Filiale: Käufe, Einlösungen, Aufnahmen und Austragungen erscheinen nicht.
 
 ### Hinweise
 
@@ -1294,14 +1308,14 @@ Jedes neue Zentrum bringt diese Rollen fertig mit. Sie lassen sich wie alle ande
 
 | Rolle | Wofür sie gut ist | Berechtigungen ab Werk |
 | --- | --- | --- |
-| **Empfang** | Vergibt Termine, betreut den Empfang und kassiert. | 33 |
+| **Empfang** | Vergibt Termine, betreut den Empfang und kassiert. | 34 |
 | **Fachkraft** | Der eigene Terminkalender, die eigenen Kunden und die Patientenakte. | 18 |
-| **Leitung** | Führt das Zentrum: Katalog, Personal, Berichte und Einstellungen. Kümmert sich auch um die Benutzer: Namen oder Filiale ändern, sie entsperren und ihr Passwort zurücksetzen. | 98 |
+| **Leitung** | Führt das Zentrum: Katalog, Personal, Berichte und Einstellungen. Kümmert sich auch um die Benutzer: Namen oder Filiale ändern, sie entsperren und ihr Passwort zurücksetzen. | 100 |
 | **RRHH** | Arbeitskalender, Behandler und Terminkalender. | 19 |
 | **Wartung** | Betreut die Wartungsaufträge, ihre Bereiche und ihre Anlagen. | 7 |
 | **Aktivierungen** | Betreut die Aktivierungspunkte und ihre Anfragen. | 2 |
 | **Unterschriften** | Nur der Unterschriftenbildschirm: sammelt auf dem Tablet die Unterschriften, die der Empfang anfordert. | 1 |
-| **Kunden** | Modulrolle: die Karteikarten, ihre Hinweise, ihre Punkte und der Kundenbericht. | 11 |
+| **Kunden** | Modulrolle: die Karteikarten, ihre Hinweise, ihre Punkte und der Kundenbericht. | 13 |
 | **Katalog** | Modulrolle: Leistungen, Pakete, Produkte, Lieferanten und Bestand samt Berichten. | 15 |
 | **Terminkalender** | Modulrolle: Termine, Warteliste, Kabinen, Geräte und der Terminbericht. | 14 |
 | **Patientenakte** | Modulrolle: die Fallbetreuung (Krankenakte ansehen, schreiben und drucken). | 3 |
@@ -1425,8 +1439,10 @@ Zu einem Modul: Terminkalender · Kunden · Patientenakte und Einwilligungserkl�
 | **Beträge und Belege im Verlauf sehen** | Zeigt im Verlauf einer Person, was bei jedem Besuch abgerechnet wurde, und die Schaltfläche für den Beleg. Ohne diese Berechtigung zeigt der Verlauf, was getan wurde und wann, aber nicht, was es gekostet hat. | Empfang, Fachkraft, Leitung, Kunden |
 | **Kundenliste exportieren** | Exportiert die vollständige Liste der Kunden in eine Datei – das kommt dem Mitnehmen der Datenbank des Zentrums gleich. | **Sensibel:** nur der Systemadministrator |
 | **Punkte der Kunden ansehen** | Zeigt den Punktestand jeder Karteikarte und seinen Verlauf. Ändern lässt sich damit nichts. | Empfang, Fachkraft, Leitung, Kunden |
+| **Clubmitglieder aufnehmen und entfernen** | Nimmt einen Kunden in den Club auf oder entfernt ihn aus dem Club, direkt in seiner Kundenakte. Das Entfernen löscht weder Kontostand noch Verlauf. Punkte schenken oder abziehen ist damit nicht möglich: das ist «Punkte von Hand anpassen». | Empfang, Leitung, Kunden |
 | **Punkte von Hand anpassen** | Addiert oder subtrahiert Punkte von Hand, ohne dass sie aus einem Kauf stammen. | **Sensibel:** nur der Systemadministrator |
 | **Kundenbericht** | Öffnet den Bericht über Kunden. Ihn als Datei auszugeben erfordert zusätzlich „Liste der Kunden exportieren“. | Leitung, Kunden |
+| **Bericht über Punktekorrekturen** | Öffnet die Liste der von Hand angepassten Punkte: wer, wann, für wen und warum. Der Dateidownload braucht zusätzlich «Berichte als Datei herunterladen». | Leitung, Kunden |
 | **Aus einem anderen Programm importieren** | Übernimmt auf einen Schlag die Kunden, Leistungen, Mehrfachkarten und Termine, die ein anderes Programm exportiert, und lässt sich rückgängig machen. | **Sensibel:** nur der Systemadministrator |
 | Patientenakte und Einwilligungserklärungen |  |  |
 | **Patientenakte ansehen** | Öffnet die Patientenakte einer Person. Nur zum Ansehen: Zum Schreiben braucht es „In die Patientenakte schreiben“. | Fachkraft, Patientenakte |
@@ -1548,7 +1564,7 @@ Dieselbe Information wie in der Tabelle oben, aber umgekehrt: Jede Rolle ab Werk
 
 ##### Empfang
 
-33 Berechtigungen
+34 Berechtigungen
 
 Allgemeine Rolle
 
@@ -1562,7 +1578,7 @@ Für alle am Empfang: vergibt Termine, betreut den Kunden und kassiert.
 - Den Terminkalender ausdruckenErlaubt die Schaltfläche zum Drucken des Tagesblatts.
 - WartelisteErlaubt, Kunden auf die Warteliste für eine belegte Uhrzeit zu setzen und diese Liste einzusehen.
 
-###### Kunden · 6
+###### Kunden · 7
 
 - Kundenakten ansehenÖffnet die Kundensuche und die Akte jedes Kunden.
 - Kunden anlegenErlaubt die Schaltfläche zum Anlegen neuer Kunden.
@@ -1570,6 +1586,7 @@ Für alle am Empfang: vergibt Termine, betreut den Kunden und kassiert.
 - Telefonnummern und E-Mails sehenZeigt Telefon, E-Mail und Adresse der Kunden.
 - Hinweise schreiben und entfernenErlaubt, die Hinweise zu schreiben und zu entfernen, die beim Buchen und beim Kassieren erscheinen.
 - Punkte der Kunden ansehenZeigt den Punktestand jeder Karteikarte und seinen Verlauf.
+- Clubmitglieder aufnehmen und entfernenNimmt einen Kunden in den Club auf oder entfernt ihn, direkt in seiner Kundenakte.
 
 ###### Patientenakte und Einwilligungserklärungen · 2
 
@@ -1657,7 +1674,7 @@ Für alle, die die Leistung erbringen: sehen ihren Terminkalender und ihre Kunde
 
 ##### Leitung
 
-98 Berechtigungen
+100 Berechtigungen
 
 Allgemeine Rolle
 
@@ -1676,7 +1693,7 @@ Für alle, die das Zentrum leiten: Katalog, Personal, Berichte und Einstellungen
 - Kabinen, Plätze und RäumeErlaubt, die Kabinen, Plätze und Räume zu verwalten und festzulegen, wie viele davon im Terminkalender erscheinen.
 - Geräte anlegenErlaubt, Geräte anzulegen und festzulegen, welche Leistungen sie nutzen.
 
-###### Kunden · 10
+###### Kunden · 12
 
 - Kundenakten ansehenÖffnet die Kundensuche und die Akte jedes Kunden.
 - Kunden anlegenErlaubt die Schaltfläche zum Anlegen neuer Kunden.
@@ -1687,7 +1704,9 @@ Für alle, die das Zentrum leiten: Katalog, Personal, Berichte und Einstellungen
 - Doppelte Akten zusammenführenFührt zwei doppelte Akten zu einer zusammen.
 - Daten der Kunden auf Verlangen löschenRecht auf Löschung: löscht die personenbezogenen Daten und anonymisiert die Karteikarte.
 - Punkte der Kunden ansehenZeigt den Punktestand jeder Karteikarte und seinen Verlauf.
+- Clubmitglieder aufnehmen und entfernenNimmt einen Kunden in den Club auf oder entfernt ihn, direkt in seiner Kundenakte.
 - KundenberichtÖffnet den Bericht über Kunden.
+- Bericht über PunktekorrekturenÖffnet die Liste der von Hand angepassten Punkte.
 
 ###### Patientenakte und Einwilligungserklärungen · 4
 
@@ -1890,13 +1909,13 @@ Für den Benutzer des Tablets am Empfang: wartet auf dem Unterschriftenbildschir
 
 ##### Kunden
 
-11 Berechtigungen
+13 Berechtigungen
 
 Modulrolle
 
 Modulrolle für alle, die alles rund um die Karteikarten der Kunden tun können müssen. Sie bringt alle nicht sensiblen Berechtigungen ihres Moduls mit, und nur diese.
 
-###### Kunden · 11
+###### Kunden · 13
 
 - Kundenakten ansehenÖffnet die Kundensuche und die Akte jedes Kunden.
 - Kunden anlegenErlaubt die Schaltfläche zum Anlegen neuer Kunden.
@@ -1908,7 +1927,9 @@ Modulrolle für alle, die alles rund um die Karteikarten der Kunden tun können 
 - Daten der Kunden auf Verlangen löschenRecht auf Löschung: löscht die personenbezogenen Daten und anonymisiert die Karteikarte.
 - Verlauf einer Person herunterladenErlaubt, den Verlauf als PDF herunterzuladen, um ihn auszuhändigen.
 - Punkte der Kunden ansehenZeigt den Punktestand jeder Karteikarte und seinen Verlauf.
+- Clubmitglieder aufnehmen und entfernenNimmt einen Kunden in den Club auf oder entfernt ihn, direkt in seiner Kundenakte.
 - KundenberichtÖffnet den Bericht über Kunden.
+- Bericht über PunktekorrekturenÖffnet die Liste der von Hand angepassten Punkte.
 
 ##### Katalog
 
@@ -2189,8 +2210,10 @@ Alle Berechtigungen in einer Tabelle. Ein Haken (✓) bedeutet, dass die Rolle d
 | Verlauf einer Person herunterladen |  |  |  |  |  |  | Kunden |
 | Kundenliste exportieren |  |  |  |  |  |  | *sensibel* |
 | Punkte der Kunden ansehen | ✓ | ✓ | ✓ |  |  |  | Kunden |
+| Clubmitglieder aufnehmen und entfernen | ✓ |  | ✓ |  |  |  | Kunden |
 | Punkte von Hand anpassen |  |  |  |  |  |  | *sensibel* |
 | Kundenbericht |  |  | ✓ |  |  |  | Kunden |
+| Bericht über Punktekorrekturen |  |  | ✓ |  |  |  | Kunden |
 | Aus einem anderen Programm importieren |  |  |  |  |  |  | *sensibel* |
 | Patientenakte und Einwilligungserklärungen |  |  |  |  |  |  |  |
 | Patientenakte ansehen |  | ✓ |  |  |  |  | Patientenakte |

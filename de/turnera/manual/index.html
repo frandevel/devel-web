@@ -1710,10 +1710,26 @@ footer{
     Weder die Zahlung mit einem Block noch die Zahlung mit Punkten gibt Punkte, aus dem naheliegenden Grund: beim ersten kam das Geld am Tag des Blockkaufs herein, beim zweiten kommt gar kein Geld herein.
   </p>
 
+  <h4>Mitglieder aufnehmen und austragen</h4>
+
+  <p>
+    Die Karte <em>Clubpunkte</em> erscheint nur in der Kundenakte eines Mitglieds. Für jemanden, der es noch nicht ist, zeigt die Akte eine kleine Karte mit der Schaltfläche <strong>Zum Clubmitglied machen</strong>; nach der Bestätigung erscheint die Punktekarte sofort, mit Kontostand null. War der Kunde schon einmal Mitglied und wurde ausgetragen,
+    <strong>erhält er Kontostand und Verlauf genau so zurück, wie er sie verlassen hat</strong>. Turnera schickt ihm keine Nachricht: weder bei der Aufnahme noch beim Austragen.
+  </p>
+
+  <p>
+    Um die Mitgliedschaft zu beenden, hat die Karte <strong>Aus dem Club austragen</strong>, das eine Bestätigung verlangt. Hat der Kunde noch Punkte, weist die Bestätigung darauf hin: <strong>nichts wird gelöscht</strong>: Kontostand und Verlauf bleiben erhalten, können aber ohne Mitgliedschaft nicht genutzt werden. Aufnahme und Austragung stehen im Verlauf des Kunden, mit wer und wann.
+  </p>
+
+  <p>
+    Beide Schaltflächen gibt es nur, wenn das Zentrum den Club eingeschaltet hat, unter <em>Verwaltung → Einstellungen</em>; sonst erscheinen weder Schaltfläche noch Karte. Nutzen kann sie, wer die Berechtigung hat
+    <a href="#perm-club-membership-manage">Clubmitglieder aufnehmen und entfernen</a>: Empfang, Leitung und die Modulrolle Kunden. Es ist eine andere Berechtigung als <em>Punkte von Hand anpassen</em>: Mitglieder aufnehmen oder austragen verschenkt keine Punkte, deshalb muss man dafür kein Administrator sein.
+  </p>
+
   <h4>Woher der Saldo kommt</h4>
 
   <p>
-    Die Karte eines Mitglieds zeigt seinen Saldo und darunter <strong>den Verlauf der Bewegungen</strong>: jede Zeile sagt, was passiert ist, wie viele Punkte sich geändert haben und womit er dastand. Ein Kauf, eine Einlösung, die Stornierung eines Verkaufs, eine Korrektur von Hand oder das Zusammenführen zweier Karten.
+    Die Karte eines Mitglieds zeigt seinen Saldo und darunter <strong>den Verlauf der Bewegungen</strong>: jede Zeile sagt, was passiert ist, wie viele Punkte sich geändert haben und womit er dastand. Ein Kauf, eine Einlösung, die Stornierung eines Verkaufs, eine Korrektur von Hand, das Zusammenführen zweier Karten oder Aufnahme und Austragung im Club (diese ohne Punkte).
   </p>
 
   <div class="ojo">
@@ -1734,6 +1750,21 @@ footer{
 
   <p>
     Der Saldo kann nicht unter null fallen: beim Versuch, mehr abzuziehen als vorhanden ist, sagt Turnera das und tut nichts.
+  </p>
+
+  <h4>Bericht über Punktekorrekturen</h4>
+
+  <p>
+    Jede Korrektur von Hand landet außerdem in einem Bericht, unter <em>Berichte</em>, neben den Kundenberichten:
+    <strong>wann</strong>, <strong>wer</strong> sie gemacht hat (mit Namen, nicht nur Benutzer),
+    <strong>bei welchem Kunden</strong> (mit Link zur Akte), <strong>wie viele Punkte</strong> gutgeschrieben oder abgezogen wurden,
+    <strong>womit er dastand</strong> und <strong>der Grund</strong>. Er lässt sich nach Datum, nach Person und nach Kunde filtern und wie die anderen Berichte nach Excel herunterladen. Damit prüft man, dass niemand ohne Grund Punkte verschenkt.
+  </p>
+
+  <p>
+    Zum Ansehen braucht man die Berechtigung <a href="#perm-reports-club-adjustments">Bericht über Punktekorrekturen</a>
+    (Leitung und die Modulrolle Kunden), zum Herunterladen zusätzlich
+    <a href="#perm-reports-export">Berichte als Datei herunterladen</a>. Er zählt nur die Korrekturen von Hand der aktiven Filiale: Käufe, Einlösungen, Aufnahmen und Austragungen erscheinen nicht.
   </p>
 
   <h3 id="avisos">Hinweise</h3>
@@ -3138,14 +3169,14 @@ footer{
   <div class="tabla-envoltorio">
   <table>
     <tbody><tr><th>Rolle</th><th>Wofür sie gut ist</th><th>Berechtigungen ab Werk</th></tr>
-    <tr><td><strong><a href="#rol-recepcion">Empfang</a></strong></td><td>Vergibt Termine, betreut den Empfang und kassiert.</td><td>33</td></tr>
+    <tr><td><strong><a href="#rol-recepcion">Empfang</a></strong></td><td>Vergibt Termine, betreut den Empfang und kassiert.</td><td>34</td></tr>
     <tr><td><strong><a href="#rol-profesional">Fachkraft</a></strong></td><td>Der eigene Terminkalender, die eigenen Kunden und die Patientenakte.</td><td>18</td></tr>
-    <tr><td><strong><a href="#rol-direccion">Leitung</a></strong></td><td>Führt das Zentrum: Katalog, Personal, Berichte und Einstellungen. Kümmert sich auch um die Benutzer: Namen oder Filiale ändern, sie entsperren und ihr Passwort zurücksetzen.</td><td>98</td></tr>
+    <tr><td><strong><a href="#rol-direccion">Leitung</a></strong></td><td>Führt das Zentrum: Katalog, Personal, Berichte und Einstellungen. Kümmert sich auch um die Benutzer: Namen oder Filiale ändern, sie entsperren und ihr Passwort zurücksetzen.</td><td>100</td></tr>
     <tr><td><strong><a href="#rol-rrhh">RRHH</a></strong></td><td>Arbeitskalender, Behandler und Terminkalender.</td><td>19</td></tr>
     <tr><td><strong><a href="#rol-mantenimiento">Wartung</a></strong></td><td>Betreut die Wartungsaufträge, ihre Bereiche und ihre Anlagen.</td><td>7</td></tr>
     <tr><td><strong><a href="#rol-activaciones">Aktivierungen</a></strong></td><td>Betreut die Aktivierungspunkte und ihre Anfragen.</td><td>2</td></tr>
     <tr><td><strong><a href="#rol-firmas">Unterschriften</a></strong></td><td>Nur der Unterschriftenbildschirm: sammelt auf dem Tablet die Unterschriften, die der Empfang anfordert.</td><td>1</td></tr>
-    <tr><td><strong><a href="#rol-clientes">Kunden</a></strong></td><td>Modulrolle: die Karteikarten, ihre Hinweise, ihre Punkte und der Kundenbericht.</td><td>11</td></tr>
+    <tr><td><strong><a href="#rol-clientes">Kunden</a></strong></td><td>Modulrolle: die Karteikarten, ihre Hinweise, ihre Punkte und der Kundenbericht.</td><td>13</td></tr>
     <tr><td><strong><a href="#rol-catalogo">Katalog</a></strong></td><td>Modulrolle: Leistungen, Pakete, Produkte, Lieferanten und Bestand samt Berichten.</td><td>15</td></tr>
     <tr><td><strong><a href="#rol-agenda">Terminkalender</a></strong></td><td>Modulrolle: Termine, Warteliste, Kabinen, Geräte und der Terminbericht.</td><td>14</td></tr>
     <tr><td><strong><a href="#rol-historia-clinica">Patientenakte</a></strong></td><td>Modulrolle: die Fallbetreuung (Krankenakte ansehen, schreiben und drucken).</td><td>3</td></tr>
@@ -3327,8 +3358,10 @@ footer{
 <tr id="perm-customers-history-amounts"><td><strong>Beträge und Belege im Verlauf sehen</strong></td><td>Zeigt im Verlauf einer Person, was bei jedem Besuch abgerechnet wurde, und die Schaltfläche für den Beleg. Ohne diese Berechtigung zeigt der Verlauf, was getan wurde und wann, aber nicht, was es gekostet hat.</td><td><a href="#rol-recepcion">Empfang</a>, <a href="#rol-profesional">Fachkraft</a>, <a href="#rol-direccion">Leitung</a>, <a href="#rol-clientes">Kunden</a></td></tr>
     <tr id="perm-customers-export"><td><strong>Kundenliste exportieren</strong></td><td>Exportiert die vollständige Liste der Kunden in eine Datei – das kommt dem Mitnehmen der Datenbank des Zentrums gleich.</td><td><strong><a href="#roles-sensibles">Sensibel</a>:</strong> nur der Systemadministrator</td></tr>
     <tr id="perm-club-credits-view"><td><strong>Punkte der Kunden ansehen</strong></td><td>Zeigt den Punktestand jeder Karteikarte und seinen Verlauf. Ändern lässt sich damit nichts.</td><td><a href="#rol-recepcion">Empfang</a>, <a href="#rol-profesional">Fachkraft</a>, <a href="#rol-direccion">Leitung</a>, <a href="#rol-clientes">Kunden</a></td></tr>
+    <tr id="perm-club-membership-manage"><td><strong>Clubmitglieder aufnehmen und entfernen</strong></td><td>Nimmt einen Kunden in den Club auf oder entfernt ihn aus dem Club, direkt in seiner Kundenakte. Das Entfernen löscht weder Kontostand noch Verlauf. Punkte schenken oder abziehen ist damit nicht möglich: das ist «Punkte von Hand anpassen».</td><td><a href="#rol-recepcion">Empfang</a>, <a href="#rol-direccion">Leitung</a>, <a href="#rol-clientes">Kunden</a></td></tr>
     <tr id="perm-club-credits-adjust"><td><strong>Punkte von Hand anpassen</strong></td><td>Addiert oder subtrahiert Punkte von Hand, ohne dass sie aus einem Kauf stammen.</td><td><strong><a href="#roles-sensibles">Sensibel</a>:</strong> nur der Systemadministrator</td></tr>
     <tr id="perm-reports-customers"><td><strong>Kundenbericht</strong></td><td>Öffnet den Bericht über Kunden. Ihn als Datei auszugeben erfordert zusätzlich „Liste der Kunden exportieren“.</td><td><a href="#rol-direccion">Leitung</a>, <a href="#rol-clientes">Kunden</a></td></tr>
+    <tr id="perm-reports-club-adjustments"><td><strong>Bericht über Punktekorrekturen</strong></td><td>Öffnet die Liste der von Hand angepassten Punkte: wer, wann, für wen und warum. Der Dateidownload braucht zusätzlich «Berichte als Datei herunterladen».</td><td><a href="#rol-direccion">Leitung</a>, <a href="#rol-clientes">Kunden</a></td></tr>
     <tr id="perm-centre-import"><td><strong>Aus einem anderen Programm importieren</strong></td><td>Übernimmt auf einen Schlag die Kunden, Leistungen, Mehrfachkarten und Termine, die ein anderes Programm exportiert, und lässt sich rückgängig machen.</td><td><strong><a href="#roles-sensibles">Sensibel</a>:</strong> nur der Systemadministrator</td></tr>
     <tr id="permisos-historia-clinica-y-consentimientos"><th colspan="3">Patientenakte und Einwilligungserklärungen</th></tr>
     <tr id="perm-clinic-view"><td><strong>Patientenakte ansehen</strong></td><td>Öffnet die Patientenakte einer Person. Nur zum Ansehen: Zum Schreiben braucht es „In die Patientenakte schreiben“.</td><td><a href="#rol-profesional">Fachkraft</a>, <a href="#rol-historia-clinica">Patientenakte</a></td></tr>
@@ -3455,15 +3488,15 @@ footer{
 
   <nav class="rol-selector" aria-label="Zu einer Rolle">
     <p class="rol-selector__titulo">Allgemeine Rollen</p>
-    <div class="chips"><a class="chip r-recepcion" href="#rol-recepcion">Empfang <small>33</small></a>
+    <div class="chips"><a class="chip r-recepcion" href="#rol-recepcion">Empfang <small>34</small></a>
       <a class="chip r-profesional" href="#rol-profesional">Fachkraft <small>18</small></a>
-      <a class="chip r-direccion" href="#rol-direccion">Leitung <small>98</small></a>
+      <a class="chip r-direccion" href="#rol-direccion">Leitung <small>100</small></a>
       <a class="chip r-rrhh" href="#rol-rrhh">RRHH <small>19</small></a>
       <a class="chip r-mantenimiento" href="#rol-mantenimiento">Wartung <small>7</small></a>
       <a class="chip r-activaciones" href="#rol-activaciones">Aktivierungen <small>2</small></a>
       <a class="chip r-activaciones" href="#rol-firmas">Unterschriften <small>1</small></a></div>
     <p class="rol-selector__titulo">Modulrollen (alles Nicht-Sensible eines Moduls)</p>
-    <div class="chips"><a class="chip r-clientes" href="#rol-clientes">Kunden <small>11</small></a>
+    <div class="chips"><a class="chip r-clientes" href="#rol-clientes">Kunden <small>13</small></a>
       <a class="chip r-catalogo" href="#rol-catalogo">Katalog <small>15</small></a>
       <a class="chip r-agenda" href="#rol-agenda">Terminkalender <small>14</small></a>
       <a class="chip r-historia-clinica" href="#rol-historia-clinica">Patientenakte <small>8</small></a>
@@ -3479,7 +3512,7 @@ footer{
 
   <article class="rol-card r-recepcion familia-general" id="rol-recepcion">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Empfang</h5><span class="rc-cuenta">33 Berechtigungen</span><span class="rc-familia">Allgemeine Rolle</span></div>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Empfang</h5><span class="rc-cuenta">34 Berechtigungen</span><span class="rc-familia">Allgemeine Rolle</span></div>
       <p class="rc-para">Für alle am Empfang: vergibt Termine, betreut den Kunden und kassiert.</p>
     </header>
     <div class="rc-cuerpo">
@@ -3491,7 +3524,7 @@ footer{
         <li class="rc-perm"><a href="#perm-appointments-print">Den Terminkalender ausdrucken</a><span class="rc-desc">Erlaubt die Schaltfläche zum Drucken des Tagesblatts.</span></li>
         <li class="rc-perm"><a href="#perm-waiting-list-manage">Warteliste</a><span class="rc-desc">Erlaubt, Kunden auf die Warteliste für eine belegte Uhrzeit zu setzen und diese Liste einzusehen.</span></li>
       </ul>
-      <h6 class="rc-modulo"><a href="#permisos-clientes">Kunden</a> <span class="n">· 6</span></h6>
+      <h6 class="rc-modulo"><a href="#permisos-clientes">Kunden</a> <span class="n">· 7</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-customers-view">Kundenakten ansehen</a><span class="rc-desc">Öffnet die Kundensuche und die Akte jedes Kunden.</span></li>
         <li class="rc-perm"><a href="#perm-customers-create">Kunden anlegen</a><span class="rc-desc">Erlaubt die Schaltfläche zum Anlegen neuer Kunden.</span></li>
@@ -3499,6 +3532,7 @@ footer{
         <li class="rc-perm"><a href="#perm-customers-contact-details">Telefonnummern und E-Mails sehen</a><span class="rc-desc">Zeigt Telefon, E-Mail und Adresse der Kunden.</span></li>
         <li class="rc-perm"><a href="#perm-customers-alerts">Hinweise schreiben und entfernen</a><span class="rc-desc">Erlaubt, die Hinweise zu schreiben und zu entfernen, die beim Buchen und beim Kassieren erscheinen.</span></li>
         <li class="rc-perm"><a href="#perm-club-credits-view">Punkte der Kunden ansehen</a><span class="rc-desc">Zeigt den Punktestand jeder Karteikarte und seinen Verlauf.</span></li>
+        <li class="rc-perm"><a href="#perm-club-membership-manage">Clubmitglieder aufnehmen und entfernen</a><span class="rc-desc">Nimmt einen Kunden in den Club auf oder entfernt ihn, direkt in seiner Kundenakte.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Patientenakte und Einwilligungserklärungen</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -3590,7 +3624,7 @@ footer{
 
   <article class="rol-card r-direccion familia-general" id="rol-direccion">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Leitung</h5><span class="rc-cuenta">98 Berechtigungen</span><span class="rc-familia">Allgemeine Rolle</span></div>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Leitung</h5><span class="rc-cuenta">100 Berechtigungen</span><span class="rc-familia">Allgemeine Rolle</span></div>
       <p class="rc-para">Für alle, die das Zentrum leiten: Katalog, Personal, Berichte und Einstellungen.</p>
     </header>
     <div class="rc-cuerpo">
@@ -3607,7 +3641,7 @@ footer{
         <li class="rc-perm"><a href="#perm-centre-resources">Kabinen, Plätze und Räume</a><span class="rc-desc">Erlaubt, die Kabinen, Plätze und Räume zu verwalten und festzulegen, wie viele davon im Terminkalender erscheinen.</span></li>
         <li class="rc-perm"><a href="#perm-centre-equipment">Geräte anlegen</a><span class="rc-desc">Erlaubt, Geräte anzulegen und festzulegen, welche Leistungen sie nutzen.</span></li>
       </ul>
-      <h6 class="rc-modulo"><a href="#permisos-clientes">Kunden</a> <span class="n">· 10</span></h6>
+      <h6 class="rc-modulo"><a href="#permisos-clientes">Kunden</a> <span class="n">· 12</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-customers-view">Kundenakten ansehen</a><span class="rc-desc">Öffnet die Kundensuche und die Akte jedes Kunden.</span></li>
         <li class="rc-perm"><a href="#perm-customers-create">Kunden anlegen</a><span class="rc-desc">Erlaubt die Schaltfläche zum Anlegen neuer Kunden.</span></li>
@@ -3618,7 +3652,9 @@ footer{
         <li class="rc-perm"><a href="#perm-customers-merge">Doppelte Akten zusammenführen</a><span class="rc-desc">Führt zwei doppelte Akten zu einer zusammen.</span></li>
         <li class="rc-perm"><a href="#perm-customers-erase">Daten der Kunden auf Verlangen löschen</a><span class="rc-desc">Recht auf Löschung: löscht die personenbezogenen Daten und anonymisiert die Karteikarte.</span></li>
         <li class="rc-perm"><a href="#perm-club-credits-view">Punkte der Kunden ansehen</a><span class="rc-desc">Zeigt den Punktestand jeder Karteikarte und seinen Verlauf.</span></li>
+        <li class="rc-perm"><a href="#perm-club-membership-manage">Clubmitglieder aufnehmen und entfernen</a><span class="rc-desc">Nimmt einen Kunden in den Club auf oder entfernt ihn, direkt in seiner Kundenakte.</span></li>
         <li class="rc-perm"><a href="#perm-reports-customers">Kundenbericht</a><span class="rc-desc">Öffnet den Bericht über Kunden.</span></li>
+        <li class="rc-perm"><a href="#perm-reports-club-adjustments">Bericht über Punktekorrekturen</a><span class="rc-desc">Öffnet die Liste der von Hand angepassten Punkte.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Patientenakte und Einwilligungserklärungen</a> <span class="n">· 4</span></h6>
       <ul class="rc-lista">
@@ -3828,11 +3864,11 @@ footer{
 
   <article class="rol-card r-clientes familia-modulo" id="rol-clientes">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Kunden</h5><span class="rc-cuenta">11 Berechtigungen</span><span class="rc-familia">Modulrolle</span></div>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Kunden</h5><span class="rc-cuenta">13 Berechtigungen</span><span class="rc-familia">Modulrolle</span></div>
       <p class="rc-para">Modulrolle für alle, die alles rund um die Karteikarten der Kunden tun können müssen. Sie bringt alle nicht sensiblen Berechtigungen ihres Moduls mit, und nur diese.</p>
     </header>
     <div class="rc-cuerpo">
-      <h6 class="rc-modulo"><a href="#permisos-clientes">Kunden</a> <span class="n">· 11</span></h6>
+      <h6 class="rc-modulo"><a href="#permisos-clientes">Kunden</a> <span class="n">· 13</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-customers-view">Kundenakten ansehen</a><span class="rc-desc">Öffnet die Kundensuche und die Akte jedes Kunden.</span></li>
         <li class="rc-perm"><a href="#perm-customers-create">Kunden anlegen</a><span class="rc-desc">Erlaubt die Schaltfläche zum Anlegen neuer Kunden.</span></li>
@@ -3844,7 +3880,9 @@ footer{
         <li class="rc-perm"><a href="#perm-customers-erase">Daten der Kunden auf Verlangen löschen</a><span class="rc-desc">Recht auf Löschung: löscht die personenbezogenen Daten und anonymisiert die Karteikarte.</span></li>
         <li class="rc-perm"><a href="#perm-customers-history-download">Verlauf einer Person herunterladen</a><span class="rc-desc">Erlaubt, den Verlauf als PDF herunterzuladen, um ihn auszuhändigen.</span></li>
         <li class="rc-perm"><a href="#perm-club-credits-view">Punkte der Kunden ansehen</a><span class="rc-desc">Zeigt den Punktestand jeder Karteikarte und seinen Verlauf.</span></li>
+        <li class="rc-perm"><a href="#perm-club-membership-manage">Clubmitglieder aufnehmen und entfernen</a><span class="rc-desc">Nimmt einen Kunden in den Club auf oder entfernt ihn, direkt in seiner Kundenakte.</span></li>
         <li class="rc-perm"><a href="#perm-reports-customers">Kundenbericht</a><span class="rc-desc">Öffnet den Bericht über Kunden.</span></li>
+        <li class="rc-perm"><a href="#perm-reports-club-adjustments">Bericht über Punktekorrekturen</a><span class="rc-desc">Öffnet die Liste der von Hand angepassten Punkte.</span></li>
       </ul>
     </div>
   </article>
@@ -4142,8 +4180,10 @@ footer{
     <tr><td><a href="#perm-customers-history-download">Verlauf einer Person herunterladen</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Kunden</a></td></tr>
     <tr><td><a href="#perm-customers-export">Kundenliste exportieren</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensibel</em></td></tr>
     <tr><td><a href="#perm-club-credits-view">Punkte der Kunden ansehen</a></td><td class="marca">✓</td><td class="marca">✓</td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Kunden</a></td></tr>
+    <tr><td><a href="#perm-club-membership-manage">Clubmitglieder aufnehmen und entfernen</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Kunden</a></td></tr>
     <tr><td><a href="#perm-club-credits-adjust">Punkte von Hand anpassen</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensibel</em></td></tr>
     <tr><td><a href="#perm-reports-customers">Kundenbericht</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Kunden</a></td></tr>
+    <tr><td><a href="#perm-reports-club-adjustments">Bericht über Punktekorrekturen</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-clientes">Kunden</a></td></tr>
     <tr><td><a href="#perm-centre-import">Aus einem anderen Programm importieren</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensibel</em></td></tr>
     <tr><th colspan="8"><a href="#permisos-historia-clinica-y-consentimientos">Patientenakte und Einwilligungserklärungen</a></th></tr>
     <tr><td><a href="#perm-clinic-view">Patientenakte ansehen</a></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-historia-clinica">Patientenakte</a></td></tr>

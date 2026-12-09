@@ -1,4 +1,4 @@
-<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-12-08 -->
+<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-12-09 -->
 
 # Manual de Turnera
 
@@ -482,9 +482,17 @@ Si el centro lo enciende en *Administración → Preferencias*, cada compra da p
 
 No dan puntos ni el pago con bono ni el pago con puntos, por lo evidente: en el primero el dinero entró el día que se compró el bono, y en el segundo no entra dinero.
 
+#### Hacer socio y dar de baja
+
+La tarjeta *Puntos del club* sólo sale en la ficha de un socio. Para quien todavía no lo es, la ficha enseña una tarjeta pequeña con el botón **Hacer socio del club**; se confirma y la tarjeta de puntos aparece al momento, con el saldo en cero. Si el cliente ya fue socio y se dio de baja, **recupera su saldo y su histórico tal como los dejó**. Turnera no le manda ningún aviso: ni al darlo de alta ni al darlo de baja.
+
+Para dejar de ser socio, la tarjeta lleva **Dar de baja del club**, que pide confirmación. Si el cliente tiene puntos pendientes, la confirmación lo avisa: **no se borra nada**, el saldo y el histórico se guardan, pero mientras no sea socio no puede usarlos. Alta y baja quedan anotadas en el histórico del cliente, con quién lo hizo y cuándo.
+
+Los dos botones sólo existen si el centro tiene encendido el club en *Administración → Preferencias*; si no, no se ve ni el botón ni la tarjeta. Los puede usar quien tenga el permiso Dar de alta y de baja socios del club: Recepción, Dirección y el rol de módulo Clientes. Es un permiso distinto de *Ajustar puntos a mano*: hacer o deshacer un socio no regala puntos, y por eso no hace falta ser administrador.
+
 #### De dónde sale el saldo
 
-La ficha de un socio lleva su saldo y, debajo, **el histórico de movimientos**: cada línea dice qué pasó, cuántos puntos cambiaron y con cuántos se quedó. Una compra, un canje, la anulación de una venta, un ajuste a mano o la fusión de dos fichas.
+La ficha de un socio lleva su saldo y, debajo, **el histórico de movimientos**: cada línea dice qué pasó, cuántos puntos cambiaron y con cuántos se quedó. Una compra, un canje, la anulación de una venta, un ajuste a mano, la fusión de dos fichas o el alta y la baja del club (éstas sin puntos de por medio).
 
 **Esto es lo que se enseña cuando un cliente discute su saldo.** Antes el saldo era un número suelto que subía y bajaba sin dejar rastro; mientras solo lo tocaba la caja se podía vivir con ello, pero en cuanto dirección puede regalar puntos hay que poder explicar cada uno.
 
@@ -497,6 +505,12 @@ En el TPV los puntos son una forma de pago más, con el nombre comercial del cen
 Con *Ajustar puntos* se dan o se quitan, en positivo o en negativo, y **el motivo es obligatorio**: se guarda tal cual y se ve en el histórico. Hace falta el permiso de **administrador**, porque regalar puntos es regalar dinero y no es una tarea de mostrador.
 
 El saldo no puede quedar por debajo de cero: si se intenta quitar más de los que tiene, Turnera lo dice y no hace nada.
+
+#### Informe de ajustes de puntos
+
+Todo ajuste a mano queda además en un informe, en *Informes*, junto a los de clientes: **cuándo**, **quién** lo hizo (su nombre, no sólo su usuario), **a qué cliente** (con enlace a su ficha), **cuántos puntos** se dieron o quitaron, **con cuántos se quedó** y **el motivo**. Se puede filtrar por fechas, por quién lo hizo y por cliente, y se descarga a Excel como los demás informes. Es lo que se revisa para comprobar que nadie regala puntos sin motivo.
+
+Verlo necesita el permiso Informe de ajustes de puntos (Dirección y el rol de módulo Clientes) y descargarlo, además, Descargar informes a fichero. Sólo cuenta los ajustes a mano de la delegación activa: las compras, los canjes y las altas y bajas no salen.
 
 ### Avisos
 
@@ -1294,14 +1308,14 @@ Todo centro nuevo trae estos roles ya hechos. Se pueden editar y borrar como cua
 
 | Rol | Para qué sirve | Permisos de fábrica |
 | --- | --- | --- |
-| **Recepción** | Da horas, atiende el mostrador y cobra. | 33 |
+| **Recepción** | Da horas, atiende el mostrador y cobra. | 34 |
 | **Profesional** | Su agenda, sus clientes y la historia clínica. | 18 |
-| **Dirección** | Lleva el centro: catálogo, personal, informes y ajustes. También atiende a los usuarios: cambiarles el nombre o la delegación, desbloquearlos y restablecerles la contraseña. | 98 |
+| **Dirección** | Lleva el centro: catálogo, personal, informes y ajustes. También atiende a los usuarios: cambiarles el nombre o la delegación, desbloquearlos y restablecerles la contraseña. | 100 |
 | **RRHH** | Calendarios laborales, profesionales y agenda. | 19 |
 | **Mantenimiento** | Lleva los partes de mantenimiento, sus zonas y sus equipos. | 7 |
 | **Activaciones** | Lleva los puntos de activación y sus solicitudes. | 2 |
 | **Firmas** | Solo la pantalla de firmas: recoge en la tablet las firmas que pide recepción. | 1 |
-| **Clientes** | Rol de módulo: las fichas, sus avisos, sus puntos y el informe de clientes. | 11 |
+| **Clientes** | Rol de módulo: las fichas, sus avisos, sus puntos y el informe de clientes. | 13 |
 | **Catálogo** | Rol de módulo: servicios, paquetes, productos, proveedores y stock, con sus informes. | 15 |
 | **Agenda** | Rol de módulo: citas, lista de espera, cabinas, aparatos y el informe de citas. | 14 |
 | **Historia clínica** | Rol de módulo: el seguimiento de los casos (ver, escribir e imprimir la historia clínica). | 3 |
@@ -1425,8 +1439,10 @@ Ir a un módulo: Agenda · Clientes · Historia clínica y consentimientos · Ca
 | **Ver los importes y los tickets del historial** | En el historial de una persona muestra lo cobrado en cada visita y el botón para sacar su ticket. Sin él, el historial enseña qué se hizo y cuándo, pero no cuánto costó. | Recepción, Profesional, Dirección, Clientes |
 | **Exportar la lista de clientes** | Saca la lista completa de clientes a un fichero: equivale a llevarse la base de datos del centro. | **Delicado:** solo el Administrador del sistema |
 | **Ver los puntos de clientes** | Muestra el saldo de puntos de cada ficha y su historial. No permite modificarlos. | Recepción, Profesional, Dirección, Clientes |
+| **Dar de alta y de baja socios del club** | Hace socio del club a un cliente o lo da de baja desde su ficha. La baja no borra su saldo ni su historial. No permite regalar ni quitar puntos: eso es «Ajustar puntos a mano». | Recepción, Dirección, Clientes |
 | **Ajustar puntos a mano** | Suma o resta puntos a mano, sin que provengan de una compra. | **Delicado:** solo el Administrador del sistema |
 | **Informe de clientes** | Abre el informe de clientes. Sacarlo a fichero pide además «Exportar la lista de clientes». | Dirección, Clientes |
+| **Informe de ajustes de puntos** | Abre la lista de los ajustes de puntos hechos a mano: quién, cuándo, a quién y por qué. Descargarla a fichero necesita además «Descargar informes a fichero». | Dirección, Clientes |
 | **Importar de otro programa** | Trae de golpe los clientes, servicios, bonos y citas que exporta otro programa, y permite deshacerlo. | **Delicado:** solo el Administrador del sistema |
 | Historia clínica y consentimientos |  |  |
 | **Ver la historia clínica** | Abre la historia clínica de una persona. Es solo de consulta: escribir en ella necesita «Escribir en la historia clínica». | Profesional, Historia clínica |
@@ -1548,7 +1564,7 @@ La misma información que la tabla de arriba, pero al revés: cada rol de fábri
 
 ##### Recepción
 
-33 permisos
+34 permisos
 
 Rol general
 
@@ -1562,7 +1578,7 @@ Para quien atiende el mostrador: da las horas, atiende al cliente y cobra.
 - Imprimir la agendaPermite usar el botón de imprimir el parte del día.
 - Lista de esperaPermite apuntar clientes en la lista de espera de una hora ocupada y consultar esa lista.
 
-###### Clientes · 6
+###### Clientes · 7
 
 - Ver las fichas de clientesAbre el buscador de clientes y la ficha de cada uno.
 - Dar de alta clientesPermite usar el botón para crear nuevos clientes.
@@ -1570,6 +1586,7 @@ Para quien atiende el mostrador: da las horas, atiende al cliente y cobra.
 - Ver teléfonos y correosMuestra el teléfono, el correo y la dirección de los clientes.
 - Escribir y retirar avisosPermite escribir y retirar los avisos que saltan al citar y al cobrar.
 - Ver los puntos de clientesMuestra el saldo de puntos de cada ficha y su historial.
+- Dar de alta y de baja socios del clubHace socio del club a un cliente o lo da de baja desde su ficha.
 
 ###### Historia clínica y consentimientos · 2
 
@@ -1657,7 +1674,7 @@ Para quien da el servicio: ve su agenda y sus clientes y escribe la historia cl�
 
 ##### Dirección
 
-98 permisos
+100 permisos
 
 Rol general
 
@@ -1676,7 +1693,7 @@ Para quien lleva el centro: catálogo, personal, informes y ajustes.
 - Cabinas, pistas y salasPermite gestionar las cabinas, pistas y salas, y cuántas se ven en la agenda.
 - Dar de alta aparatosPermite dar de alta aparatos y decidir qué servicios los usan.
 
-###### Clientes · 10
+###### Clientes · 12
 
 - Ver las fichas de clientesAbre el buscador de clientes y la ficha de cada uno.
 - Dar de alta clientesPermite usar el botón para crear nuevos clientes.
@@ -1687,7 +1704,9 @@ Para quien lleva el centro: catálogo, personal, informes y ajustes.
 - Fusionar fichas repetidasFusiona dos fichas repetidas en una sola.
 - Borrar los datos de clientes que lo pidenDerecho de supresión: borra los datos personales de la persona y anonimiza su ficha.
 - Ver los puntos de clientesMuestra el saldo de puntos de cada ficha y su historial.
+- Dar de alta y de baja socios del clubHace socio del club a un cliente o lo da de baja desde su ficha.
 - Informe de clientesAbre el informe de clientes.
+- Informe de ajustes de puntosAbre la lista de los ajustes de puntos hechos a mano.
 
 ###### Historia clínica y consentimientos · 4
 
@@ -1890,13 +1909,13 @@ Para el usuario de la tablet del mostrador: espera en la pantalla de firmas y re
 
 ##### Clientes
 
-11 permisos
+13 permisos
 
 Rol de módulo
 
 Rol de módulo, para quien debe poder con todo lo de las fichas de clientes. Lleva todos los permisos no delicados de su módulo y solo esos.
 
-###### Clientes · 11
+###### Clientes · 13
 
 - Ver las fichas de clientesAbre el buscador de clientes y la ficha de cada uno.
 - Dar de alta clientesPermite usar el botón para crear nuevos clientes.
@@ -1908,7 +1927,9 @@ Rol de módulo, para quien debe poder con todo lo de las fichas de clientes. Lle
 - Borrar los datos de clientes que lo pidenDerecho de supresión: borra los datos personales de la persona y anonimiza su ficha.
 - Descargar el historial de una personaPermite descargar en PDF el historial de la persona para entregárselo.
 - Ver los puntos de clientesMuestra el saldo de puntos de cada ficha y su historial.
+- Dar de alta y de baja socios del clubHace socio del club a un cliente o lo da de baja desde su ficha.
 - Informe de clientesAbre el informe de clientes.
+- Informe de ajustes de puntosAbre la lista de los ajustes de puntos hechos a mano.
 
 ##### Catálogo
 
@@ -2189,8 +2210,10 @@ Todos los permisos en una sola tabla. Una marca (✓) quiere decir que el rol de
 | Descargar el historial de una persona |  |  |  |  |  |  | Clientes |
 | Exportar la lista de clientes |  |  |  |  |  |  | *delicado* |
 | Ver los puntos de clientes | ✓ | ✓ | ✓ |  |  |  | Clientes |
+| Dar de alta y de baja socios del club | ✓ |  | ✓ |  |  |  | Clientes |
 | Ajustar puntos a mano |  |  |  |  |  |  | *delicado* |
 | Informe de clientes |  |  | ✓ |  |  |  | Clientes |
+| Informe de ajustes de puntos |  |  | ✓ |  |  |  | Clientes |
 | Importar de otro programa |  |  |  |  |  |  | *delicado* |
 | Historia clínica y consentimientos |  |  |  |  |  |  |  |
 | Ver la historia clínica |  | ✓ |  |  |  |  | Historia clínica |

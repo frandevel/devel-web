@@ -1,4 +1,4 @@
-<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-08 -->
+<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-09 -->
 
 # The Turnera manual
 
@@ -482,9 +482,17 @@ If the centre switches it on in *Administration → Preferences*, every purchase
 
 Neither paying with a voucher nor paying with points gives points, for the obvious reason: with the first the money came in the day the voucher was bought, and with the second no money comes in.
 
+#### Making members and removing them
+
+The *Club points* card only shows on a member's record. For someone who is not one yet, the record shows a small card with the **Make club member**button; once confirmed, the points card appears at once, with a zero balance. If the customer was a member before and left, **they get back their balance and history exactly as they left them**. Turnera sends them no message: neither when they join nor when they leave.
+
+To stop being a member, the card has **Remove from the club**, which asks for confirmation. If the customer has points left, the confirmation warns about it: **nothing is deleted**: the balance and history are kept, but they cannot use them while they are not a member. Joining and leaving are recorded in the customer's history, with who did it and when.
+
+Both buttons only exist if the centre has the club switched on in *Administration → Preferences*; otherwise neither the button nor the card shows. They can be used by anyone with the permission Add and remove club members: Reception, Management and the Customers module role. It is a different permission from *Adjust points by hand*: making or removing a member gives away no points, so there is no need to be an administrator.
+
 #### Where the balance comes from
 
-A member's record carries their balance and, underneath, **the history of movements**: every line says what happened, how many points changed and what they were left with. A purchase, a redemption, a cancelled sale, an adjustment by hand or two records merged.
+A member's record carries their balance and, underneath, **the history of movements**: every line says what happened, how many points changed and what they were left with. A purchase, a redemption, a cancelled sale, an adjustment by hand, two records merged, or joining and leaving the club (these without any points involved).
 
 **This is what you show when a customer argues about their balance.** The balance used to be a loose number going up and down with no trace; while only the till touched it you could live with that, but once management can give points away, every one of them has to be explainable.
 
@@ -497,6 +505,12 @@ At the point of sale, points are one more way to pay, with the centre's own name
 With *Adjust points* they are given or taken away, positive or negative, and **the reason is compulsory**: it is stored as written and shown in the history. It needs the **administrator**permission, because giving points away is giving money away and is not a counter task.
 
 The balance cannot go below zero: if you try to take away more than they have, Turnera says so and does nothing.
+
+#### Points adjustments report
+
+Every adjustment by hand also goes into a report, in *Reports*, next to the customer reports: **when**, **who** did it (their name, not just their username), **which customer** (with a link to their record), **how many points** were given or taken, **what they were left with** and **the reason**. It can be filtered by dates, by who did it and by customer, and downloaded to Excel like the other reports. It is what you check to make sure nobody gives away points without a reason.
+
+Seeing it needs the permission Points adjustments report (Management and the Customers module role), and downloading it also needs Download reports as files. It only counts the adjustments by hand of the active location: purchases, redemptions, joining and leaving do not show.
 
 ### Alerts
 
@@ -1294,14 +1308,14 @@ Every new centre comes with these roles ready-made. They can be edited and delet
 
 | Role | What it is for | Built-in permissions |
 | --- | --- | --- |
-| **Reception** | Books appointments, serves the front desk and takes payments. | 33 |
+| **Reception** | Books appointments, serves the front desk and takes payments. | 34 |
 | **Professional** | Their own agenda, their clients and the clinical record. | 18 |
-| **Management** | Runs the centre: catalogue, staff, reports and settings. Also looks after the users: changing their name or delegation, unlocking them and resetting their password. | 98 |
+| **Management** | Runs the centre: catalogue, staff, reports and settings. Also looks after the users: changing their name or delegation, unlocking them and resetting their password. | 100 |
 | **HR** | Work calendars, practitioners and agenda. | 19 |
 | **Maintenance** | Handles maintenance orders, their zones and their equipment. | 7 |
 | **Activations** | Handles the activation points and their requests. | 2 |
 | **Signatures** | Only the signing screen: collects on the tablet the signatures the front desk requests. | 1 |
-| **Customers** | Module role: the client records, their alerts, their points and the clients report. | 11 |
+| **Customers** | Module role: the client records, their alerts, their points and the clients report. | 13 |
 | **Catalogue** | Module role: services, packages, products, suppliers and stock, with their reports. | 15 |
 | **Agenda** | Module role: appointments, waiting list, booths, devices and the appointments report. | 14 |
 | **Clinical record** | Module role: following up cases (seeing, writing and printing the clinical record). | 3 |
@@ -1425,8 +1439,10 @@ Go to a module: Agenda · Customers · Clinical record and consent forms · Till
 | **View amounts and tickets in the history** | In a person’s history it shows what was charged on each visit and the button to get its ticket. Without it, the history shows what was done and when, but not what it cost. | Reception, Professional, Management, Customers |
 | **Export the customer list** | Exports the complete list of clients to a file: it amounts to taking the centre’s database away. | **Delicate:** only the System administrator |
 | **See clients’ points** | Shows the points balance of each record and its history. It does not allow changing them. | Reception, Professional, Management, Customers |
+| **Add and remove club members** | Makes a customer a club member from their record, or removes them. Removing does not delete their balance or history. It does not allow giving or taking points: that is «Adjust points by hand». | Reception, Management, Customers |
 | **Adjust points by hand** | Adds or subtracts points manually, without them coming from a purchase. | **Delicate:** only the System administrator |
 | **Customers report** | Opens the clients report. Taking it out to a file also needs “Export the clients list”. | Management, Customers |
+| **Points adjustments report** | Opens the list of points adjusted by hand: who, when, for whom and why. Downloading it to a file also needs «Download reports as files». | Management, Customers |
 | **Import from another program** | Brings in at once the clients, services, vouchers and appointments that another program exports, and allows undoing it. | **Delicate:** only the System administrator |
 | Clinical record and consent forms |  |  |
 | **View the clinical record** | Opens a person’s clinical record. View only: writing in it needs “Write in the clinical record”. | Professional, Clinical record |
@@ -1548,7 +1564,7 @@ The same information as the table above, but the other way round: each built-in 
 
 ##### Reception
 
-33 permissions
+34 permissions
 
 General role
 
@@ -1562,7 +1578,7 @@ For whoever works the front desk: books appointments, looks after the client and
 - Printing the agendaAllows using the button that prints the day sheet.
 - Waiting listAllows adding clients to the waiting list for a busy time and reviewing that list.
 
-###### Customers · 6
+###### Customers · 7
 
 - See customer recordsOpens the customer search and each customer’s record.
 - Register customersAllows using the button to create new clients.
@@ -1570,6 +1586,7 @@ For whoever works the front desk: books appointments, looks after the client and
 - See phones and emailsShows the phone, email and address of clients.
 - Write and remove alertsAllows writing and removing the alerts that pop up when booking and when charging.
 - See clients’ pointsShows the points balance of each record and its history.
+- Add and remove club membersMakes a customer a club member from their record, or removes them.
 
 ###### Clinical record and consent forms · 2
 
@@ -1657,7 +1674,7 @@ For whoever provides the service: sees their own agenda and clients and writes t
 
 ##### Management
 
-98 permissions
+100 permissions
 
 General role
 
@@ -1676,7 +1693,7 @@ For whoever runs the centre: catalogue, staff, reports and settings.
 - Rooms, courts and studiosAllows managing the booths, courts and rooms, and how many of them show in the agenda.
 - Register devicesAllows adding equipment and deciding which services use it.
 
-###### Customers · 10
+###### Customers · 12
 
 - See customer recordsOpens the customer search and each customer’s record.
 - Register customersAllows using the button to create new clients.
@@ -1687,7 +1704,9 @@ For whoever runs the centre: catalogue, staff, reports and settings.
 - Merge duplicate recordsMerges two duplicate records into one.
 - Erase the data of clients who request itRight to erasure: deletes the person’s personal data and anonymises the record.
 - See clients’ pointsShows the points balance of each record and its history.
+- Add and remove club membersMakes a customer a club member from their record, or removes them.
 - Customers reportOpens the clients report.
+- Points adjustments reportOpens the list of points adjusted by hand.
 
 ###### Clinical record and consent forms · 4
 
@@ -1890,13 +1909,13 @@ For the user of the front-desk tablet: waits on the signing screen and collects 
 
 ##### Customers
 
-11 permissions
+13 permissions
 
 Module role
 
 Module role, for whoever has to be able to do everything on the client records. It carries all the non-delicate permissions of its module and only those.
 
-###### Customers · 11
+###### Customers · 13
 
 - See customer recordsOpens the customer search and each customer’s record.
 - Register customersAllows using the button to create new clients.
@@ -1908,7 +1927,9 @@ Module role, for whoever has to be able to do everything on the client records. 
 - Erase the data of clients who request itRight to erasure: deletes the person’s personal data and anonymises the record.
 - Download a person’s historyAllows downloading the person’s history as a PDF to hand over.
 - See clients’ pointsShows the points balance of each record and its history.
+- Add and remove club membersMakes a customer a club member from their record, or removes them.
 - Customers reportOpens the clients report.
+- Points adjustments reportOpens the list of points adjusted by hand.
 
 ##### Catalogue
 
@@ -2189,8 +2210,10 @@ All the permissions in one table. A tick (✓) means that the role of that colum
 | Download a person’s history |  |  |  |  |  |  | Customers |
 | Export the customer list |  |  |  |  |  |  | *delicate* |
 | See clients’ points | ✓ | ✓ | ✓ |  |  |  | Customers |
+| Add and remove club members | ✓ |  | ✓ |  |  |  | Customers |
 | Adjust points by hand |  |  |  |  |  |  | *delicate* |
 | Customers report |  |  | ✓ |  |  |  | Customers |
+| Points adjustments report |  |  | ✓ |  |  |  | Customers |
 | Import from another program |  |  |  |  |  |  | *delicate* |
 | Clinical record and consent forms |  |  |  |  |  |  |  |
 | View the clinical record |  | ✓ |  |  |  |  | Clinical record |

@@ -1,4 +1,4 @@
-<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-12-08 -->
+<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-12-09 -->
 
 # Manual do Turnera
 
@@ -482,9 +482,17 @@ Se o centro o ativar em *Administração → Preferências*, cada compra dá pon
 
 Nem o pagamento com pacote de sessões nem o pagamento com pontos dão pontos, por ser evidente: no primeiro o dinheiro entrou no dia em que se comprou o pacote, e no segundo não entra dinheiro.
 
+#### Tornar sócio e remover
+
+O cartão *Pontos do clube* só aparece na ficha de um sócio. Para quem ainda não o é, a ficha mostra um cartão pequeno com o botão **Tornar sócio do clube**; confirma-se e o cartão de pontos aparece de imediato, com o saldo a zero. Se o cliente já foi sócio e foi removido, **recupera o saldo e o histórico tal como os deixou**. O Turnera não lhe envia nenhum aviso: nem ao inscrevê-lo nem ao removê-lo.
+
+Para deixar de ser sócio, o cartão tem **Remover do clube**, que pede confirmação. Se o cliente tem pontos por usar, a confirmação avisa: **nada é apagado**: o saldo e o histórico ficam guardados, mas enquanto não for sócio não os pode usar. A inscrição e a remoção ficam registadas no histórico do cliente, com quem o fez e quando.
+
+Os dois botões só existem se o centro tiver o clube ativado em *Administração → Preferências*; caso contrário, não aparece nem o botão nem o cartão. Pode usá-los quem tiver a permissão Inscrever e remover sócios do clube: Receção, Direção e a função de módulo Clientes. É uma permissão diferente de *Ajustar pontos manualmente*: tornar ou deixar de ser sócio não oferece pontos, e por isso não é preciso ser administrador.
+
 #### De onde vem o saldo
 
-A ficha de um sócio tem o seu saldo e, por baixo, **o histórico de movimentos**: cada linha diz o que aconteceu, quantos pontos mudaram e com quantos ficou. Uma compra, uma troca, a anulação de uma venda, um ajuste manual ou a fusão de duas fichas.
+A ficha de um sócio tem o seu saldo e, por baixo, **o histórico de movimentos**: cada linha diz o que aconteceu, quantos pontos mudaram e com quantos ficou. Uma compra, uma troca, a anulação de uma venda, um ajuste manual, a fusão de duas fichas ou a inscrição e a remoção do clube (estas sem pontos envolvidos).
 
 **Isto é o que se mostra quando um cliente contesta o seu saldo.** Antes o saldo era um número solto que subia e descia sem deixar rasto; enquanto só a caixa lhe mexia podia viver-se com isso, mas a partir do momento em que a direção pode oferecer pontos tem de se poder explicar cada um.
 
@@ -497,6 +505,12 @@ No TPV os pontos são mais uma forma de pagamento, com o nome comercial do centr
 Com *Ajustar pontos* dão-se ou retiram-se, em positivo ou em negativo, e **o motivo é obrigatório**: guarda-se tal e qual e vê-se no histórico. É precisa a permissão de **administrador**, porque oferecer pontos é oferecer dinheiro e não é uma tarefa de balcão.
 
 O saldo não pode ficar abaixo de zero: se se tentar retirar mais do que tem, o Turnera avisa e não faz nada.
+
+#### Relatório de ajustes de pontos
+
+Todo o ajuste manual fica também num relatório, em *Relatórios*, junto aos de clientes: **quando**, **quem** o fez (o nome, não só o utilizador), **a que cliente** (com ligação à sua ficha), **quantos pontos** se deram ou retiraram, **com quantos ficou** e **o motivo**. Pode filtrar-se por datas, por quem o fez e por cliente, e descarrega-se para Excel como os outros relatórios. É o que se revê para confirmar que ninguém oferece pontos sem motivo.
+
+Vê-lo precisa da permissão Relatório de ajustes de pontos (Direção e a função de módulo Clientes) e descarregá-lo, além disso, Descarregar relatórios para ficheiro. Só conta os ajustes manuais da delegação ativa: as compras, as trocas e as inscrições e remoções não aparecem.
 
 ### Avisos
 
@@ -1294,14 +1308,14 @@ Todo o centro novo traz estas funções já feitas. Podem ser editadas e apagada
 
 | Função | Para que serve | Permissões de fábrica |
 | --- | --- | --- |
-| **Receção** | Marca horas, atende ao balcão e cobra. | 33 |
+| **Receção** | Marca horas, atende ao balcão e cobra. | 34 |
 | **Profissional** | A sua agenda, os seus clientes e o processo clínico. | 18 |
-| **Direção** | Dirige o centro: catálogo, pessoal, relatórios e definições. Também trata dos utilizadores: alterar-lhes o nome ou a unidade, desbloqueá-los e repor-lhes a palavra-passe. | 98 |
+| **Direção** | Dirige o centro: catálogo, pessoal, relatórios e definições. Também trata dos utilizadores: alterar-lhes o nome ou a unidade, desbloqueá-los e repor-lhes a palavra-passe. | 100 |
 | **RH** | Calendários laborais, profissionais e agenda. | 19 |
 | **Manutenção** | Gere as ordens de manutenção, as suas zonas e os seus equipamentos. | 7 |
 | **Ativações** | Gere os pontos de ativação e os seus pedidos. | 2 |
 | **Assinaturas** | Só o ecrã de assinaturas: recolhe no tablet as assinaturas que a receção pede. | 1 |
-| **Clientes** | Função de módulo: as fichas, os seus avisos, os seus pontos e o relatório de clientes. | 11 |
+| **Clientes** | Função de módulo: as fichas, os seus avisos, os seus pontos e o relatório de clientes. | 13 |
 | **Catálogo** | Função de módulo: serviços, pacotes, produtos, fornecedores e stock, com os seus relatórios. | 15 |
 | **Agenda** | Função de módulo: marcações, lista de espera, cabinas, aparelhos e o relatório de marcações. | 14 |
 | **Histórico clínico** | Perfil de módulo: o acompanhamento dos casos (ver, escrever e imprimir o histórico clínico). | 3 |
@@ -1425,8 +1439,10 @@ Ir para um módulo: Agenda · Clientes · Processo clínico e consentimentos · 
 | **Ver os valores e os talões do histórico** | No histórico de uma pessoa mostra o que foi cobrado em cada visita e o botão para obter o talão. Sem ela, o histórico mostra o que foi feito e quando, mas não quanto custou. | Receção, Profissional, Direção, Clientes |
 | **Exportar a lista de clientes** | Exporta a lista completa de clientes para um ficheiro: equivale a levar a base de dados do centro. | **Sensível:** apenas o Administrador do sistema |
 | **Ver os pontos dos clientes** | Mostra o saldo de pontos de cada ficha e o seu historial. Não permite alterá-los. | Receção, Profissional, Direção, Clientes |
+| **Inscrever e remover sócios do clube** | Torna um cliente sócio do clube a partir da sua ficha, ou remove-o. A remoção não apaga o saldo nem o histórico. Não permite dar nem retirar pontos: isso é «Ajustar pontos manualmente». | Receção, Direção, Clientes |
 | **Ajustar pontos manualmente** | Soma ou subtrai pontos à mão, sem que venham de uma compra. | **Sensível:** apenas o Administrador do sistema |
 | **Relatório de clientes** | Abre o relatório de clientes. Exportá-lo para ficheiro exige também «Exportar a lista de clientes». | Direção, Clientes |
+| **Relatório de ajustes de pontos** | Abre a lista dos ajustes de pontos feitos manualmente: quem, quando, a quem e porquê. Descarregá-la para ficheiro precisa também de «Descarregar relatórios para ficheiro». | Direção, Clientes |
 | **Importar de outro programa** | Traz de uma vez os clientes, serviços, pacotes de sessões e marcações que outro programa exporta, e permite desfazer. | **Sensível:** apenas o Administrador do sistema |
 | Processo clínico e consentimentos |  |  |
 | **Ver o processo clínico** | Abre o processo clínico de uma pessoa. É só de consulta: escrever nele exige «Escrever no processo clínico». | Profissional, Histórico clínico |
@@ -1548,7 +1564,7 @@ A mesma informação da tabela de cima, mas ao contrário: cada função de fáb
 
 ##### Receção
 
-33 permissões
+34 permissões
 
 Função geral
 
@@ -1562,7 +1578,7 @@ Para quem atende ao balcão: marca horas, atende o cliente e cobra.
 - Imprimir a agendaPermite usar o botão de imprimir a folha do dia.
 - Lista de esperaPermite pôr clientes na lista de espera de uma hora ocupada e consultar essa lista.
 
-###### Clientes · 6
+###### Clientes · 7
 
 - Ver as fichas de clientesAbre a pesquisa de clientes e a ficha de cada um.
 - Registar clientesPermite usar o botão para criar novos clientes.
@@ -1570,6 +1586,7 @@ Para quem atende ao balcão: marca horas, atende o cliente e cobra.
 - Ver telefones e emailsMostra o telefone, o email e a morada dos clientes.
 - Escrever e retirar avisosPermite escrever e retirar os avisos que aparecem ao marcar e ao cobrar.
 - Ver os pontos dos clientesMostra o saldo de pontos de cada ficha e o seu historial.
+- Inscrever e remover sócios do clubeTorna um cliente sócio do clube a partir da sua ficha, ou remove-o.
 
 ###### Processo clínico e consentimentos · 2
 
@@ -1657,7 +1674,7 @@ Para quem presta o serviço: vê a sua agenda e os seus clientes e escreve o pro
 
 ##### Direção
 
-98 permissões
+100 permissões
 
 Função geral
 
@@ -1676,7 +1693,7 @@ Para quem dirige o centro: catálogo, pessoal, relatórios e definições.
 - Cabines, campos e salasPermite gerir as cabines, campos e salas, e quantos aparecem na agenda.
 - Registar aparelhosPermite registar aparelhos e decidir que serviços os usam.
 
-###### Clientes · 10
+###### Clientes · 12
 
 - Ver as fichas de clientesAbre a pesquisa de clientes e a ficha de cada um.
 - Registar clientesPermite usar o botão para criar novos clientes.
@@ -1687,7 +1704,9 @@ Para quem dirige o centro: catálogo, pessoal, relatórios e definições.
 - Fundir fichas repetidasFunde duas fichas repetidas numa só.
 - Apagar os dados de clientes que o peçamDireito ao apagamento: apaga os dados pessoais da pessoa e anonimiza a sua ficha.
 - Ver os pontos dos clientesMostra o saldo de pontos de cada ficha e o seu historial.
+- Inscrever e remover sócios do clubeTorna um cliente sócio do clube a partir da sua ficha, ou remove-o.
 - Relatório de clientesAbre o relatório de clientes.
+- Relatório de ajustes de pontosAbre a lista dos ajustes de pontos feitos manualmente.
 
 ###### Processo clínico e consentimentos · 4
 
@@ -1890,13 +1909,13 @@ Para o utilizador do tablet da receção: espera no ecrã de assinaturas e recol
 
 ##### Clientes
 
-11 permissões
+13 permissões
 
 Função de módulo
 
 Função de módulo, para quem tem de poder fazer tudo o que diz respeito às fichas de clientes. Leva todas as permissões não sensíveis do seu módulo, e só essas.
 
-###### Clientes · 11
+###### Clientes · 13
 
 - Ver as fichas de clientesAbre a pesquisa de clientes e a ficha de cada um.
 - Registar clientesPermite usar o botão para criar novos clientes.
@@ -1908,7 +1927,9 @@ Função de módulo, para quem tem de poder fazer tudo o que diz respeito às fi
 - Apagar os dados de clientes que o peçamDireito ao apagamento: apaga os dados pessoais da pessoa e anonimiza a sua ficha.
 - Descarregar o historial de uma pessoaPermite descarregar em PDF o historial da pessoa para lho entregar.
 - Ver os pontos dos clientesMostra o saldo de pontos de cada ficha e o seu historial.
+- Inscrever e remover sócios do clubeTorna um cliente sócio do clube a partir da sua ficha, ou remove-o.
 - Relatório de clientesAbre o relatório de clientes.
+- Relatório de ajustes de pontosAbre a lista dos ajustes de pontos feitos manualmente.
 
 ##### Catálogo
 
@@ -2189,8 +2210,10 @@ Todas as permissões numa só tabela. Uma marca (✓) quer dizer que a função 
 | Descarregar o historial de uma pessoa |  |  |  |  |  |  | Clientes |
 | Exportar a lista de clientes |  |  |  |  |  |  | *sensível* |
 | Ver os pontos dos clientes | ✓ | ✓ | ✓ |  |  |  | Clientes |
+| Inscrever e remover sócios do clube | ✓ |  | ✓ |  |  |  | Clientes |
 | Ajustar pontos manualmente |  |  |  |  |  |  | *sensível* |
 | Relatório de clientes |  |  | ✓ |  |  |  | Clientes |
+| Relatório de ajustes de pontos |  |  | ✓ |  |  |  | Clientes |
 | Importar de outro programa |  |  |  |  |  |  | *sensível* |
 | Processo clínico e consentimentos |  |  |  |  |  |  |  |
 | Ver o processo clínico |  | ✓ |  |  |  |  | Histórico clínico |
