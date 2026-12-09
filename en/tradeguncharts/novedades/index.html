@@ -679,6 +679,7 @@ footer{
   <h2>What's new in TradegunCharts</h2>
   <p>Latest first</p>
   <ol>
+    <li><a href="#2026-12-09">9 December 2026</a></li>
     <li><a href="#2026-12-07">7 December 2026</a></li>
     <li><a href="#2026-12-04">4 December 2026</a></li>
     <li><a href="#2026-12-03">3 December 2026</a></li>
@@ -705,10 +706,78 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Bugs fixed</strong>: what failed, and no longer does.</span></li>
 </ul>
 
+<section id="2026-12-09" class="version">
+  <div class="version__cabecera">
+    <h2>9 December 2026</h2>
+    <span class="version__sello">Latest release</span>
+  </div>
+  <p class="version__numero">Version <span translate="no">2.24.2</span></p>
+  <p class="version__numero">Stable on Windows and Linux. macOS stays on 2.10.2.</p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>New features</h3>
+    <h4>Show only one indicator</h4>
+    <ul>
+      <li>Each row in the indicator list has a new button, ◎ "Show only this": it hides the other indicators on that chart and leaves only that one visible, even if it was hidden before.</li>
+      <li>Use "Show the others again" to go back, and they reappear as they were. Each chart has its own mode.</li>
+    </ul>
+
+    <h4>Close an option strategy at market</h4>
+    <ul>
+      <li>A "Close at market" button closes a whole option strategy right away, with no price calculation. It is on the position card, in the close dialog, and in "Modify closing order".</li>
+      <li>It asks for a one-click confirmation, showing the account (live or paper), the legs and the estimated price. It never pays more than the strategy can be worth at expiry.</li>
+      <li>If a closing order for that strategy already exists, it updates it instead of opening another. If there are several, or the broker's platform placed it, it touches nothing and explains why.</li>
+    </ul>
+
+    <h4>Fibonacci levels per drawing</h4>
+    <ul>
+      <li>Each Fibonacci, retracement and extension, has its own levels, each with its value, its "Show" checkbox and its color. They are visible live on the chart, and Cancel undoes everything.</li>
+      <li>"Reset levels to defaults" restores the factory levels, which are today's: if you don't touch them, nothing changes.</li>
+      <li>Named templates also save the levels. Your earlier drawings don't change.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Improvements</h3>
+    <h4>Fibonacci labels to the right of the last point</h4>
+    <ul>
+      <li>Each level label goes to the right of the drawing's last point, at the same height. If it doesn't fit, it sticks to the price axis, as before.</li>
+      <li>If the last point is out of view, the label is still visible.</li>
+    </ul>
+
+    <h4>The HUD trend follows market structure</h4>
+    <ul>
+      <li>In a pullback, the "Regime" box says "Bullish pullback" or "Bearish pullback" in amber, instead of "Trend", and each arrow's tooltip shows the price at which the trend would change.</li>
+      <li>A timeframe flips when price breaks its internal structure against it, without waiting to break the 50-bar swing. If the swing breaks, the swing wins.</li>
+      <li>Ease signals with "Only with the trend" use that same direction, so they may fall on a different candle.</li>
+    </ul>
+
+    <h4>MBO, with a shorter name</h4>
+    <ul>
+      <li>The indicator is now called just "MBO" in the catalog and in the legend. Saved charts still load it as before.</li>
+    </ul>
+
+    <h4>Safe loss blocked in the order</h4>
+    <ul>
+      <li>If you pay more than a strategy can be worth at most at expiry, the order warns you and is not sent. Validation with the broker is still available.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Bugs fixed</h3>
+    <ul>
+      <li>When you mark an iron condor on the chart, the order of the clicks no longer matters: each price goes to its leg by position. Before, marked in another order, it came out as an inverted spread with a safe loss.</li>
+      <li>The Sweep detector only marks wick sweeps, at candle close. Before, it also marked while the candle was still forming, and when the body closed beyond the level, which is really a break.</li>
+      <li>Switch descriptions are now shown in full, as in "Automatic exits": before, they were cut off on the right.</li>
+      <li>An option leg with no bid or ask no longer shows an old mid price: it shows an estimated value, marked as such, or "no price" if it cannot be calculated.</li>
+    </ul>
+  </div>
+
+</section>
+
 <section id="2026-12-07" class="version">
   <div class="version__cabecera">
     <h2>7 December 2026</h2>
-    <span class="version__sello">Latest release</span>
   </div>
   <p class="version__numero">Version <span translate="no">2.21.3</span></p>
   <p class="version__numero">Stable on Windows and Linux. macOS stays on 2.10.2.</p>
