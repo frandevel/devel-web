@@ -711,11 +711,40 @@ footer{
     <h2>9 December 2026</h2>
     <span class="version__sello">Latest release</span>
   </div>
-  <p class="version__numero">Version <span translate="no">2.24.2</span></p>
-  <p class="version__numero">Stable on Windows, Linux and macOS.</p>
+  <p class="version__numero">Version <span translate="no">2.34.0</span></p>
+  <p class="version__numero">Stable on Windows, Linux, macOS Intel and macOS Apple Silicon.</p>
 
   <div class="grupo grupo--nuevo">
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>New features</h3>
+    <h4>Strategies as JavaScript packages</h4>
+    <ul>
+      <li>Strategies are imported as packages from the new «Strategy packages» screen: there you see the list, adjust each strategy's parameters and remove it whenever you like.</li>
+      <li>An imported strategy appears in the chart's catalogue and starts like any other, in simulation or live with the usual Play button.</li>
+      <li>The «Strategy Replay» tests it with its parameters and with the same safeguards as live trading. Before installing, the app checks the package; if something fails, the message says what happened and what to do.</li>
+      <li>All of this is available from the Desk plan.</li>
+    </ul>
+
+    <h4>No built-in strategies any more</h4>
+    <ul>
+      <li>Strong OB, Ranges and breakouts, E/R Strategy and Portfolio hedge are retired. The Strong OB indicator on the chart stays.</li>
+      <li>If one was active on a chart, it does not start when the app opens, and the app warns you with its name. If the hedge had real contracts open, the warning says they are still at your broker: you close them yourself, because the app does not touch anything that remains open.</li>
+      <li>To use one of them again, you need to import it as a JavaScript package.</li>
+    </ul>
+
+    <h4>Tick backtest: import, export and download</h4>
+    <ul>
+      <li>The Strategy Replay uses the ticks the app has stored: those it records while open and those you import. When you pick an instrument you see the tick range and the business days without data.</li>
+      <li>Import: .csv, .csv.gz or .zip files, with a preview first. A row with an error is reported by its line number and the rest are imported. A day that already has more trades stored is not overwritten.</li>
+      <li>Export: saves an instrument's ticks between two dates to a folder or a .zip, with a README explaining how to import them again.</li>
+      <li>Download between dates: if you have a data connection, it downloads the missing days, stores them and starts the backtest. Before starting, it shows its limitations, and you can cancel without losing what was already downloaded.</li>
+    </ul>
+
+    <h4>Maximum risk per trade</h4>
+    <ul>
+      <li>Each strategy has a new setting: the maximum risk per trade, in stop ticks. The default is 0 (no limit), so nothing changes until you set it.</li>
+      <li>With a value set, an entry whose stop is further away is not placed, and the log says why. It works the same live and in the Replay.</li>
+    </ul>
+
     <h4>Show only one indicator</h4>
     <ul>
       <li>Each row in the indicator list has a new button, ◎ "Show only this": it hides the other indicators on that chart and leaves only that one visible, even if it was hidden before.</li>
@@ -739,6 +768,24 @@ footer{
 
   <div class="grupo grupo--mejora">
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Improvements</h3>
+    <h4>What your plan does not include is shown, but disabled</h4>
+    <ul>
+      <li>Menu entries and buttons your plan does not include appear disabled, with a padlock. Hovering over them says which plan includes them.</li>
+      <li>On the Essential plan, «New window» is disabled once you reach three chart windows.</li>
+      <li>«Help → View plans…» opens the pricing page in your browser.</li>
+    </ul>
+
+    <h4>Contract change on the Sunday before expiry</h4>
+    <ul>
+      <li>The next contract becomes the one traded from the Sunday before the Friday expiry of the current one.</li>
+    </ul>
+
+    <h4>Clearer Strategy Replay</h4>
+    <ul>
+      <li>The default starting capital is $10,000 and is shown in the «Strategy» section, with its help text.</li>
+      <li>The instrument is chosen from a list, and the results curve shows dates and dollar amounts; hovering shows the day's result and its trades.</li>
+    </ul>
+
     <h4>Fibonacci labels to the right of the last point</h4>
     <ul>
       <li>Each level label goes to the right of the drawing's last point, at the same height. If it doesn't fit, it sticks to the price axis, as before.</li>
@@ -766,6 +813,7 @@ footer{
   <div class="grupo grupo--arreglo">
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Bugs fixed</h3>
     <ul>
+      <li>Security: SQLite, the database the app uses, is updated and a known vulnerability is closed. Your data and licences open as before.</li>
       <li>When you mark an iron condor on the chart, the order of the clicks no longer matters: each price goes to its leg by position. Before, marked in another order, it came out as an inverted spread with a safe loss.</li>
       <li>The Sweep detector only marks wick sweeps, at candle close. Before, it also marked while the candle was still forming, and when the body closed beyond the level, which is really a break.</li>
       <li>Switch descriptions are now shown in full, as in "Automatic exits": before, they were cut off on the right.</li>

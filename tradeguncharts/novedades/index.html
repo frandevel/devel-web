@@ -714,11 +714,40 @@ footer{
     <h2>9 de diciembre de 2026</h2>
     <span class="version__sello">Última versión</span>
   </div>
-  <p class="version__numero">Versión <span translate="no">2.24.2</span></p>
-  <p class="version__numero">Estable en Windows, Linux y macOS.</p>
+  <p class="version__numero">Versión <span translate="no">2.34.0</span></p>
+  <p class="version__numero">Estable en Windows, Linux, macOS Intel y macOS Apple Silicon.</p>
 
   <div class="grupo grupo--nuevo">
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>Nuevas características</h3>
+    <h4>Estrategias como paquetes JavaScript</h4>
+    <ul>
+      <li>Las estrategias se importan como paquetes desde la nueva pantalla «Paquetes de estrategias»: ahí ves la lista, ajustas los parámetros de cada una y las quitas cuando quieras.</li>
+      <li>Una estrategia importada aparece en el catálogo del gráfico y se pone en marcha como cualquier otra, en simulado o en real con el Play de siempre.</li>
+      <li>El «Replay de estrategias» la prueba con sus parámetros y con los mismos frenos que en vivo. Antes de instalar, la app revisa el paquete; si algo falla, el mensaje dice qué ha pasado y qué hacer.</li>
+      <li>Todo esto está disponible desde el plan Desk.</li>
+    </ul>
+
+    <h4>Ya no vienen estrategias incluidas</h4>
+    <ul>
+      <li>Se retiran Strong OB, Rangos y rupturas, Estrategia E/R y Cobertura de cartera. El indicador Strong OB del gráfico se mantiene.</li>
+      <li>Si alguna estaba activa en un gráfico, no se activa al arrancar y la app avisa con su nombre. Si la cobertura tenía contratos reales abiertos, el aviso dice que siguen en tu bróker: los cierras tú, porque la app no toca lo que sigue abierto.</li>
+      <li>Para volver a usar una de ellas, hace falta importarla como paquete JavaScript.</li>
+    </ul>
+
+    <h4>Backtest por ticks: importar, exportar y descargar</h4>
+    <ul>
+      <li>El Replay de estrategias usa los ticks que la app tiene guardados, los que graba mientras está abierta y los que importes. Al elegir instrumento ves el rango de ticks y los días laborables sin datos.</li>
+      <li>Importar: ficheros .csv, .csv.gz o .zip, con vista previa antes. Una fila con error se indica por su línea y las demás se importan. Un día que ya tiene más operaciones guardadas no se pisa.</li>
+      <li>Exportar: guarda los ticks de un instrumento entre dos fechas en una carpeta o en un .zip, con un LEEME que explica cómo volver a importarlo.</li>
+      <li>Descargar entre fechas: si tienes una conexión de datos, baja los días que falten, los guarda y lanza el backtest. Antes muestra sus limitaciones, y se puede cancelar sin perder lo ya bajado.</li>
+    </ul>
+
+    <h4>Riesgo máximo por operación</h4>
+    <ul>
+      <li>Cada estrategia tiene un ajuste nuevo: el riesgo máximo por operación, en ticks de stop. Por defecto es 0 (sin tope), así que no cambia nada hasta que lo pongas.</li>
+      <li>Con un valor, una entrada cuyo stop quede más lejos no se coloca, y el registro dice por qué. Vale igual en vivo y en el Replay.</li>
+    </ul>
+
     <h4>Ver solo un indicador</h4>
     <ul>
       <li>Cada fila de la lista de indicadores tiene un botón nuevo, ◎ «Ver solo este»: oculta los demás indicadores de ese gráfico y deja visible solo ese, aunque antes estuviera oculto.</li>
@@ -742,6 +771,24 @@ footer{
 
   <div class="grupo grupo--mejora">
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Mejoras</h3>
+    <h4>Lo que tu plan no incluye se ve, pero desactivado</h4>
+    <ul>
+      <li>Las entradas del menú y los botones que tu plan no incluye salen desactivadas, con un candado. Al pasar el ratón por encima dicen en qué plan están.</li>
+      <li>Con el plan Essential, «Nueva ventana» se desactiva al llegar a tres ventanas de gráfico.</li>
+      <li>«Ayuda → Ver planes…» abre la página de precios en el navegador.</li>
+    </ul>
+
+    <h4>Cambio de contrato el domingo anterior al vencimiento</h4>
+    <ul>
+      <li>El contrato siguiente pasa a ser el que se opera desde el domingo anterior al viernes de vencimiento del actual.</li>
+    </ul>
+
+    <h4>Replay de estrategias más claro</h4>
+    <ul>
+      <li>El capital inicial por defecto es de 10 000 $ y se ve en la sección «Estrategia», con su ayuda.</li>
+      <li>El instrumento se elige de una lista, y la curva de resultado tiene fechas e importes en dólares; al pasar el ratón ves el resultado del día y sus operaciones.</li>
+    </ul>
+
     <h4>Etiquetas de Fibonacci a la derecha del último punto</h4>
     <ul>
       <li>Cada etiqueta de nivel va a la derecha del último punto del dibujo, a su misma altura. Si no cabe, se pega al eje de precios, como antes.</li>
@@ -769,6 +816,7 @@ footer{
   <div class="grupo grupo--arreglo">
     <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Errores corregidos</h3>
     <ul>
+      <li>Seguridad: se actualiza SQLite, la base de datos que usa la app, y se cierra una vulnerabilidad conocida. Tus datos y tus licencias se abren igual.</li>
       <li>Al marcar un iron condor desde el gráfico, el orden de los clics ya no importa: cada precio va a su pata por su posición. Antes, marcado en otro orden, salía un spread al revés con pérdida segura.</li>
       <li>El Sweep detector solo marca barridos de mecha, a cierre de vela. Antes marcaba también con la vela aún en formación, y cuando el cuerpo cerraba más allá del nivel, que en realidad es una ruptura.</li>
       <li>Las descripciones de los interruptores, como en «Salidas automáticas», se leen completas: antes se cortaban por la derecha.</li>
