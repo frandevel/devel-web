@@ -2352,6 +2352,33 @@ footer{
     data, a forma de pagamento, o montante e quem cobrou cada um. A ficha do cliente e o painel inicial mostram
     sempre o que falta cobrar, já descontados os pagamentos parciais.
   </p>
+  <p id="recibos-de-pago">
+    <strong>Antes de saldar, o programa pede confirmação.</strong> Ao premir <em>Cobrar</em> aparece um segundo passo no mesmo diálogo, por exemplo <em>Vai cobrar 905,00 € em numerário e a dívida fica saldada</em>, ou
+    <em>…ficam 505,00 € em dívida</em> se se cobrar menos. Lembra que <em>Valor a cobrar</em> serve para cobrar menos e mostra o desconto em euros. Se o valor for 0 €, o aviso fica vermelho, é preciso marcar uma caixa e o botão diz <em>Saldar sem cobrar</em>: assim uma dívida não se salda por um descuido ao teclar.
+  </p>
+
+  <p>
+    <strong>Cada pagamento de uma dívida com pagamentos parciais, também o último, tem o seu recibo.</strong> Chama-se
+    <em>Recibo de pagamento por conta · Não é uma fatura</em>, leva o número <em>RP-ano-número</em> (com série própria por centro) e sai com três botões: <em>Descarregar PDF</em>, <em>Imprimir talão</em> (80 mm) e
+    <em>Imprimir A4</em>. Nada se imprime sozinho. Se voltar a sair do histórico, leva a marca
+    <em>DUPLICADO</em> com a data de impressão, e o de uma cobrança anulada leva <em>ANULADO</em>. A fatura não muda: emite-se ao fazer a venda, e ao saldar só se gera uma retificativa se o desconto alterou os valores.
+  </p>
+
+  <p>
+    <strong>Pagamentos de uma dívida.</strong> No histórico de visitas da ficha do cliente e em <em>Valores em dívida</em>, o botão <em>Pagamentos (N)</em> o botão abre os pagamentos dentro da visita, com os seus recibos e o comprovativo A4 de tudo o que foi cobrado. É preciso a permissão <a href="#perm-debts-payments-view">«Ver pagamentos de dívidas»</a>; sem ela, o botão não aparece. No telemóvel cada pagamento é um cartão.
+  </p>
+
+  <p>
+    <strong>Anular uma cobrança</strong> serve para um erro de registo: não move dinheiro, só se pode anular o último pagamento, é preciso escrever o motivo e a visita volta a <em>Valores em dívida</em>. Se o caixa desse dia já está fechado, não se mexe nele e o ajuste vai para o caixa de hoje. O pagamento anulado fica riscado, com quem o anulou, quando e porquê. Não se pode anular se houver uma devolução posterior (anula-se primeiro essa), nem um pagamento online. É preciso a permissão <a href="#perm-debts-payments-void">«Anular cobranças»</a>.
+  </p>
+
+  <p>
+    <strong>Devolver um pagamento</strong> tira o dinheiro do caixa de hoje, deixa o serviço como feito e emite um recibo negativo ligado ao original, que passa a <em>Devolvido</em>. Nunca se pode devolver mais do que foi pago, é preciso indicar o motivo e pode usar-se outra forma de pagamento. Se o caixa de hoje estiver fechado, é rejeitado. Uma devolução errada pode anular-se (só a última). No histórico, o antigo botão <em>Reembolsar</em> passa a chamar-se <em>Reembolsar serviço</em>. É preciso a permissão <a href="#perm-debts-payments-refund">«Devolver pagamentos»</a>.
+  </p>
+
+  <p>
+    <strong>O relatório «Cobranças de dívidas».</strong> Em <em>Relatórios</em>: filtra por datas, cliente e forma de pagamento e dá os totais por forma de pagamento. As cobranças anuladas aparecem riscadas e não somam; as devoluções aparecem em negativo. Exporta-se para Excel e PDF. É preciso a permissão <a href="#perm-debts-payments-view">«Ver pagamentos de dívidas»</a>.
+  </p>
   <p id="quien-cobro">
     <strong>Quem cobrou.</strong> Cada cobrança guarda o utilizador com que foi feita —o da sessão, não o que se
     escreva em algum sítio—: a venda do TPV (com ou sem marcação, com qualquer forma de pagamento, <em>Oferta</em>
@@ -3550,6 +3577,9 @@ footer{
   <ul>
     <li><a href="#perm-customers-export">«Exportar a lista de clientes»</a>: leva a lista inteira de clientes com os seus dados de contacto.</li>
     <li><a href="#perm-club-credits-adjust">«Ajustar pontos à mão»</a>: permite oferecer ou retirar pontos sem uma compra por trás.</li>
+    <li><a href="#perm-debts-payments-view">«Ver pagamentos de dívidas»</a>: mostra os pagamentos e recibos das dívidas, com os valores de cada cobrança.</li>
+    <li><a href="#perm-debts-payments-void">«Anular cobranças»</a>: anula uma cobrança de uma dívida e volta a abri-la.</li>
+    <li><a href="#perm-debts-payments-refund">«Devolver pagamentos»</a>: devolve dinheiro de uma cobrança de uma dívida e tira-o do caixa de hoje.</li>
     <li><a href="#perm-time-entries-export">«Exportar o registo de jornada»</a>: tira o registo de jornada de toda a equipa.</li>
     <li><a href="#perm-time-entries-access-links">«Dar acesso ao registo de jornada»</a>: abre o registo de jornada a pessoas de fora do centro através de uma ligação.</li>
     <li><a href="#perm-maintenance-access-links">«Dar acesso ao livro de manutenção»</a>: abre o livro de manutenção a pessoas de fora do centro através de uma ligação.</li>
@@ -3693,6 +3723,9 @@ footer{
     <tr id="perm-dashboard-cash"><td><strong>Ver a caixa no Início</strong></td><td>Mostra no Início o cartão com o cobrado hoje e no mês, por forma de pagamento. Não abre o TPV nem o relatório de caixa: isso continua em «Cobrar no TPV» e «Totais do dia».</td><td><a href="#rol-recepcion">Receção</a>, <a href="#rol-direccion">Direção</a>, <a href="#rol-caja">Caixa</a></td></tr>
     <tr id="perm-debts-view"><td><strong>Ver os valores em dívida</strong></td><td>Abre o ecrã dos valores em dívida e mostra de que serviços é cada dívida. Saldar uma dívida é uma permissão à parte: «Saldar uma dívida».</td><td><a href="#rol-recepcion">Receção</a>, <a href="#rol-direccion">Direção</a>, <a href="#rol-caja">Caixa</a></td></tr>
     <tr id="perm-debts-settle"><td><strong>Liquidar uma dívida</strong></td><td>Permite usar o botão de saldar uma dívida.</td><td><a href="#rol-recepcion">Receção</a>, <a href="#rol-direccion">Direção</a>, <a href="#rol-caja">Caixa</a></td></tr>
+    <tr id="perm-debts-payments-view"><td><strong>Ver pagamentos de dívidas</strong></td><td>Mostra o botão «Pagamentos» no histórico do cliente e nas cobranças pendentes, com o recibo de cada pagamento, o comprovativo e o relatório «Cobranças de dívidas». Não permite anular nem devolver.</td><td><strong><a href="#roles-sensibles">Sensível</a>:</strong> apenas o Administrador do sistema</td></tr>
+    <tr id="perm-debts-payments-void"><td><strong>Anular cobranças</strong></td><td>Anula a última cobrança de uma dívida registada por engano e reabre-a. Não move dinheiro e fica registado quem a anulou e porquê.</td><td><strong><a href="#roles-sensibles">Sensível</a>:</strong> apenas o Administrador do sistema</td></tr>
+    <tr id="perm-debts-payments-refund"><td><strong>Devolver pagamentos</strong></td><td>Devolve dinheiro de um pagamento de uma dívida com um recibo negativo. O dinheiro sai do caixa de hoje e o serviço fica feito.</td><td><strong><a href="#roles-sensibles">Sensível</a>:</strong> apenas o Administrador do sistema</td></tr>
     <tr id="perm-cash-close"><td><strong>Acertar e fechar a caixa</strong></td><td>Abre a caixa do dia para contar o dinheiro e os talões de cartão, e permite fechá-la.</td><td><a href="#rol-recepcion">Receção</a>, <a href="#rol-direccion">Direção</a>, <a href="#rol-caja">Caixa</a></td></tr>
     <tr id="perm-cash-reopen"><td><strong>Reabrir uma caixa fechada</strong></td><td>Permite voltar a abrir a caixa de um dia já fechado para a corrigir. Fica registado quem a reabriu.</td><td><a href="#rol-direccion">Direção</a>, <a href="#rol-caja">Caixa</a></td></tr>
     <tr id="perm-visits-view"><td><strong>Ver as visitas cobradas</strong></td><td>Consulta as visitas já cobradas e o seu detalhe.</td><td><a href="#rol-direccion">Direção</a>, <a href="#rol-caja">Caixa</a></td></tr>
@@ -4353,8 +4386,8 @@ footer{
 
   <article class="rol-card r-administrador-del-sistema familia-admin" id="rol-administrador-del-sistema">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Administrador do sistema</h5><span class="rc-cuenta">121 permissões</span><span class="rc-familia">Função de sistema</span></div>
-      <p class="rc-para">Para quem responde por todo o centro: leva tudo, incluindo as permissões sensíveis. Traz <strong>as 121 permissões</strong> e é a única função de fábrica que traz as 13 permissões <a href="#roles-sensibles">sensíveis</a>. Uma permissão nova chega-lhe sozinha.</p>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Administrador do sistema</h5><span class="rc-cuenta">124 permissões</span><span class="rc-familia">Função de sistema</span></div>
+      <p class="rc-para">Para quem responde por todo o centro: leva tudo, incluindo as permissões sensíveis. Traz <strong>as 124 permissões</strong> e é o único papel de fábrica que traz os 16 <a href="#roles-sensibles">sensíveis</a>. Uma permissão nova chega-lhe sozinha.</p>
     </header>
     <div class="rc-cuerpo">
       <p class="rc-nota">Para não repetir a tabela inteira, aqui vão só as sensíveis. Todas as outras estão na <a href="#roles-permisos">tabela por módulo</a>.</p>
@@ -4367,6 +4400,12 @@ footer{
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Processo clínico e consentimentos</a> <span class="n">· 1</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-centre-record-accesses">Quem abriu que processo</a><span class="insignia">sensível</span><span class="rc-desc">Mostra quem abriu a ficha ou o processo clínico de cada pessoa, e quando.</span></li>
+      </ul>
+      <h6 class="rc-modulo"><a href="#permisos-caja">Caixa</a> <span class="n">· 3</span></h6>
+      <ul class="rc-lista">
+        <li class="rc-perm"><a href="#perm-debts-payments-view">Ver pagamentos de dívidas</a><span class="insignia">sensível</span><span class="rc-desc">Mostra o botão «Pagamentos» no histórico do cliente e nas cobranças pendentes, com o recibo de cada pagamento, o comprovativo e o relatório «Cobranças de dívidas». Não permite anular nem devolver.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-void">Anular cobranças</a><span class="insignia">sensível</span><span class="rc-desc">Anula a última cobrança de uma dívida registada por engano e reabre-a. Não move dinheiro e fica registado quem a anulou e porquê.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-refund">Devolver pagamentos</a><span class="insignia">sensível</span><span class="rc-desc">Devolve dinheiro de um pagamento de uma dívida com um recibo negativo. O dinheiro sai do caixa de hoje e o serviço fica feito.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-facturacion">Faturação</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -4401,14 +4440,14 @@ footer{
   <h4 id="roles-adicionales">Permissões adicionais: as que nenhuma função de fábrica traz</h4>
 
   <p>
-    Das 121 permissões, <strong>14</strong> nenhuma função de fábrica as traz, só o Administrador do sistema. Se alguém precisar delas, <strong>cria-se uma função à medida</strong> com essas permissões (<a href="#roles-paso-a-paso">como se cria uma função</a>) e atribui-se a essa pessoa em
+    Das 124 permissões, <strong>17</strong> nenhuma função de fábrica as traz, só o Administrador do sistema. Se alguém precisar delas, <strong>cria-se uma função à medida</strong> com essas permissões (<a href="#roles-paso-a-paso">como se cria uma função</a>) e atribui-se a essa pessoa em
     <strong>Administração → Utilizadores</strong>. As sensíveis levam o distintivo e convém dá-las apenas a quem dirige o centro.
   </p>
 
   <article class="rol-card r-adicionales familia-adicional" id="permisos-adicionales">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Permissões adicionais</h5><span class="rc-cuenta">14 permissões</span><span class="rc-familia">Nenhuma função as traz</span></div>
-      <p class="rc-para">13 são <a href="#roles-sensibles">sensíveis</a> e outra é uma permissão corrente de um módulo que não tem função própria.</p>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Permissões adicionais</h5><span class="rc-cuenta">17 permissões</span><span class="rc-familia">Nenhuma função as traz</span></div>
+      <p class="rc-para">16 são <a href="#roles-sensibles">sensíveis</a> e outra é uma permissão corrente de um módulo que não tem função própria.</p>
     </header>
     <div class="rc-cuerpo">
       <h6 class="rc-modulo"><a href="#permisos-clientes">Clientes</a> <span class="n">· 3</span></h6>
@@ -4420,6 +4459,12 @@ footer{
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Processo clínico e consentimentos</a> <span class="n">· 1</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-centre-record-accesses">Quem abriu que processo</a><span class="insignia">sensível</span><span class="rc-desc">Mostra quem abriu a ficha ou o processo clínico de cada pessoa, e quando.</span></li>
+      </ul>
+      <h6 class="rc-modulo"><a href="#permisos-caja">Caixa</a> <span class="n">· 3</span></h6>
+      <ul class="rc-lista">
+        <li class="rc-perm"><a href="#perm-debts-payments-view">Ver pagamentos de dívidas</a><span class="insignia">sensível</span><span class="rc-desc">Mostra o botão «Pagamentos» no histórico do cliente e nas cobranças pendentes, com o recibo de cada pagamento, o comprovativo e o relatório «Cobranças de dívidas». Não permite anular nem devolver.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-void">Anular cobranças</a><span class="insignia">sensível</span><span class="rc-desc">Anula a última cobrança de uma dívida registada por engano e reabre-a. Não move dinheiro e fica registado quem a anulou e porquê.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-refund">Devolver pagamentos</a><span class="insignia">sensível</span><span class="rc-desc">Devolve dinheiro de um pagamento de uma dívida com um recibo negativo. O dinheiro sai do caixa de hoje e o serviço fica feito.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-facturacion">Faturação</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -4513,6 +4558,9 @@ footer{
     <tr><td><a href="#perm-dashboard-cash">Ver a caixa no Início</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caixa</a></td></tr>
     <tr><td><a href="#perm-debts-view">Ver os valores em dívida</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caixa</a></td></tr>
     <tr><td><a href="#perm-debts-settle">Liquidar uma dívida</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caixa</a></td></tr>
+    <tr><td><a href="#perm-debts-payments-view">Ver pagamentos de dívidas</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensível</em></td></tr>
+    <tr><td><a href="#perm-debts-payments-void">Anular cobranças</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensível</em></td></tr>
+    <tr><td><a href="#perm-debts-payments-refund">Devolver pagamentos</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensível</em></td></tr>
     <tr><td><a href="#perm-cash-close">Acertar e fechar a caixa</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caixa</a></td></tr>
     <tr><td><a href="#perm-cash-reopen">Reabrir uma caixa fechada</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caixa</a></td></tr>
     <tr><td><a href="#perm-visits-view">Ver as visitas cobradas</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caixa</a></td></tr>

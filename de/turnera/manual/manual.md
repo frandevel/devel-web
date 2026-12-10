@@ -725,6 +725,18 @@ Hier stehen die Besuche, die ohne Bezahlung behandelt wurden. Ein Klick öffnet 
 
 **Eine offene Forderung kann in einer oder mehreren Zahlungen beglichen werden.** Im Zahlungsdialog erscheint das Feld *Zu kassierender Betrag* mit dem gesamten offenen Betrag; geben Sie weniger ein, wird eine **Teilzahlung** und die Schaltfläche lautet dann *Kassieren* gefolgt vom Betrag. Die Forderung bleibt in der Liste mit dem, was noch zu zahlen ist, und darunter dem, was *angezahlt*; mit der Schaltfläche *Teilzahlungen ansehen* sieht man Datum, Zahlungsart, Betrag und wer jede kassiert hat. Die Kundenakte und die Startseite zeigen immer, was noch offen ist, abzüglich der Teilzahlungen.
 
+**Vor dem Begleichen verlangt das Programm eine Bestätigung.** Beim Klicken auf *Kassieren* erscheint im selben Dialog ein zweiter Schritt, zum Beispiel *Sie kassieren 905,00 € in bar und die Schuld ist beglichen* oder *…505,00 € bleiben offen* wenn weniger kassiert wird. Er erinnert daran, dass *Zu kassierender Betrag* dazu dient, weniger zu kassieren, und zeigt den Rabatt in Euro. Bei 0 € wird der Hinweis rot, ein Kästchen muss angehakt werden und die Schaltfläche heißt *Ohne Kassieren begleichen*: So wird eine Schuld nicht durch einen Tippfehler beglichen.
+
+**Jede Zahlung einer Schuld mit Teilzahlungen, auch die letzte, hat ihren Beleg.** Er heißt *Beleg über Zahlung auf Rechnung · Keine Rechnung*, trägt die Nummer *RP-Jahr-Nummer* (mit eigener Serie je Zentrum) und wird mit drei Schaltflächen ausgegeben: *PDF herunterladen*, *Beleg drucken* (80 mm) und *A4 drucken*. Es wird nichts von selbst gedruckt. Wird er aus dem Verlauf erneut ausgegeben, trägt er den Vermerk *DUPLIKAT* mit dem Druckdatum, und der einer stornierten Zahlung trägt *STORNIERT*. Die Rechnung ändert sich nicht: Sie wird beim Verkauf ausgestellt, und beim Begleichen entsteht nur dann eine Korrekturrechnung, wenn der Rabatt die Beträge verändert hat.
+
+**Zahlungen einer Schuld.** Im Besuchsverlauf der Kundenakte und in *Offene Zahlungen*mit der Schaltfläche *Zahlungen (N)* die Schaltfläche klappt die Zahlungen innerhalb des Besuchs auf, mit ihren Belegen und dem A4-Nachweis über alles Kassierte. Erforderlich ist die Berechtigung «Schuldenzahlungen ansehen»; ohne sie erscheint die Schaltfläche nicht. Auf dem Handy ist jede Zahlung eine Karte.
+
+**Eine Zahlung stornieren** dient bei einem Erfassungsfehler: Es bewegt sich kein Geld, nur die letzte Zahlung kann storniert werden, ein Grund ist anzugeben und der Besuch kehrt zurück zu *Offene Zahlungen*. Ist die Kasse dieses Tages schon abgeschlossen, wird sie nicht angefasst und die Korrektur geht in die heutige Kasse. Die stornierte Zahlung bleibt durchgestrichen stehen, mit Angabe, wer sie wann und warum storniert hat. Sie lässt sich nicht stornieren, wenn eine Erstattung folgt (zuerst diese stornieren), und auch keine Online-Zahlung. Erforderlich ist die Berechtigung «Zahlungen stornieren».
+
+**Eine Zahlung erstatten** entnimmt das Geld der heutigen Kasse, lässt die Leistung als erbracht stehen und stellt einen negativen Beleg aus, der mit dem Original verknüpft ist; dieses wird zu *Zurückgebucht*. Mehr als bezahlt wurde, kann nie erstattet werden, ein Grund ist anzugeben und eine andere Zahlungsart ist möglich. Ist die heutige Kasse abgeschlossen, wird abgelehnt. Eine falsche Erstattung kann storniert werden (nur die letzte). Im Verlauf heißt die frühere Schaltfläche *Erstatten* heißt jetzt *Leistung erstatten*. Erforderlich ist die Berechtigung «Zahlungen erstatten».
+
+**Der Bericht «Schuldenzahlungen».** Unter *Berichte*: filtert nach Datum, Kunde und Zahlungsart und liefert die Summen je Zahlungsart. Stornierte Zahlungen erscheinen durchgestrichen und zählen nicht mit; Erstattungen erscheinen negativ. Der Export erfolgt nach Excel und PDF. Erforderlich ist die Berechtigung «Schuldenzahlungen ansehen».
+
 **Wer kassiert hat.** Jede Zahlung speichert den Benutzer, mit dem sie erfolgt ist —den der Sitzung, nicht einen irgendwo eingetippten—: den Verkauf an der Kasse (mit oder ohne Termin, mit jeder Zahlungsart, *Geschenk* eingeschlossen), das Kassieren einer Schuld oder einer Rate eines Plans, jede Teilzahlung, die Rückerstattung und den Verkauf eines Geschenkgutscheins. Wer sich an einem *gemeinsamen Arbeitsplatz*angemeldet hat, bei dem wird auch der Name des Platzes gespeichert, und es steht da *Kassiert von: esther (Empfang)*. Was der Kunde über einen Link bezahlt, hat keinen Benutzer: es steht als *Online-Zahlung*. Ein Verkauf, der offen bleibt, hat keinen Kassierer, bis jemand ihn begleicht; eine Rechnung, die in Teilzahlungen bezahlt wurde, zeigt, wer jede kassiert hat. Zu sehen ist es in der *Aufschlüsselung des Kassenabschlusses* (Zahlungen und *Verschenkt*), unter *Teilzahlungen ansehen* und im Besuchsverlauf der Kundenakte unter dem Betrag jedes bezahlten Besuchs —nur für wer Beträge sehen darf—. Was kassiert wurde, bevor diese Angabe gespeichert wurde, zeigt *Nicht erfasst*: Es wird nicht erfunden, wer bereits Kassiertes kassiert hat.
 
 **Rabatt und Gutscheine gelten nicht für eine Teilzahlung: Der Rabatt wird beim Bezahlen des Restbetrags angewendet**, auf das, was noch zu kassieren ist. Ein Konto, das bereits Teilzahlungen hat, akzeptiert ebenfalls keinen Gutschein, und der Rest wird mit Geld bezahlt. Die Rechnung bleibt eine einzige über den Gesamtbetrag des Verkaufs: Teilzahlungen erzeugen keine neuen Rechnungen, und Rechnung und Punkte nehmen ihren üblichen Lauf, wenn das ganze Konto beglichen ist.
@@ -1366,6 +1378,9 @@ Eine Berechtigung ist **sensibel** wenn sie die Daten vieler Menschen auf einen 
 
 - „Liste der Kunden exportieren“: nimmt die gesamte Kundenliste mit ihren Kontaktdaten mit.
 - „Punkte manuell anpassen“: erlaubt es, Punkte ohne zugrunde liegenden Kauf zu verschenken oder abzuziehen.
+- «Schuldenzahlungen ansehen»: zeigt die Zahlungen und Belege der Schulden mit den Beträgen jeder Zahlung.
+- «Zahlungen stornieren»: storniert eine Zahlung einer Schuld und öffnet sie wieder.
+- «Zahlungen erstatten»: erstattet Geld aus einer Zahlung einer Schuld und entnimmt es der heutigen Kasse.
 - „Zeiterfassung exportieren“: gibt die Zeiterfassung der gesamten Belegschaft heraus.
 - „Zugang zur Zeiterfassung geben“: öffnet die Zeiterfassung über einen Link für Personen außerhalb des Zentrums.
 - „Zugang zum Instandhaltungsbuch geben“: öffnet das Wartungsbuch über einen Link für Personen außerhalb des Zentrums.
@@ -1467,6 +1482,9 @@ Zu einem Modul: Terminkalender · Kunden · Patientenakte und Einwilligungserkl�
 | **Kasse auf der Startseite sehen** | Zeigt auf der Startseite die Karte mit dem heute und im Monat Kassierten, nach Zahlungsart. Öffnet weder die Kasse noch den Kassenbericht: Das bleibt bei „An der Kasse kassieren“ und „Tagessummen“. | Empfang, Leitung, Kasse |
 | **Offene Zahlungen ansehen** | Öffnet die Ansicht der offenen Beträge und zeigt, für welche Leistungen jede Schuld ist. Eine Schuld begleichen ist eine eigene Berechtigung: „Eine Schuld begleichen“. | Empfang, Leitung, Kasse |
 | **Eine Schuld begleichen** | Erlaubt die Schaltfläche zum Begleichen einer Schuld. | Empfang, Leitung, Kasse |
+| **Schuldenzahlungen ansehen** | Zeigt die Schaltfläche «Zahlungen» im Kundenverlauf und bei den offenen Zahlungen, mit dem Beleg jeder Zahlung, dem Nachweis und dem Bericht «Schuldenzahlungen». Stornieren und Erstatten erlaubt sie nicht. | **Sensibel:** nur der Systemadministrator |
+| **Zahlungen stornieren** | Storniert die letzte irrtümlich erfasste Zahlung einer Schuld und öffnet sie wieder. Es bewegt kein Geld; es wird festgehalten, wer storniert hat und warum. | **Sensibel:** nur der Systemadministrator |
+| **Zahlungen erstatten** | Erstattet Geld aus einer Schuldenzahlung mit einem negativen Beleg. Das Geld verlässt die heutige Kasse und die Leistung bleibt erbracht. | **Sensibel:** nur der Systemadministrator |
 | **Kasse abrechnen und abschließen** | Öffnet die Tageskasse zum Zählen von Bargeld und Kartenbelegen und erlaubt den Abschluss. | Empfang, Leitung, Kasse |
 | **Abgeschlossene Kasse wieder öffnen** | Erlaubt, die Kasse eines bereits abgeschlossenen Tages zur Korrektur wieder zu öffnen. Es wird festgehalten, wer sie geöffnet hat. | Leitung, Kasse |
 | **Bezahlte Besuche ansehen** | Zeigt die bereits bezahlten Besuche und ihre Details. | Leitung, Kasse |
@@ -2083,11 +2101,11 @@ Modulrolle für alle, die Arbeitskalender, Zeiterfassung und Vorfälle betreuen.
 
 ##### Systemadministrator
 
-121 Berechtigungen
+124 Berechtigungen
 
 Systemrolle
 
-Für alle, die für das ganze Zentrum verantwortlich sind: Sie bringt alles mit, auch die sensiblen Berechtigungen. Sie umfasst **alle 121 Berechtigungen** und ist die einzige Rolle ab Werk, die die 13 sensiblenBerechtigungen mitbringt. Eine neue Berechtigung kommt von selbst dazu.
+Für alle, die für das ganze Zentrum verantwortlich sind: Sie bringt alles mit, auch die sensiblen Berechtigungen. Sie umfasst **alle 124 Berechtigungen** und ist die einzige Standardrolle, die die 16 sensiblenBerechtigungen mitbringt. Eine neue Berechtigung kommt von selbst dazu.
 
 Um nicht die ganze Tabelle zu wiederholen, stehen hier nur die sensiblen. Alle anderen stehen in der Tabelle nach Modulen.
 
@@ -2100,6 +2118,12 @@ Um nicht die ganze Tabelle zu wiederholen, stehen hier nur die sensiblen. Alle a
 ###### Patientenakte und Einwilligungserklärungen · 1
 
 - Wer welche Akte geöffnet hatsensibelZeigt, wer die Karteikarte oder Patientenakte jeder Person geöffnet hat, und wann.
+
+###### Kasse · 3
+
+- Schuldenzahlungen ansehensensibelZeigt die Schaltfläche «Zahlungen» im Kundenverlauf und bei den offenen Zahlungen, mit dem Beleg jeder Zahlung, dem Nachweis und dem Bericht «Schuldenzahlungen». Stornieren und Erstatten erlaubt sie nicht.
+- Zahlungen stornierensensibelStorniert die letzte irrtümlich erfasste Zahlung einer Schuld und öffnet sie wieder. Es bewegt kein Geld; es wird festgehalten, wer storniert hat und warum.
+- Zahlungen erstattensensibelErstattet Geld aus einer Schuldenzahlung mit einem negativen Beleg. Das Geld verlässt die heutige Kasse und die Leistung bleibt erbracht.
 
 ###### Rechnungsstellung · 2
 
@@ -2130,15 +2154,15 @@ Um nicht die ganze Tabelle zu wiederholen, stehen hier nur die sensiblen. Alle a
 
 #### Zusätzliche Berechtigungen: die, die keine Rolle ab Werk mitbringt
 
-Von den 121 Berechtigungen **14** bringt keine Rolle ab Werk mit, nur der Systemadministrator. Wenn jemand sie braucht, **legt man eine eigene Rolle an** mit diesen Berechtigungen (wie man eine Rolle anlegt) und gibt sie dieser Person unter **Verwaltung → Benutzer**. Die sensiblen tragen das Kennzeichen und sollten nur an Personen vergeben werden, die das Zentrum leiten.
+Von den 124 Berechtigungen **17** bringt keine Rolle ab Werk mit, nur der Systemadministrator. Wenn jemand sie braucht, **legt man eine eigene Rolle an** mit diesen Berechtigungen (wie man eine Rolle anlegt) und gibt sie dieser Person unter **Verwaltung → Benutzer**. Die sensiblen tragen das Kennzeichen und sollten nur an Personen vergeben werden, die das Zentrum leiten.
 
 ##### Zusätzliche Berechtigungen
 
-14 Berechtigungen
+17 Berechtigungen
 
 Keine Rolle bringt sie mit
 
-13 sind sensiblen Berechtigungen, und eine weitere ist eine gewöhnliche Berechtigung eines Moduls, das keine eigene Rolle hat.
+16 sind sensiblen Berechtigungen, und eine weitere ist eine gewöhnliche Berechtigung eines Moduls, das keine eigene Rolle hat.
 
 ###### Kunden · 3
 
@@ -2149,6 +2173,12 @@ Keine Rolle bringt sie mit
 ###### Patientenakte und Einwilligungserklärungen · 1
 
 - Wer welche Akte geöffnet hatsensibelZeigt, wer die Karteikarte oder Patientenakte jeder Person geöffnet hat, und wann.
+
+###### Kasse · 3
+
+- Schuldenzahlungen ansehensensibelZeigt die Schaltfläche «Zahlungen» im Kundenverlauf und bei den offenen Zahlungen, mit dem Beleg jeder Zahlung, dem Nachweis und dem Bericht «Schuldenzahlungen». Stornieren und Erstatten erlaubt sie nicht.
+- Zahlungen stornierensensibelStorniert die letzte irrtümlich erfasste Zahlung einer Schuld und öffnet sie wieder. Es bewegt kein Geld; es wird festgehalten, wer storniert hat und warum.
+- Zahlungen erstattensensibelErstattet Geld aus einer Schuldenzahlung mit einem negativen Beleg. Das Geld verlässt die heutige Kasse und die Leistung bleibt erbracht.
 
 ###### Rechnungsstellung · 2
 
@@ -2236,6 +2266,9 @@ Alle Berechtigungen in einer Tabelle. Ein Haken (✓) bedeutet, dass die Rolle d
 | Kasse auf der Startseite sehen | ✓ |  | ✓ |  |  |  | Kasse |
 | Offene Zahlungen ansehen | ✓ |  | ✓ |  |  |  | Kasse |
 | Eine Schuld begleichen | ✓ |  | ✓ |  |  |  | Kasse |
+| Schuldenzahlungen ansehen |  |  |  |  |  |  | *sensibel* |
+| Zahlungen stornieren |  |  |  |  |  |  | *sensibel* |
+| Zahlungen erstatten |  |  |  |  |  |  | *sensibel* |
 | Kasse abrechnen und abschließen | ✓ |  | ✓ |  |  |  | Kasse |
 | Abgeschlossene Kasse wieder öffnen |  |  | ✓ |  |  |  | Kasse |
 | Bezahlte Besuche ansehen |  |  | ✓ |  |  |  | Kasse |

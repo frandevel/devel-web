@@ -2166,6 +2166,33 @@ footer{
     date, the payment method, the amount and who took each one. The client's record and the home panel always show
     what is left to collect, with part payments already deducted.
   </p>
+  <p id="recibos-de-pago">
+    <strong>Before settling, the program asks for confirmation.</strong> When you press <em>Charge</em> a second step appears in the same dialog, for example <em>You are about to collect €905.00 in cash and the debt will be settled</em>, or
+    <em>…€505.00 will remain outstanding</em> if less is collected. It reminds you that <em>Amount to charge</em> can be used to collect less and shows the discount in euros. If the amount is €0, the notice turns red, a box has to be ticked and the button says <em>Settle without charging</em>: that way a debt is never settled by a slip of the keyboard.
+  </p>
+
+  <p>
+    <strong>Every payment of a debt with part payments, the last one too, has its receipt.</strong> It is called
+    <em>Receipt for payment on account · Not an invoice</em>, carries the number <em>RP-year-number</em> (with its own series per centre) and comes with three buttons: <em>Download PDF</em>, <em>Print ticket</em> (80 mm) and
+    <em>Print A4</em>. Nothing is printed by itself. If it is issued again from the history, it carries the mark
+    <em>DUPLICATE</em> with the print date, and the one of a cancelled payment carries <em>CANCELLED</em>. The invoice does not change: it is issued when the sale is made, and when settling only a rectifying invoice is generated if the discount changed the amounts.
+  </p>
+
+  <p>
+    <strong>Payments of a debt.</strong> In the visit history of the customer record and in <em>Unpaid visits</em>, the button <em>Payments (N)</em> the button unfolds the payments inside the visit, with their receipts and the A4 statement of everything collected. The permission is needed: <a href="#perm-debts-payments-view">«View debt payments»</a>; without it, the button does not appear. On a phone each payment is a card.
+  </p>
+
+  <p>
+    <strong>Cancelling a payment</strong> is for a recording mistake: no money moves, only the last payment can be cancelled, a reason has to be written and the visit goes back to <em>Unpaid visits</em>. If the till of that day is already closed, it is not touched and the adjustment goes to today's till. The cancelled payment stays struck through, with who cancelled it, when and why. It cannot be cancelled if a refund follows it (cancel that one first), nor can an online payment. The permission is needed: <a href="#perm-debts-payments-void">«Void payments»</a>.
+  </p>
+
+  <p>
+    <strong>Refunding a payment</strong> takes the money out of today's till, leaves the service as done and issues a negative receipt linked to the original, which becomes <em>Returned</em>. More than what was paid can never be refunded, a reason has to be given and another payment method may be used. If today's till is closed, it is rejected. A wrong refund can be cancelled (only the last one). In the history, the former button <em>Refund</em> is now called <em>Refund service</em>. The permission is needed: <a href="#perm-debts-payments-refund">«Refund payments»</a>.
+  </p>
+
+  <p>
+    <strong>The «Debt payments» report.</strong> In <em>Reports</em>: filters by dates, customer and payment method, and gives the totals per payment method. Cancelled payments appear struck through and do not add up; refunds appear as negatives. It exports to Excel and PDF. The permission is needed: <a href="#perm-debts-payments-view">«View debt payments»</a>.
+  </p>
   <p id="quien-cobro">
     <strong>Who took the payment.</strong> Every payment stores the user who took it —the one logged in, not whatever
     is typed anywhere—: the POS sale (with or without an appointment, with any payment method, <em>Gift</em>
@@ -3254,6 +3281,9 @@ footer{
   <ul>
     <li><a href="#perm-customers-export">“Export the clients list”</a>: takes away the whole list of clients with their contact details.</li>
     <li><a href="#perm-club-credits-adjust">“Adjust points by hand”</a>: allows giving or taking away points with no purchase behind them.</li>
+    <li><a href="#perm-debts-payments-view">«View debt payments»</a>: shows the payments and receipts of debts, with the amounts of each payment.</li>
+    <li><a href="#perm-debts-payments-void">«Void payments»</a>: cancels a payment of a debt and reopens it.</li>
+    <li><a href="#perm-debts-payments-refund">«Refund payments»</a>: gives money back from a payment of a debt and takes it out of today's till.</li>
     <li><a href="#perm-time-entries-export">“Export the working-time register”</a>: takes out the working-time register of the whole staff.</li>
     <li><a href="#perm-time-entries-access-links">“Give access to the working-time register”</a>: opens the working-time register to people outside the centre through a link.</li>
     <li><a href="#perm-maintenance-access-links">“Give access to the maintenance book”</a>: opens the maintenance book to people outside the centre through a link.</li>
@@ -3383,6 +3413,9 @@ footer{
     <tr id="perm-dashboard-cash"><td><strong>See the till on the Home screen</strong></td><td>Shows on the Home screen the card with what has been charged today and this month, by payment method. It does not open the point of sale or the point-of-sale report: that stays under “Charge at the point of sale” and “Daily totals”.</td><td><a href="#rol-recepcion">Reception</a>, <a href="#rol-direccion">Management</a>, <a href="#rol-caja">Till</a></td></tr>
     <tr id="perm-debts-view"><td><strong>See pending payments</strong></td><td>Opens the outstanding payments screen and shows which services each debt is for. Settling a debt is a separate permission: “Settle a debt”.</td><td><a href="#rol-recepcion">Reception</a>, <a href="#rol-direccion">Management</a>, <a href="#rol-caja">Till</a></td></tr>
     <tr id="perm-debts-settle"><td><strong>Settle a debt</strong></td><td>Allows using the button to settle a debt.</td><td><a href="#rol-recepcion">Reception</a>, <a href="#rol-direccion">Management</a>, <a href="#rol-caja">Till</a></td></tr>
+    <tr id="perm-debts-payments-view"><td><strong>View debt payments</strong></td><td>Shows the «Payments» button in the customer history and in the pending payments, with the receipt of each payment, the statement and the «Debt payments» report. It does not allow cancelling or refunding.</td><td><strong><a href="#roles-sensibles">Delicate</a>:</strong> only the System administrator</td></tr>
+    <tr id="perm-debts-payments-void"><td><strong>Void payments</strong></td><td>Voids the last payment of a debt that was recorded by mistake and reopens it. No money moves, and who voided it and why is recorded.</td><td><strong><a href="#roles-sensibles">Delicate</a>:</strong> only the System administrator</td></tr>
+    <tr id="perm-debts-payments-refund"><td><strong>Refund payments</strong></td><td>Gives money back from a debt payment with a negative receipt. The money leaves today's cash and the service stays done.</td><td><strong><a href="#roles-sensibles">Delicate</a>:</strong> only the System administrator</td></tr>
     <tr id="perm-cash-close"><td><strong>Balance and close the till</strong></td><td>Opens the day’s till to count the cash and the card slips, and allows closing it.</td><td><a href="#rol-recepcion">Reception</a>, <a href="#rol-direccion">Management</a>, <a href="#rol-caja">Till</a></td></tr>
     <tr id="perm-cash-reopen"><td><strong>Reopen a closed till</strong></td><td>Allows reopening the till of a day that was already closed, in order to correct it. Who reopened it is recorded.</td><td><a href="#rol-direccion">Management</a>, <a href="#rol-caja">Till</a></td></tr>
     <tr id="perm-visits-view"><td><strong>See the visits charged</strong></td><td>Shows the visits already charged and their detail.</td><td><a href="#rol-direccion">Management</a>, <a href="#rol-caja">Till</a></td></tr>
@@ -4043,8 +4076,8 @@ footer{
 
   <article class="rol-card r-administrador-del-sistema familia-admin" id="rol-administrador-del-sistema">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">System administrator</h5><span class="rc-cuenta">121 permissions</span><span class="rc-familia">System role</span></div>
-      <p class="rc-para">For whoever answers for the whole centre: it carries everything, including the delicate permissions. It carries <strong>all 121 permissions</strong> and is the only built-in role that carries the 13 <a href="#roles-sensibles">delicate</a>permissions. A new permission reaches it by itself.</p>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">System administrator</h5><span class="rc-cuenta">124 permissions</span><span class="rc-familia">System role</span></div>
+      <p class="rc-para">For whoever answers for the whole centre: it carries everything, including the delicate permissions. It carries <strong>all 124 permissions</strong> and is the only factory role that carries the 16 <a href="#roles-sensibles">delicate</a>permissions. A new permission reaches it by itself.</p>
     </header>
     <div class="rc-cuerpo">
       <p class="rc-nota">So as not to repeat the whole table, only the delicate ones are listed here. All the others are in the <a href="#roles-permisos">table by module</a>.</p>
@@ -4057,6 +4090,12 @@ footer{
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Clinical record and consent forms</a> <span class="n">· 1</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-centre-record-accesses">Who opened which record</a><span class="insignia">delicate</span><span class="rc-desc">Shows who opened each person’s record or clinical record, and when.</span></li>
+      </ul>
+      <h6 class="rc-modulo"><a href="#permisos-caja">Till</a> <span class="n">· 3</span></h6>
+      <ul class="rc-lista">
+        <li class="rc-perm"><a href="#perm-debts-payments-view">View debt payments</a><span class="insignia">delicate</span><span class="rc-desc">Shows the «Payments» button in the customer history and in the pending payments, with the receipt of each payment, the statement and the «Debt payments» report. It does not allow cancelling or refunding.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-void">Void payments</a><span class="insignia">delicate</span><span class="rc-desc">Voids the last payment of a debt that was recorded by mistake and reopens it. No money moves, and who voided it and why is recorded.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-refund">Refund payments</a><span class="insignia">delicate</span><span class="rc-desc">Gives money back from a debt payment with a negative receipt. The money leaves today's cash and the service stays done.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-facturacion">Invoicing</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -4091,14 +4130,14 @@ footer{
   <h4 id="roles-adicionales">Additional permissions: the ones no built-in role carries</h4>
 
   <p>
-    Of the 121 permissions, <strong>14</strong> are carried by no built-in role, only by the System administrator. If someone needs them, <strong>create a custom role</strong> with those permissions (<a href="#roles-paso-a-paso">how a role is created</a>) and give it to that person in
+    Of the 124 permissions, <strong>17</strong> are carried by no built-in role, only by the System administrator. If someone needs them, <strong>create a custom role</strong> with those permissions (<a href="#roles-paso-a-paso">how a role is created</a>) and give it to that person in
     <strong>Administration → Users</strong>. The delicate ones carry the badge and should be given only to whoever runs the centre.
   </p>
 
   <article class="rol-card r-adicionales familia-adicional" id="permisos-adicionales">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Additional permissions</h5><span class="rc-cuenta">14 permissions</span><span class="rc-familia">No role carries them</span></div>
-      <p class="rc-para">13 are <a href="#roles-sensibles">delicate</a> permissions and one other is an ordinary permission of a module that has no role of its own.</p>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Additional permissions</h5><span class="rc-cuenta">17 permissions</span><span class="rc-familia">No role carries them</span></div>
+      <p class="rc-para">16 are <a href="#roles-sensibles">delicate</a> permissions and one other is an ordinary permission of a module that has no role of its own.</p>
     </header>
     <div class="rc-cuerpo">
       <h6 class="rc-modulo"><a href="#permisos-clientes">Customers</a> <span class="n">· 3</span></h6>
@@ -4110,6 +4149,12 @@ footer{
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Clinical record and consent forms</a> <span class="n">· 1</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-centre-record-accesses">Who opened which record</a><span class="insignia">delicate</span><span class="rc-desc">Shows who opened each person’s record or clinical record, and when.</span></li>
+      </ul>
+      <h6 class="rc-modulo"><a href="#permisos-caja">Till</a> <span class="n">· 3</span></h6>
+      <ul class="rc-lista">
+        <li class="rc-perm"><a href="#perm-debts-payments-view">View debt payments</a><span class="insignia">delicate</span><span class="rc-desc">Shows the «Payments» button in the customer history and in the pending payments, with the receipt of each payment, the statement and the «Debt payments» report. It does not allow cancelling or refunding.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-void">Void payments</a><span class="insignia">delicate</span><span class="rc-desc">Voids the last payment of a debt that was recorded by mistake and reopens it. No money moves, and who voided it and why is recorded.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-refund">Refund payments</a><span class="insignia">delicate</span><span class="rc-desc">Gives money back from a debt payment with a negative receipt. The money leaves today's cash and the service stays done.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-facturacion">Invoicing</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -4203,6 +4248,9 @@ footer{
     <tr><td><a href="#perm-dashboard-cash">See the till on the Home screen</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Till</a></td></tr>
     <tr><td><a href="#perm-debts-view">See pending payments</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Till</a></td></tr>
     <tr><td><a href="#perm-debts-settle">Settle a debt</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Till</a></td></tr>
+    <tr><td><a href="#perm-debts-payments-view">View debt payments</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>delicate</em></td></tr>
+    <tr><td><a href="#perm-debts-payments-void">Void payments</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>delicate</em></td></tr>
+    <tr><td><a href="#perm-debts-payments-refund">Refund payments</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>delicate</em></td></tr>
     <tr><td><a href="#perm-cash-close">Balance and close the till</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Till</a></td></tr>
     <tr><td><a href="#perm-cash-reopen">Reopen a closed till</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Till</a></td></tr>
     <tr><td><a href="#perm-visits-view">See the visits charged</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Till</a></td></tr>

@@ -2738,6 +2738,52 @@ footer{
     fecha, la forma de pago, el importe y quién cobró cada uno. La ficha del cliente y el panel de inicio cuentan
     siempre lo que queda por cobrar, ya descontados los abonos.
   </p>
+  <p id="recibos-de-pago">
+    <strong>Antes de saldar, el programa pide confirmar.</strong> Al pulsar <em>Cobrar</em> aparece un segundo paso en
+    el mismo diálogo, por ejemplo <em>Va a cobrar 905,00 € en efectivo y la deuda quedará saldada</em>, o
+    <em>…quedarán 505,00 € pendientes</em> si se cobra menos. Recuerda que <em>Importe a cobrar</em> sirve para cobrar
+    menos y enseña el descuento en euros. Si el importe es 0 €, el aviso sale en rojo, hay que marcar una casilla y el
+    botón dice <em>Saldar sin cobrar</em>: así no se salda una deuda por un descuido al teclear.
+  </p>
+
+  <p>
+    <strong>Cada pago de una deuda con abonos, también el último, tiene su recibo.</strong> Se llama
+    <em>Recibo de pago a cuenta · No es una factura</em>, lleva el número <em>RP-año-número</em> (con serie propia por
+    centro) y se saca con tres botones: <em>Descargar PDF</em>, <em>Imprimir ticket</em> (80 mm) e
+    <em>Imprimir A4</em>. No se imprime nada solo. Si se vuelve a sacar desde el historial, lleva la marca
+    <em>DUPLICADO</em> con la fecha de impresión, y el de un cobro anulado lleva <em>ANULADO</em>. La factura no
+    cambia: se emite al hacer la venta, y al saldar solo se genera una rectificativa si el descuento cambió los
+    importes.
+  </p>
+
+  <p>
+    <strong>Pagos de una deuda.</strong> En el historial de visitas de la ficha del cliente y en <em>Cobros
+    pendientes</em>, el botón <em>Pagos (N)</em> despliega los pagos dentro de la visita, con sus recibos y el
+    justificante A4 de todo lo cobrado. Hace falta el permiso <a href="#perm-debts-payments-view">«Ver pagos de
+    deudas»</a>; sin él, el botón no sale. En el móvil cada pago es una tarjeta.
+  </p>
+
+  <p>
+    <strong>Anular un cobro</strong> sirve para un error de anotación: no mueve dinero, solo se puede anular el último
+    pago, hay que escribir el motivo y la visita vuelve a <em>Cobros pendientes</em>. Si la caja de ese día ya está
+    cerrada, no se toca y el ajuste va a la caja de hoy. El pago anulado se queda tachado, con quién lo anuló, cuándo
+    y por qué. No se puede anular si hay una devolución posterior (primero se anula esa), ni un pago online. Hace
+    falta <a href="#perm-debts-payments-void">«Anular cobros»</a>.
+  </p>
+
+  <p>
+    <strong>Devolver un pago</strong> saca el dinero de la caja de hoy, deja el servicio como hecho y emite un recibo
+    en negativo enlazado al original, que pasa a <em>Devuelto</em>. Nunca se puede devolver más de lo pagado, hay que
+    poner el motivo y se puede devolver con otra forma de pago. Si la caja de hoy está cerrada, se rechaza. Una
+    devolución equivocada se puede anular (solo la última). En el historial, el antiguo botón <em>Devolver</em> pasa a
+    llamarse <em>Devolver servicio</em>. Hace falta <a href="#perm-debts-payments-refund">«Devolver pagos»</a>.
+  </p>
+
+  <p>
+    <strong>Informe «Cobros de deudas».</strong> En <em>Informes</em>: filtra por fechas, cliente y forma de pago, y da
+    los totales por forma de pago. Los cobros anulados salen tachados y no suman; las devoluciones salen en negativo.
+    Se exporta a Excel y a PDF. Hace falta <a href="#perm-debts-payments-view">«Ver pagos de deudas»</a>.
+  </p>
   <p id="quien-cobro">
     <strong>Quién cobró.</strong> Cada cobro guarda el usuario con el que se hizo —el de la sesión, no el que se
     escriba en ningún sitio—: la venta del TPV (con cita o sin ella, con cualquier forma de pago, <em>Regalo</em>
@@ -4172,6 +4218,9 @@ footer{
   <ul>
     <li><a href="#perm-customers-export">«Exportar la lista de clientes»</a>: se lleva la lista entera de clientes con sus datos de contacto.</li>
     <li><a href="#perm-club-credits-adjust">«Ajustar puntos a mano»</a>: permite regalar o quitar puntos sin una compra detrás.</li>
+    <li><a href="#perm-debts-payments-view">«Ver pagos de deudas»</a>: enseña los pagos y recibos de las deudas, con los importes de cada cobro.</li>
+    <li><a href="#perm-debts-payments-void">«Anular cobros»</a>: anula un cobro de una deuda y la vuelve a abrir.</li>
+    <li><a href="#perm-debts-payments-refund">«Devolver pagos»</a>: devuelve dinero de un cobro de una deuda y lo saca de la caja de hoy.</li>
     <li><a href="#perm-time-entries-export">«Exportar el registro de jornada»</a>: saca el registro de jornada de toda la plantilla.</li>
     <li><a href="#perm-time-entries-access-links">«Dar acceso al registro de jornada»</a>: abre el registro de jornada a personas de fuera del centro mediante un enlace.</li>
     <li><a href="#perm-maintenance-access-links">«Dar acceso al libro de mantenimiento»</a>: abre el libro de mantenimiento a personas de fuera del centro mediante un enlace.</li>
@@ -4325,6 +4374,9 @@ footer{
     <tr id="perm-dashboard-cash"><td><strong>Ver la caja en el Inicio</strong></td><td>Muestra en el Inicio la tarjeta con lo cobrado hoy y en el mes, por forma de pago. No abre el TPV ni el informe de caja: eso sigue en «Cobrar en el TPV» y «Totales del día».</td><td><a href="#rol-recepcion">Recepción</a>, <a href="#rol-direccion">Dirección</a>, <a href="#rol-caja">Caja</a></td></tr>
     <tr id="perm-debts-view"><td><strong>Ver los cobros pendientes</strong></td><td>Abre la pantalla de cobros pendientes y deja ver de qué servicios es cada deuda. Saldar una deuda es un permiso aparte: «Saldar una deuda».</td><td><a href="#rol-recepcion">Recepción</a>, <a href="#rol-direccion">Dirección</a>, <a href="#rol-caja">Caja</a></td></tr>
     <tr id="perm-debts-settle"><td><strong>Saldar una deuda</strong></td><td>Permite usar el botón de saldar una deuda.</td><td><a href="#rol-recepcion">Recepción</a>, <a href="#rol-direccion">Dirección</a>, <a href="#rol-caja">Caja</a></td></tr>
+    <tr id="perm-debts-payments-view"><td><strong>Ver pagos de deudas</strong></td><td>Muestra el botón «Pagos» del historial del cliente y de los cobros pendientes, con los recibos de cada pago, el justificante y el informe «Cobros de deudas». No permite anular ni devolver.</td><td><strong><a href="#roles-sensibles">Delicado</a>:</strong> solo el Administrador del sistema</td></tr>
+    <tr id="perm-debts-payments-void"><td><strong>Anular cobros</strong></td><td>Anula el último cobro de una deuda anotado por error y la reabre. No mueve dinero y queda registrado quién lo anuló y por qué.</td><td><strong><a href="#roles-sensibles">Delicado</a>:</strong> solo el Administrador del sistema</td></tr>
+    <tr id="perm-debts-payments-refund"><td><strong>Devolver pagos</strong></td><td>Devuelve dinero de un pago de una deuda con un recibo en negativo. El dinero sale de la caja de hoy y el servicio se queda hecho.</td><td><strong><a href="#roles-sensibles">Delicado</a>:</strong> solo el Administrador del sistema</td></tr>
     <tr id="perm-cash-close"><td><strong>Cuadrar y cerrar la caja</strong></td><td>Abre la caja del día para contar el efectivo y los resguardos de tarjeta, y permite cerrarla.</td><td><a href="#rol-recepcion">Recepción</a>, <a href="#rol-direccion">Dirección</a>, <a href="#rol-caja">Caja</a></td></tr>
     <tr id="perm-cash-reopen"><td><strong>Reabrir una caja cerrada</strong></td><td>Permite volver a abrir la caja de un día ya cerrado para corregirla. Queda registrado quién la reabrió.</td><td><a href="#rol-direccion">Dirección</a>, <a href="#rol-caja">Caja</a></td></tr>
     <tr id="perm-visits-view"><td><strong>Ver las visitas cobradas</strong></td><td>Consulta las visitas ya cobradas y su detalle.</td><td><a href="#rol-direccion">Dirección</a>, <a href="#rol-caja">Caja</a></td></tr>
@@ -4988,8 +5040,8 @@ footer{
 
   <article class="rol-card r-administrador-del-sistema familia-admin" id="rol-administrador-del-sistema">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Administrador del sistema</h5><span class="rc-cuenta">121 permisos</span><span class="rc-familia">Rol de sistema</span></div>
-      <p class="rc-para">Para quien responde de todo el centro: lo lleva todo, incluidos los permisos delicados. Trae <strong>los 121 permisos</strong> y es el único rol de fábrica que trae los 13 <a href="#roles-sensibles">delicados</a>. Un permiso nuevo le llega solo.</p>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Administrador del sistema</h5><span class="rc-cuenta">124 permisos</span><span class="rc-familia">Rol de sistema</span></div>
+      <p class="rc-para">Para quien responde de todo el centro: lo lleva todo, incluidos los permisos delicados. Trae <strong>los 124 permisos</strong> y es el único rol de fábrica que trae los 16 <a href="#roles-sensibles">delicados</a>. Un permiso nuevo le llega solo.</p>
     </header>
     <div class="rc-cuerpo">
       <p class="rc-nota">Para no repetir la tabla entera, aquí van solo los delicados. Todos los demás están en la <a href="#roles-permisos">tabla por módulo</a>.</p>
@@ -5002,6 +5054,12 @@ footer{
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Historia clínica y consentimientos</a> <span class="n">· 1</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-centre-record-accesses">Quién abrió qué historial</a><span class="insignia">delicado</span><span class="rc-desc">Consulta quién abrió la ficha o la historia clínica de cada persona, y cuándo.</span></li>
+      </ul>
+      <h6 class="rc-modulo"><a href="#permisos-caja">Caja</a> <span class="n">· 3</span></h6>
+      <ul class="rc-lista">
+        <li class="rc-perm"><a href="#perm-debts-payments-view">Ver pagos de deudas</a><span class="insignia">delicado</span><span class="rc-desc">Muestra el botón «Pagos» del historial del cliente y de los cobros pendientes, con los recibos de cada pago, el justificante y el informe «Cobros de deudas». No permite anular ni devolver.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-void">Anular cobros</a><span class="insignia">delicado</span><span class="rc-desc">Anula el último cobro de una deuda anotado por error y la reabre. No mueve dinero y queda registrado quién lo anuló y por qué.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-refund">Devolver pagos</a><span class="insignia">delicado</span><span class="rc-desc">Devuelve dinero de un pago de una deuda con un recibo en negativo. El dinero sale de la caja de hoy y el servicio se queda hecho.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-facturacion">Facturación</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -5036,7 +5094,7 @@ footer{
   <h4 id="roles-adicionales">Permisos adicionales: los que ningún rol de fábrica trae</h4>
 
   <p>
-    De los 121 permisos, <strong>14</strong> no los trae ningún rol de fábrica, solo el
+    De los 124 permisos, <strong>17</strong> no los trae ningún rol de fábrica, solo el
     Administrador del sistema. Si alguien los necesita, <strong>se crea un rol a medida</strong> con esos permisos
     (<a href="#roles-paso-a-paso">cómo se crea un rol</a>) y se le da a esa persona en
     <strong>Administración → Usuarios</strong>. Los delicados llevan la insignia y conviene darlos solo a quien lleva la
@@ -5045,8 +5103,8 @@ footer{
 
   <article class="rol-card r-adicionales familia-adicional" id="permisos-adicionales">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Permisos adicionales</h5><span class="rc-cuenta">14 permisos</span><span class="rc-familia">Ningún rol los trae</span></div>
-      <p class="rc-para">13 son <a href="#roles-sensibles">delicados</a> y otro es un permiso corriente de un módulo que no tienen rol propio.</p>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Permisos adicionales</h5><span class="rc-cuenta">17 permisos</span><span class="rc-familia">Ningún rol los trae</span></div>
+      <p class="rc-para">16 son <a href="#roles-sensibles">delicados</a> y otro es un permiso corriente de un módulo que no tienen rol propio.</p>
     </header>
     <div class="rc-cuerpo">
       <h6 class="rc-modulo"><a href="#permisos-clientes">Clientes</a> <span class="n">· 3</span></h6>
@@ -5058,6 +5116,12 @@ footer{
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Historia clínica y consentimientos</a> <span class="n">· 1</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-centre-record-accesses">Quién abrió qué historial</a><span class="insignia">delicado</span><span class="rc-desc">Consulta quién abrió la ficha o la historia clínica de cada persona, y cuándo.</span></li>
+      </ul>
+      <h6 class="rc-modulo"><a href="#permisos-caja">Caja</a> <span class="n">· 3</span></h6>
+      <ul class="rc-lista">
+        <li class="rc-perm"><a href="#perm-debts-payments-view">Ver pagos de deudas</a><span class="insignia">delicado</span><span class="rc-desc">Muestra el botón «Pagos» del historial del cliente y de los cobros pendientes, con los recibos de cada pago, el justificante y el informe «Cobros de deudas». No permite anular ni devolver.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-void">Anular cobros</a><span class="insignia">delicado</span><span class="rc-desc">Anula el último cobro de una deuda anotado por error y la reabre. No mueve dinero y queda registrado quién lo anuló y por qué.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-refund">Devolver pagos</a><span class="insignia">delicado</span><span class="rc-desc">Devuelve dinero de un pago de una deuda con un recibo en negativo. El dinero sale de la caja de hoy y el servicio se queda hecho.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-facturacion">Facturación</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -5153,6 +5217,9 @@ footer{
     <tr><td><a href="#perm-dashboard-cash">Ver la caja en el Inicio</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caja</a></td></tr>
     <tr><td><a href="#perm-debts-view">Ver los cobros pendientes</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caja</a></td></tr>
     <tr><td><a href="#perm-debts-settle">Saldar una deuda</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caja</a></td></tr>
+    <tr><td><a href="#perm-debts-payments-view">Ver pagos de deudas</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>delicado</em></td></tr>
+    <tr><td><a href="#perm-debts-payments-void">Anular cobros</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>delicado</em></td></tr>
+    <tr><td><a href="#perm-debts-payments-refund">Devolver pagos</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>delicado</em></td></tr>
     <tr><td><a href="#perm-cash-close">Cuadrar y cerrar la caja</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caja</a></td></tr>
     <tr><td><a href="#perm-cash-reopen">Reabrir una caja cerrada</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caja</a></td></tr>
     <tr><td><a href="#perm-visits-view">Ver las visitas cobradas</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Caja</a></td></tr>

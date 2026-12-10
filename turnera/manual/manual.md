@@ -725,6 +725,18 @@ Aquí están las visitas que se atendieron sin pagar. Al pulsar una se abre el d
 
 **Una deuda se puede saldar en uno o varios pagos.** En el diálogo de cobro, el campo *Importe a cobrar* aparece con todo lo pendiente; si escribe menos, lo que se registra es un **abono** y el botón pasa a decir *Cobrar* seguido del importe. La deuda sigue en la lista con lo que queda por pagar y, debajo, lo *cobrado a cuenta*; con el botón *Ver abonos* se ven la fecha, la forma de pago, el importe y quién cobró cada uno. La ficha del cliente y el panel de inicio cuentan siempre lo que queda por cobrar, ya descontados los abonos.
 
+**Antes de saldar, el programa pide confirmar.** Al pulsar *Cobrar* aparece un segundo paso en el mismo diálogo, por ejemplo *Va a cobrar 905,00 € en efectivo y la deuda quedará saldada*, o *…quedarán 505,00 € pendientes* si se cobra menos. Recuerda que *Importe a cobrar* sirve para cobrar menos y enseña el descuento en euros. Si el importe es 0 €, el aviso sale en rojo, hay que marcar una casilla y el botón dice *Saldar sin cobrar*: así no se salda una deuda por un descuido al teclear.
+
+**Cada pago de una deuda con abonos, también el último, tiene su recibo.** Se llama *Recibo de pago a cuenta · No es una factura*, lleva el número *RP-año-número* (con serie propia por centro) y se saca con tres botones: *Descargar PDF*, *Imprimir ticket* (80 mm) e *Imprimir A4*. No se imprime nada solo. Si se vuelve a sacar desde el historial, lleva la marca *DUPLICADO* con la fecha de impresión, y el de un cobro anulado lleva *ANULADO*. La factura no cambia: se emite al hacer la venta, y al saldar solo se genera una rectificativa si el descuento cambió los importes.
+
+**Pagos de una deuda.** En el historial de visitas de la ficha del cliente y en *Cobros pendientes*, el botón *Pagos (N)* despliega los pagos dentro de la visita, con sus recibos y el justificante A4 de todo lo cobrado. Hace falta el permiso «Ver pagos de deudas»; sin él, el botón no sale. En el móvil cada pago es una tarjeta.
+
+**Anular un cobro** sirve para un error de anotación: no mueve dinero, solo se puede anular el último pago, hay que escribir el motivo y la visita vuelve a *Cobros pendientes*. Si la caja de ese día ya está cerrada, no se toca y el ajuste va a la caja de hoy. El pago anulado se queda tachado, con quién lo anuló, cuándo y por qué. No se puede anular si hay una devolución posterior (primero se anula esa), ni un pago online. Hace falta «Anular cobros».
+
+**Devolver un pago** saca el dinero de la caja de hoy, deja el servicio como hecho y emite un recibo en negativo enlazado al original, que pasa a *Devuelto*. Nunca se puede devolver más de lo pagado, hay que poner el motivo y se puede devolver con otra forma de pago. Si la caja de hoy está cerrada, se rechaza. Una devolución equivocada se puede anular (solo la última). En el historial, el antiguo botón *Devolver* pasa a llamarse *Devolver servicio*. Hace falta «Devolver pagos».
+
+**Informe «Cobros de deudas».** En *Informes*: filtra por fechas, cliente y forma de pago, y da los totales por forma de pago. Los cobros anulados salen tachados y no suman; las devoluciones salen en negativo. Se exporta a Excel y a PDF. Hace falta «Ver pagos de deudas».
+
 **Quién cobró.** Cada cobro guarda el usuario con el que se hizo —el de la sesión, no el que se escriba en ningún sitio—: la venta del TPV (con cita o sin ella, con cualquier forma de pago, *Regalo* incluido), el cobro de una deuda o de una cuota de un plan, cada abono, la devolución y la venta de una tarjeta regalo. Si se entró desde un *puesto compartido*, se guarda también el nombre del puesto, y se lee *Cobrado por: esther (Mostrador)*. Lo que paga el cliente desde un enlace no tiene usuario: consta como *Pago online*. Una venta que se deja a deber no tiene cobrador hasta que alguien la salda; una cuenta cobrada en abonos dice quién cobró cada uno. Se ve en el *desglose del cierre de caja* (cobros y *Regalado*), en *Ver abonos* y, en el historial de visitas de la ficha del cliente, bajo el importe de cada visita cobrada —solo a quien ve los importes—. Lo cobrado antes de que se guardara este dato dice *No consta*: no se inventa quién cobró lo que ya se cobró.
 
 **El descuento y los bonos no se aplican en un abono: el descuento se aplica al pagar el resto**, sobre lo que quede por cobrar. Una cuenta que ya tiene abonos tampoco admite bono, y lo que queda se paga con dinero. La factura sigue siendo una sola, por el total de la venta: los abonos no generan facturas nuevas, y la factura y los puntos siguen su curso de siempre cuando se salda la cuenta entera.
@@ -1366,6 +1378,9 @@ Un permiso es **delicado** cuando saca del centro los datos de mucha gente de un
 
 - «Exportar la lista de clientes»: se lleva la lista entera de clientes con sus datos de contacto.
 - «Ajustar puntos a mano»: permite regalar o quitar puntos sin una compra detrás.
+- «Ver pagos de deudas»: enseña los pagos y recibos de las deudas, con los importes de cada cobro.
+- «Anular cobros»: anula un cobro de una deuda y la vuelve a abrir.
+- «Devolver pagos»: devuelve dinero de un cobro de una deuda y lo saca de la caja de hoy.
 - «Exportar el registro de jornada»: saca el registro de jornada de toda la plantilla.
 - «Dar acceso al registro de jornada»: abre el registro de jornada a personas de fuera del centro mediante un enlace.
 - «Dar acceso al libro de mantenimiento»: abre el libro de mantenimiento a personas de fuera del centro mediante un enlace.
@@ -1467,6 +1482,9 @@ Ir a un módulo: Agenda · Clientes · Historia clínica y consentimientos · Ca
 | **Ver la caja en el Inicio** | Muestra en el Inicio la tarjeta con lo cobrado hoy y en el mes, por forma de pago. No abre el TPV ni el informe de caja: eso sigue en «Cobrar en el TPV» y «Totales del día». | Recepción, Dirección, Caja |
 | **Ver los cobros pendientes** | Abre la pantalla de cobros pendientes y deja ver de qué servicios es cada deuda. Saldar una deuda es un permiso aparte: «Saldar una deuda». | Recepción, Dirección, Caja |
 | **Saldar una deuda** | Permite usar el botón de saldar una deuda. | Recepción, Dirección, Caja |
+| **Ver pagos de deudas** | Muestra el botón «Pagos» del historial del cliente y de los cobros pendientes, con los recibos de cada pago, el justificante y el informe «Cobros de deudas». No permite anular ni devolver. | **Delicado:** solo el Administrador del sistema |
+| **Anular cobros** | Anula el último cobro de una deuda anotado por error y la reabre. No mueve dinero y queda registrado quién lo anuló y por qué. | **Delicado:** solo el Administrador del sistema |
+| **Devolver pagos** | Devuelve dinero de un pago de una deuda con un recibo en negativo. El dinero sale de la caja de hoy y el servicio se queda hecho. | **Delicado:** solo el Administrador del sistema |
 | **Cuadrar y cerrar la caja** | Abre la caja del día para contar el efectivo y los resguardos de tarjeta, y permite cerrarla. | Recepción, Dirección, Caja |
 | **Reabrir una caja cerrada** | Permite volver a abrir la caja de un día ya cerrado para corregirla. Queda registrado quién la reabrió. | Dirección, Caja |
 | **Ver las visitas cobradas** | Consulta las visitas ya cobradas y su detalle. | Dirección, Caja |
@@ -2083,11 +2101,11 @@ Rol de módulo, para quien lleva calendarios laborales, registro de jornada e in
 
 ##### Administrador del sistema
 
-121 permisos
+124 permisos
 
 Rol de sistema
 
-Para quien responde de todo el centro: lo lleva todo, incluidos los permisos delicados. Trae **los 121 permisos** y es el único rol de fábrica que trae los 13 delicados. Un permiso nuevo le llega solo.
+Para quien responde de todo el centro: lo lleva todo, incluidos los permisos delicados. Trae **los 124 permisos** y es el único rol de fábrica que trae los 16 delicados. Un permiso nuevo le llega solo.
 
 Para no repetir la tabla entera, aquí van solo los delicados. Todos los demás están en la tabla por módulo.
 
@@ -2100,6 +2118,12 @@ Para no repetir la tabla entera, aquí van solo los delicados. Todos los demás 
 ###### Historia clínica y consentimientos · 1
 
 - Quién abrió qué historialdelicadoConsulta quién abrió la ficha o la historia clínica de cada persona, y cuándo.
+
+###### Caja · 3
+
+- Ver pagos de deudasdelicadoMuestra el botón «Pagos» del historial del cliente y de los cobros pendientes, con los recibos de cada pago, el justificante y el informe «Cobros de deudas». No permite anular ni devolver.
+- Anular cobrosdelicadoAnula el último cobro de una deuda anotado por error y la reabre. No mueve dinero y queda registrado quién lo anuló y por qué.
+- Devolver pagosdelicadoDevuelve dinero de un pago de una deuda con un recibo en negativo. El dinero sale de la caja de hoy y el servicio se queda hecho.
 
 ###### Facturación · 2
 
@@ -2130,15 +2154,15 @@ Para no repetir la tabla entera, aquí van solo los delicados. Todos los demás 
 
 #### Permisos adicionales: los que ningún rol de fábrica trae
 
-De los 121 permisos, **14** no los trae ningún rol de fábrica, solo el Administrador del sistema. Si alguien los necesita, **se crea un rol a medida** con esos permisos (cómo se crea un rol) y se le da a esa persona en **Administración → Usuarios**. Los delicados llevan la insignia y conviene darlos solo a quien lleva la dirección del centro.
+De los 124 permisos, **17** no los trae ningún rol de fábrica, solo el Administrador del sistema. Si alguien los necesita, **se crea un rol a medida** con esos permisos (cómo se crea un rol) y se le da a esa persona en **Administración → Usuarios**. Los delicados llevan la insignia y conviene darlos solo a quien lleva la dirección del centro.
 
 ##### Permisos adicionales
 
-14 permisos
+17 permisos
 
 Ningún rol los trae
 
-13 son delicados y otro es un permiso corriente de un módulo que no tienen rol propio.
+16 son delicados y otro es un permiso corriente de un módulo que no tienen rol propio.
 
 ###### Clientes · 3
 
@@ -2149,6 +2173,12 @@ Ningún rol los trae
 ###### Historia clínica y consentimientos · 1
 
 - Quién abrió qué historialdelicadoConsulta quién abrió la ficha o la historia clínica de cada persona, y cuándo.
+
+###### Caja · 3
+
+- Ver pagos de deudasdelicadoMuestra el botón «Pagos» del historial del cliente y de los cobros pendientes, con los recibos de cada pago, el justificante y el informe «Cobros de deudas». No permite anular ni devolver.
+- Anular cobrosdelicadoAnula el último cobro de una deuda anotado por error y la reabre. No mueve dinero y queda registrado quién lo anuló y por qué.
+- Devolver pagosdelicadoDevuelve dinero de un pago de una deuda con un recibo en negativo. El dinero sale de la caja de hoy y el servicio se queda hecho.
 
 ###### Facturación · 2
 
@@ -2236,6 +2266,9 @@ Todos los permisos en una sola tabla. Una marca (✓) quiere decir que el rol de
 | Ver la caja en el Inicio | ✓ |  | ✓ |  |  |  | Caja |
 | Ver los cobros pendientes | ✓ |  | ✓ |  |  |  | Caja |
 | Saldar una deuda | ✓ |  | ✓ |  |  |  | Caja |
+| Ver pagos de deudas |  |  |  |  |  |  | *delicado* |
+| Anular cobros |  |  |  |  |  |  | *delicado* |
+| Devolver pagos |  |  |  |  |  |  | *delicado* |
 | Cuadrar y cerrar la caja | ✓ |  | ✓ |  |  |  | Caja |
 | Reabrir una caja cerrada |  |  | ✓ |  |  |  | Caja |
 | Ver las visitas cobradas |  |  | ✓ |  |  |  | Caja |

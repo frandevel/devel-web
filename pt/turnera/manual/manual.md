@@ -725,6 +725,18 @@ Aqui estão as visitas que foram atendidas sem pagar. Ao premir uma abre-se a ca
 
 **Uma dívida pode saldar-se num ou em vários pagamentos.** Na caixa de diálogo de cobrança, o campo *Valor a cobrar* aparece com tudo o que está pendente; se escrever menos, o que se regista é um **pagamento parcial** e o botão passa a dizer *Cobrar* seguido do valor. A dívida continua na lista com o que falta pagar e, por baixo, o que está *cobrado por conta*; com o botão *Ver pagamentos parciais* veem-se a data, a forma de pagamento, o montante e quem cobrou cada um. A ficha do cliente e o painel inicial mostram sempre o que falta cobrar, já descontados os pagamentos parciais.
 
+**Antes de saldar, o programa pede confirmação.** Ao premir *Cobrar* aparece um segundo passo no mesmo diálogo, por exemplo *Vai cobrar 905,00 € em numerário e a dívida fica saldada*, ou *…ficam 505,00 € em dívida* se se cobrar menos. Lembra que *Valor a cobrar* serve para cobrar menos e mostra o desconto em euros. Se o valor for 0 €, o aviso fica vermelho, é preciso marcar uma caixa e o botão diz *Saldar sem cobrar*: assim uma dívida não se salda por um descuido ao teclar.
+
+**Cada pagamento de uma dívida com pagamentos parciais, também o último, tem o seu recibo.** Chama-se *Recibo de pagamento por conta · Não é uma fatura*, leva o número *RP-ano-número* (com série própria por centro) e sai com três botões: *Descarregar PDF*, *Imprimir talão* (80 mm) e *Imprimir A4*. Nada se imprime sozinho. Se voltar a sair do histórico, leva a marca *DUPLICADO* com a data de impressão, e o de uma cobrança anulada leva *ANULADO*. A fatura não muda: emite-se ao fazer a venda, e ao saldar só se gera uma retificativa se o desconto alterou os valores.
+
+**Pagamentos de uma dívida.** No histórico de visitas da ficha do cliente e em *Valores em dívida*, o botão *Pagamentos (N)* o botão abre os pagamentos dentro da visita, com os seus recibos e o comprovativo A4 de tudo o que foi cobrado. É preciso a permissão «Ver pagamentos de dívidas»; sem ela, o botão não aparece. No telemóvel cada pagamento é um cartão.
+
+**Anular uma cobrança** serve para um erro de registo: não move dinheiro, só se pode anular o último pagamento, é preciso escrever o motivo e a visita volta a *Valores em dívida*. Se o caixa desse dia já está fechado, não se mexe nele e o ajuste vai para o caixa de hoje. O pagamento anulado fica riscado, com quem o anulou, quando e porquê. Não se pode anular se houver uma devolução posterior (anula-se primeiro essa), nem um pagamento online. É preciso a permissão «Anular cobranças».
+
+**Devolver um pagamento** tira o dinheiro do caixa de hoje, deixa o serviço como feito e emite um recibo negativo ligado ao original, que passa a *Devolvido*. Nunca se pode devolver mais do que foi pago, é preciso indicar o motivo e pode usar-se outra forma de pagamento. Se o caixa de hoje estiver fechado, é rejeitado. Uma devolução errada pode anular-se (só a última). No histórico, o antigo botão *Reembolsar* passa a chamar-se *Reembolsar serviço*. É preciso a permissão «Devolver pagamentos».
+
+**O relatório «Cobranças de dívidas».** Em *Relatórios*: filtra por datas, cliente e forma de pagamento e dá os totais por forma de pagamento. As cobranças anuladas aparecem riscadas e não somam; as devoluções aparecem em negativo. Exporta-se para Excel e PDF. É preciso a permissão «Ver pagamentos de dívidas».
+
 **Quem cobrou.** Cada cobrança guarda o utilizador com que foi feita —o da sessão, não o que se escreva em algum sítio—: a venda do TPV (com ou sem marcação, com qualquer forma de pagamento, *Oferta* incluída), a cobrança de uma dívida ou de uma prestação de um plano, cada pagamento parcial, a devolução e a venda de um cartão oferta. Se se entrou a partir de um *posto partilhado*, guarda-se também o nome do posto, e lê-se *Cobrado por: esther (Balcão)*. O que o cliente paga a partir de uma ligação não tem utilizador: consta como *Pagamento online*. Uma venda que fica a dever não tem cobrador até alguém a saldar; uma conta paga em pagamentos parciais diz quem cobrou cada um. Vê-se no *detalhe do fecho de caixa* (cobranças e *Oferecido*), em *Ver pagamentos parciais* e, no histórico de visitas da ficha do cliente, por baixo do montante de cada visita cobrada —só para quem vê os montantes—. O que se cobrou antes de se guardar este dado diz *Não consta*: não se inventa quem cobrou o que já estava cobrado.
 
 **O desconto e os vales não se aplicam num pagamento parcial: o desconto aplica-se ao pagar o resto**, sobre o que falta cobrar. Uma conta que já tem pagamentos parciais também não admite vale, e o que falta paga-se com dinheiro. A fatura continua a ser uma só, pelo total da venda: os pagamentos parciais não geram faturas novas, e a fatura e os pontos seguem o seu curso habitual quando se salda a conta inteira.
@@ -1366,6 +1378,9 @@ Uma permissão é **sensível** quando tira do centro os dados de muita gente de
 
 - «Exportar a lista de clientes»: leva a lista inteira de clientes com os seus dados de contacto.
 - «Ajustar pontos à mão»: permite oferecer ou retirar pontos sem uma compra por trás.
+- «Ver pagamentos de dívidas»: mostra os pagamentos e recibos das dívidas, com os valores de cada cobrança.
+- «Anular cobranças»: anula uma cobrança de uma dívida e volta a abri-la.
+- «Devolver pagamentos»: devolve dinheiro de uma cobrança de uma dívida e tira-o do caixa de hoje.
 - «Exportar o registo de jornada»: tira o registo de jornada de toda a equipa.
 - «Dar acesso ao registo de jornada»: abre o registo de jornada a pessoas de fora do centro através de uma ligação.
 - «Dar acesso ao livro de manutenção»: abre o livro de manutenção a pessoas de fora do centro através de uma ligação.
@@ -1467,6 +1482,9 @@ Ir para um módulo: Agenda · Clientes · Processo clínico e consentimentos · 
 | **Ver a caixa no Início** | Mostra no Início o cartão com o cobrado hoje e no mês, por forma de pagamento. Não abre o TPV nem o relatório de caixa: isso continua em «Cobrar no TPV» e «Totais do dia». | Receção, Direção, Caixa |
 | **Ver os valores em dívida** | Abre o ecrã dos valores em dívida e mostra de que serviços é cada dívida. Saldar uma dívida é uma permissão à parte: «Saldar uma dívida». | Receção, Direção, Caixa |
 | **Liquidar uma dívida** | Permite usar o botão de saldar uma dívida. | Receção, Direção, Caixa |
+| **Ver pagamentos de dívidas** | Mostra o botão «Pagamentos» no histórico do cliente e nas cobranças pendentes, com o recibo de cada pagamento, o comprovativo e o relatório «Cobranças de dívidas». Não permite anular nem devolver. | **Sensível:** apenas o Administrador do sistema |
+| **Anular cobranças** | Anula a última cobrança de uma dívida registada por engano e reabre-a. Não move dinheiro e fica registado quem a anulou e porquê. | **Sensível:** apenas o Administrador do sistema |
+| **Devolver pagamentos** | Devolve dinheiro de um pagamento de uma dívida com um recibo negativo. O dinheiro sai do caixa de hoje e o serviço fica feito. | **Sensível:** apenas o Administrador do sistema |
 | **Acertar e fechar a caixa** | Abre a caixa do dia para contar o dinheiro e os talões de cartão, e permite fechá-la. | Receção, Direção, Caixa |
 | **Reabrir uma caixa fechada** | Permite voltar a abrir a caixa de um dia já fechado para a corrigir. Fica registado quem a reabriu. | Direção, Caixa |
 | **Ver as visitas cobradas** | Consulta as visitas já cobradas e o seu detalhe. | Direção, Caixa |
@@ -2083,11 +2101,11 @@ Função de módulo, para quem gere calendários laborais, registo de jornada e 
 
 ##### Administrador do sistema
 
-121 permissões
+124 permissões
 
 Função de sistema
 
-Para quem responde por todo o centro: leva tudo, incluindo as permissões sensíveis. Traz **as 121 permissões** e é a única função de fábrica que traz as 13 permissões sensíveis. Uma permissão nova chega-lhe sozinha.
+Para quem responde por todo o centro: leva tudo, incluindo as permissões sensíveis. Traz **as 124 permissões** e é o único papel de fábrica que traz os 16 sensíveis. Uma permissão nova chega-lhe sozinha.
 
 Para não repetir a tabela inteira, aqui vão só as sensíveis. Todas as outras estão na tabela por módulo.
 
@@ -2100,6 +2118,12 @@ Para não repetir a tabela inteira, aqui vão só as sensíveis. Todas as outras
 ###### Processo clínico e consentimentos · 1
 
 - Quem abriu que processosensívelMostra quem abriu a ficha ou o processo clínico de cada pessoa, e quando.
+
+###### Caixa · 3
+
+- Ver pagamentos de dívidassensívelMostra o botão «Pagamentos» no histórico do cliente e nas cobranças pendentes, com o recibo de cada pagamento, o comprovativo e o relatório «Cobranças de dívidas». Não permite anular nem devolver.
+- Anular cobrançassensívelAnula a última cobrança de uma dívida registada por engano e reabre-a. Não move dinheiro e fica registado quem a anulou e porquê.
+- Devolver pagamentossensívelDevolve dinheiro de um pagamento de uma dívida com um recibo negativo. O dinheiro sai do caixa de hoje e o serviço fica feito.
 
 ###### Faturação · 2
 
@@ -2130,15 +2154,15 @@ Para não repetir a tabela inteira, aqui vão só as sensíveis. Todas as outras
 
 #### Permissões adicionais: as que nenhuma função de fábrica traz
 
-Das 121 permissões, **14** nenhuma função de fábrica as traz, só o Administrador do sistema. Se alguém precisar delas, **cria-se uma função à medida** com essas permissões (como se cria uma função) e atribui-se a essa pessoa em **Administração → Utilizadores**. As sensíveis levam o distintivo e convém dá-las apenas a quem dirige o centro.
+Das 124 permissões, **17** nenhuma função de fábrica as traz, só o Administrador do sistema. Se alguém precisar delas, **cria-se uma função à medida** com essas permissões (como se cria uma função) e atribui-se a essa pessoa em **Administração → Utilizadores**. As sensíveis levam o distintivo e convém dá-las apenas a quem dirige o centro.
 
 ##### Permissões adicionais
 
-14 permissões
+17 permissões
 
 Nenhuma função as traz
 
-13 são sensíveis e outra é uma permissão corrente de um módulo que não tem função própria.
+16 são sensíveis e outra é uma permissão corrente de um módulo que não tem função própria.
 
 ###### Clientes · 3
 
@@ -2149,6 +2173,12 @@ Nenhuma função as traz
 ###### Processo clínico e consentimentos · 1
 
 - Quem abriu que processosensívelMostra quem abriu a ficha ou o processo clínico de cada pessoa, e quando.
+
+###### Caixa · 3
+
+- Ver pagamentos de dívidassensívelMostra o botão «Pagamentos» no histórico do cliente e nas cobranças pendentes, com o recibo de cada pagamento, o comprovativo e o relatório «Cobranças de dívidas». Não permite anular nem devolver.
+- Anular cobrançassensívelAnula a última cobrança de uma dívida registada por engano e reabre-a. Não move dinheiro e fica registado quem a anulou e porquê.
+- Devolver pagamentossensívelDevolve dinheiro de um pagamento de uma dívida com um recibo negativo. O dinheiro sai do caixa de hoje e o serviço fica feito.
 
 ###### Faturação · 2
 
@@ -2236,6 +2266,9 @@ Todas as permissões numa só tabela. Uma marca (✓) quer dizer que a função 
 | Ver a caixa no Início | ✓ |  | ✓ |  |  |  | Caixa |
 | Ver os valores em dívida | ✓ |  | ✓ |  |  |  | Caixa |
 | Liquidar uma dívida | ✓ |  | ✓ |  |  |  | Caixa |
+| Ver pagamentos de dívidas |  |  |  |  |  |  | *sensível* |
+| Anular cobranças |  |  |  |  |  |  | *sensível* |
+| Devolver pagamentos |  |  |  |  |  |  | *sensível* |
 | Acertar e fechar a caixa | ✓ |  | ✓ |  |  |  | Caixa |
 | Reabrir uma caixa fechada |  |  | ✓ |  |  |  | Caixa |
 | Ver as visitas cobradas |  |  | ✓ |  |  |  | Caixa |

@@ -2167,6 +2167,33 @@ footer{
     Datum, Zahlungsart, Betrag und wer jede kassiert hat. Die Kundenakte und die Startseite zeigen
     immer, was noch offen ist, abzüglich der Teilzahlungen.
   </p>
+  <p id="recibos-de-pago">
+    <strong>Vor dem Begleichen verlangt das Programm eine Bestätigung.</strong> Beim Klicken auf <em>Kassieren</em> erscheint im selben Dialog ein zweiter Schritt, zum Beispiel <em>Sie kassieren 905,00 € in bar und die Schuld ist beglichen</em> oder
+    <em>…505,00 € bleiben offen</em> wenn weniger kassiert wird. Er erinnert daran, dass <em>Zu kassierender Betrag</em> dazu dient, weniger zu kassieren, und zeigt den Rabatt in Euro. Bei 0 € wird der Hinweis rot, ein Kästchen muss angehakt werden und die Schaltfläche heißt <em>Ohne Kassieren begleichen</em>: So wird eine Schuld nicht durch einen Tippfehler beglichen.
+  </p>
+
+  <p>
+    <strong>Jede Zahlung einer Schuld mit Teilzahlungen, auch die letzte, hat ihren Beleg.</strong> Er heißt
+    <em>Beleg über Zahlung auf Rechnung · Keine Rechnung</em>, trägt die Nummer <em>RP-Jahr-Nummer</em> (mit eigener Serie je Zentrum) und wird mit drei Schaltflächen ausgegeben: <em>PDF herunterladen</em>, <em>Beleg drucken</em> (80 mm) und
+    <em>A4 drucken</em>. Es wird nichts von selbst gedruckt. Wird er aus dem Verlauf erneut ausgegeben, trägt er den Vermerk
+    <em>DUPLIKAT</em> mit dem Druckdatum, und der einer stornierten Zahlung trägt <em>STORNIERT</em>. Die Rechnung ändert sich nicht: Sie wird beim Verkauf ausgestellt, und beim Begleichen entsteht nur dann eine Korrekturrechnung, wenn der Rabatt die Beträge verändert hat.
+  </p>
+
+  <p>
+    <strong>Zahlungen einer Schuld.</strong> Im Besuchsverlauf der Kundenakte und in <em>Offene Zahlungen</em>mit der Schaltfläche <em>Zahlungen (N)</em> die Schaltfläche klappt die Zahlungen innerhalb des Besuchs auf, mit ihren Belegen und dem A4-Nachweis über alles Kassierte. Erforderlich ist die Berechtigung <a href="#perm-debts-payments-view">«Schuldenzahlungen ansehen»</a>; ohne sie erscheint die Schaltfläche nicht. Auf dem Handy ist jede Zahlung eine Karte.
+  </p>
+
+  <p>
+    <strong>Eine Zahlung stornieren</strong> dient bei einem Erfassungsfehler: Es bewegt sich kein Geld, nur die letzte Zahlung kann storniert werden, ein Grund ist anzugeben und der Besuch kehrt zurück zu <em>Offene Zahlungen</em>. Ist die Kasse dieses Tages schon abgeschlossen, wird sie nicht angefasst und die Korrektur geht in die heutige Kasse. Die stornierte Zahlung bleibt durchgestrichen stehen, mit Angabe, wer sie wann und warum storniert hat. Sie lässt sich nicht stornieren, wenn eine Erstattung folgt (zuerst diese stornieren), und auch keine Online-Zahlung. Erforderlich ist die Berechtigung <a href="#perm-debts-payments-void">«Zahlungen stornieren»</a>.
+  </p>
+
+  <p>
+    <strong>Eine Zahlung erstatten</strong> entnimmt das Geld der heutigen Kasse, lässt die Leistung als erbracht stehen und stellt einen negativen Beleg aus, der mit dem Original verknüpft ist; dieses wird zu <em>Zurückgebucht</em>. Mehr als bezahlt wurde, kann nie erstattet werden, ein Grund ist anzugeben und eine andere Zahlungsart ist möglich. Ist die heutige Kasse abgeschlossen, wird abgelehnt. Eine falsche Erstattung kann storniert werden (nur die letzte). Im Verlauf heißt die frühere Schaltfläche <em>Erstatten</em> heißt jetzt <em>Leistung erstatten</em>. Erforderlich ist die Berechtigung <a href="#perm-debts-payments-refund">«Zahlungen erstatten»</a>.
+  </p>
+
+  <p>
+    <strong>Der Bericht «Schuldenzahlungen».</strong> Unter <em>Berichte</em>: filtert nach Datum, Kunde und Zahlungsart und liefert die Summen je Zahlungsart. Stornierte Zahlungen erscheinen durchgestrichen und zählen nicht mit; Erstattungen erscheinen negativ. Der Export erfolgt nach Excel und PDF. Erforderlich ist die Berechtigung <a href="#perm-debts-payments-view">«Schuldenzahlungen ansehen»</a>.
+  </p>
   <p id="quien-cobro">
     <strong>Wer kassiert hat.</strong> Jede Zahlung speichert den Benutzer, mit dem sie erfolgt ist —den der Sitzung, nicht einen irgendwo
     eingetippten—: den Verkauf an der Kasse (mit oder ohne Termin, mit jeder Zahlungsart, <em>Geschenk</em>
@@ -3257,6 +3284,9 @@ footer{
   <ul>
     <li><a href="#perm-customers-export">„Liste der Kunden exportieren“</a>: nimmt die gesamte Kundenliste mit ihren Kontaktdaten mit.</li>
     <li><a href="#perm-club-credits-adjust">„Punkte manuell anpassen“</a>: erlaubt es, Punkte ohne zugrunde liegenden Kauf zu verschenken oder abzuziehen.</li>
+    <li><a href="#perm-debts-payments-view">«Schuldenzahlungen ansehen»</a>: zeigt die Zahlungen und Belege der Schulden mit den Beträgen jeder Zahlung.</li>
+    <li><a href="#perm-debts-payments-void">«Zahlungen stornieren»</a>: storniert eine Zahlung einer Schuld und öffnet sie wieder.</li>
+    <li><a href="#perm-debts-payments-refund">«Zahlungen erstatten»</a>: erstattet Geld aus einer Zahlung einer Schuld und entnimmt es der heutigen Kasse.</li>
     <li><a href="#perm-time-entries-export">„Zeiterfassung exportieren“</a>: gibt die Zeiterfassung der gesamten Belegschaft heraus.</li>
     <li><a href="#perm-time-entries-access-links">„Zugang zur Zeiterfassung geben“</a>: öffnet die Zeiterfassung über einen Link für Personen außerhalb des Zentrums.</li>
     <li><a href="#perm-maintenance-access-links">„Zugang zum Instandhaltungsbuch geben“</a>: öffnet das Wartungsbuch über einen Link für Personen außerhalb des Zentrums.</li>
@@ -3386,6 +3416,9 @@ footer{
     <tr id="perm-dashboard-cash"><td><strong>Kasse auf der Startseite sehen</strong></td><td>Zeigt auf der Startseite die Karte mit dem heute und im Monat Kassierten, nach Zahlungsart. Öffnet weder die Kasse noch den Kassenbericht: Das bleibt bei „An der Kasse kassieren“ und „Tagessummen“.</td><td><a href="#rol-recepcion">Empfang</a>, <a href="#rol-direccion">Leitung</a>, <a href="#rol-caja">Kasse</a></td></tr>
     <tr id="perm-debts-view"><td><strong>Offene Zahlungen ansehen</strong></td><td>Öffnet die Ansicht der offenen Beträge und zeigt, für welche Leistungen jede Schuld ist. Eine Schuld begleichen ist eine eigene Berechtigung: „Eine Schuld begleichen“.</td><td><a href="#rol-recepcion">Empfang</a>, <a href="#rol-direccion">Leitung</a>, <a href="#rol-caja">Kasse</a></td></tr>
     <tr id="perm-debts-settle"><td><strong>Eine Schuld begleichen</strong></td><td>Erlaubt die Schaltfläche zum Begleichen einer Schuld.</td><td><a href="#rol-recepcion">Empfang</a>, <a href="#rol-direccion">Leitung</a>, <a href="#rol-caja">Kasse</a></td></tr>
+    <tr id="perm-debts-payments-view"><td><strong>Schuldenzahlungen ansehen</strong></td><td>Zeigt die Schaltfläche «Zahlungen» im Kundenverlauf und bei den offenen Zahlungen, mit dem Beleg jeder Zahlung, dem Nachweis und dem Bericht «Schuldenzahlungen». Stornieren und Erstatten erlaubt sie nicht.</td><td><strong><a href="#roles-sensibles">Sensibel</a>:</strong> nur der Systemadministrator</td></tr>
+    <tr id="perm-debts-payments-void"><td><strong>Zahlungen stornieren</strong></td><td>Storniert die letzte irrtümlich erfasste Zahlung einer Schuld und öffnet sie wieder. Es bewegt kein Geld; es wird festgehalten, wer storniert hat und warum.</td><td><strong><a href="#roles-sensibles">Sensibel</a>:</strong> nur der Systemadministrator</td></tr>
+    <tr id="perm-debts-payments-refund"><td><strong>Zahlungen erstatten</strong></td><td>Erstattet Geld aus einer Schuldenzahlung mit einem negativen Beleg. Das Geld verlässt die heutige Kasse und die Leistung bleibt erbracht.</td><td><strong><a href="#roles-sensibles">Sensibel</a>:</strong> nur der Systemadministrator</td></tr>
     <tr id="perm-cash-close"><td><strong>Kasse abrechnen und abschließen</strong></td><td>Öffnet die Tageskasse zum Zählen von Bargeld und Kartenbelegen und erlaubt den Abschluss.</td><td><a href="#rol-recepcion">Empfang</a>, <a href="#rol-direccion">Leitung</a>, <a href="#rol-caja">Kasse</a></td></tr>
     <tr id="perm-cash-reopen"><td><strong>Abgeschlossene Kasse wieder öffnen</strong></td><td>Erlaubt, die Kasse eines bereits abgeschlossenen Tages zur Korrektur wieder zu öffnen. Es wird festgehalten, wer sie geöffnet hat.</td><td><a href="#rol-direccion">Leitung</a>, <a href="#rol-caja">Kasse</a></td></tr>
     <tr id="perm-visits-view"><td><strong>Bezahlte Besuche ansehen</strong></td><td>Zeigt die bereits bezahlten Besuche und ihre Details.</td><td><a href="#rol-direccion">Leitung</a>, <a href="#rol-caja">Kasse</a></td></tr>
@@ -4046,8 +4079,8 @@ footer{
 
   <article class="rol-card r-administrador-del-sistema familia-admin" id="rol-administrador-del-sistema">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Systemadministrator</h5><span class="rc-cuenta">121 Berechtigungen</span><span class="rc-familia">Systemrolle</span></div>
-      <p class="rc-para">Für alle, die für das ganze Zentrum verantwortlich sind: Sie bringt alles mit, auch die sensiblen Berechtigungen. Sie umfasst <strong>alle 121 Berechtigungen</strong> und ist die einzige Rolle ab Werk, die die 13 <a href="#roles-sensibles">sensiblen</a>Berechtigungen mitbringt. Eine neue Berechtigung kommt von selbst dazu.</p>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Systemadministrator</h5><span class="rc-cuenta">124 Berechtigungen</span><span class="rc-familia">Systemrolle</span></div>
+      <p class="rc-para">Für alle, die für das ganze Zentrum verantwortlich sind: Sie bringt alles mit, auch die sensiblen Berechtigungen. Sie umfasst <strong>alle 124 Berechtigungen</strong> und ist die einzige Standardrolle, die die 16 <a href="#roles-sensibles">sensiblen</a>Berechtigungen mitbringt. Eine neue Berechtigung kommt von selbst dazu.</p>
     </header>
     <div class="rc-cuerpo">
       <p class="rc-nota">Um nicht die ganze Tabelle zu wiederholen, stehen hier nur die sensiblen. Alle anderen stehen in der <a href="#roles-permisos">Tabelle nach Modulen</a>.</p>
@@ -4060,6 +4093,12 @@ footer{
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Patientenakte und Einwilligungserklärungen</a> <span class="n">· 1</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-centre-record-accesses">Wer welche Akte geöffnet hat</a><span class="insignia">sensibel</span><span class="rc-desc">Zeigt, wer die Karteikarte oder Patientenakte jeder Person geöffnet hat, und wann.</span></li>
+      </ul>
+      <h6 class="rc-modulo"><a href="#permisos-caja">Kasse</a> <span class="n">· 3</span></h6>
+      <ul class="rc-lista">
+        <li class="rc-perm"><a href="#perm-debts-payments-view">Schuldenzahlungen ansehen</a><span class="insignia">sensibel</span><span class="rc-desc">Zeigt die Schaltfläche «Zahlungen» im Kundenverlauf und bei den offenen Zahlungen, mit dem Beleg jeder Zahlung, dem Nachweis und dem Bericht «Schuldenzahlungen». Stornieren und Erstatten erlaubt sie nicht.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-void">Zahlungen stornieren</a><span class="insignia">sensibel</span><span class="rc-desc">Storniert die letzte irrtümlich erfasste Zahlung einer Schuld und öffnet sie wieder. Es bewegt kein Geld; es wird festgehalten, wer storniert hat und warum.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-refund">Zahlungen erstatten</a><span class="insignia">sensibel</span><span class="rc-desc">Erstattet Geld aus einer Schuldenzahlung mit einem negativen Beleg. Das Geld verlässt die heutige Kasse und die Leistung bleibt erbracht.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-facturacion">Rechnungsstellung</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -4094,14 +4133,14 @@ footer{
   <h4 id="roles-adicionales">Zusätzliche Berechtigungen: die, die keine Rolle ab Werk mitbringt</h4>
 
   <p>
-    Von den 121 Berechtigungen <strong>14</strong> bringt keine Rolle ab Werk mit, nur der Systemadministrator. Wenn jemand sie braucht, <strong>legt man eine eigene Rolle an</strong> mit diesen Berechtigungen (<a href="#roles-paso-a-paso">wie man eine Rolle anlegt</a>) und gibt sie dieser Person unter
+    Von den 124 Berechtigungen <strong>17</strong> bringt keine Rolle ab Werk mit, nur der Systemadministrator. Wenn jemand sie braucht, <strong>legt man eine eigene Rolle an</strong> mit diesen Berechtigungen (<a href="#roles-paso-a-paso">wie man eine Rolle anlegt</a>) und gibt sie dieser Person unter
     <strong>Verwaltung → Benutzer</strong>. Die sensiblen tragen das Kennzeichen und sollten nur an Personen vergeben werden, die das Zentrum leiten.
   </p>
 
   <article class="rol-card r-adicionales familia-adicional" id="permisos-adicionales">
     <header class="rc-cab">
-      <div class="rc-fila"><h5 class="rc-nombre-rol">Zusätzliche Berechtigungen</h5><span class="rc-cuenta">14 Berechtigungen</span><span class="rc-familia">Keine Rolle bringt sie mit</span></div>
-      <p class="rc-para">13 sind <a href="#roles-sensibles">sensiblen</a> Berechtigungen, und eine weitere ist eine gewöhnliche Berechtigung eines Moduls, das keine eigene Rolle hat.</p>
+      <div class="rc-fila"><h5 class="rc-nombre-rol">Zusätzliche Berechtigungen</h5><span class="rc-cuenta">17 Berechtigungen</span><span class="rc-familia">Keine Rolle bringt sie mit</span></div>
+      <p class="rc-para">16 sind <a href="#roles-sensibles">sensiblen</a> Berechtigungen, und eine weitere ist eine gewöhnliche Berechtigung eines Moduls, das keine eigene Rolle hat.</p>
     </header>
     <div class="rc-cuerpo">
       <h6 class="rc-modulo"><a href="#permisos-clientes">Kunden</a> <span class="n">· 3</span></h6>
@@ -4113,6 +4152,12 @@ footer{
       <h6 class="rc-modulo"><a href="#permisos-historia-clinica-y-consentimientos">Patientenakte und Einwilligungserklärungen</a> <span class="n">· 1</span></h6>
       <ul class="rc-lista">
         <li class="rc-perm"><a href="#perm-centre-record-accesses">Wer welche Akte geöffnet hat</a><span class="insignia">sensibel</span><span class="rc-desc">Zeigt, wer die Karteikarte oder Patientenakte jeder Person geöffnet hat, und wann.</span></li>
+      </ul>
+      <h6 class="rc-modulo"><a href="#permisos-caja">Kasse</a> <span class="n">· 3</span></h6>
+      <ul class="rc-lista">
+        <li class="rc-perm"><a href="#perm-debts-payments-view">Schuldenzahlungen ansehen</a><span class="insignia">sensibel</span><span class="rc-desc">Zeigt die Schaltfläche «Zahlungen» im Kundenverlauf und bei den offenen Zahlungen, mit dem Beleg jeder Zahlung, dem Nachweis und dem Bericht «Schuldenzahlungen». Stornieren und Erstatten erlaubt sie nicht.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-void">Zahlungen stornieren</a><span class="insignia">sensibel</span><span class="rc-desc">Storniert die letzte irrtümlich erfasste Zahlung einer Schuld und öffnet sie wieder. Es bewegt kein Geld; es wird festgehalten, wer storniert hat und warum.</span></li>
+        <li class="rc-perm"><a href="#perm-debts-payments-refund">Zahlungen erstatten</a><span class="insignia">sensibel</span><span class="rc-desc">Erstattet Geld aus einer Schuldenzahlung mit einem negativen Beleg. Das Geld verlässt die heutige Kasse und die Leistung bleibt erbracht.</span></li>
       </ul>
       <h6 class="rc-modulo"><a href="#permisos-facturacion">Rechnungsstellung</a> <span class="n">· 2</span></h6>
       <ul class="rc-lista">
@@ -4206,6 +4251,9 @@ footer{
     <tr><td><a href="#perm-dashboard-cash">Kasse auf der Startseite sehen</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Kasse</a></td></tr>
     <tr><td><a href="#perm-debts-view">Offene Zahlungen ansehen</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Kasse</a></td></tr>
     <tr><td><a href="#perm-debts-settle">Eine Schuld begleichen</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Kasse</a></td></tr>
+    <tr><td><a href="#perm-debts-payments-view">Schuldenzahlungen ansehen</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensibel</em></td></tr>
+    <tr><td><a href="#perm-debts-payments-void">Zahlungen stornieren</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensibel</em></td></tr>
+    <tr><td><a href="#perm-debts-payments-refund">Zahlungen erstatten</a></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><em>sensibel</em></td></tr>
     <tr><td><a href="#perm-cash-close">Kasse abrechnen und abschließen</a></td><td class="marca">✓</td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Kasse</a></td></tr>
     <tr><td><a href="#perm-cash-reopen">Abgeschlossene Kasse wieder öffnen</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Kasse</a></td></tr>
     <tr><td><a href="#perm-visits-view">Bezahlte Besuche ansehen</a></td><td class="marca"></td><td class="marca"></td><td class="marca">✓</td><td class="marca"></td><td class="marca"></td><td class="marca"></td><td><a href="#rol-caja">Kasse</a></td></tr>

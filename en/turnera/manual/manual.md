@@ -725,6 +725,18 @@ Here are the visits that were seen without being paid for. Click one and the pay
 
 **A debt can be settled in one or several payments.** In the payment dialog, the field *Amount to charge* appears with everything that is pending; if you type less, what is recorded is a **part payment** and the button now says *Charge* followed by the amount. The debt stays in the list with what is left to pay and, below, what is *paid on account*; with the button *View part payments* you see the date, the payment method, the amount and who took each one. The client's record and the home panel always show what is left to collect, with part payments already deducted.
 
+**Before settling, the program asks for confirmation.** When you press *Charge* a second step appears in the same dialog, for example *You are about to collect €905.00 in cash and the debt will be settled*, or *…€505.00 will remain outstanding* if less is collected. It reminds you that *Amount to charge* can be used to collect less and shows the discount in euros. If the amount is €0, the notice turns red, a box has to be ticked and the button says *Settle without charging*: that way a debt is never settled by a slip of the keyboard.
+
+**Every payment of a debt with part payments, the last one too, has its receipt.** It is called *Receipt for payment on account · Not an invoice*, carries the number *RP-year-number* (with its own series per centre) and comes with three buttons: *Download PDF*, *Print ticket* (80 mm) and *Print A4*. Nothing is printed by itself. If it is issued again from the history, it carries the mark *DUPLICATE* with the print date, and the one of a cancelled payment carries *CANCELLED*. The invoice does not change: it is issued when the sale is made, and when settling only a rectifying invoice is generated if the discount changed the amounts.
+
+**Payments of a debt.** In the visit history of the customer record and in *Unpaid visits*, the button *Payments (N)* the button unfolds the payments inside the visit, with their receipts and the A4 statement of everything collected. The permission is needed: «View debt payments»; without it, the button does not appear. On a phone each payment is a card.
+
+**Cancelling a payment** is for a recording mistake: no money moves, only the last payment can be cancelled, a reason has to be written and the visit goes back to *Unpaid visits*. If the till of that day is already closed, it is not touched and the adjustment goes to today's till. The cancelled payment stays struck through, with who cancelled it, when and why. It cannot be cancelled if a refund follows it (cancel that one first), nor can an online payment. The permission is needed: «Void payments».
+
+**Refunding a payment** takes the money out of today's till, leaves the service as done and issues a negative receipt linked to the original, which becomes *Returned*. More than what was paid can never be refunded, a reason has to be given and another payment method may be used. If today's till is closed, it is rejected. A wrong refund can be cancelled (only the last one). In the history, the former button *Refund* is now called *Refund service*. The permission is needed: «Refund payments».
+
+**The «Debt payments» report.** In *Reports*: filters by dates, customer and payment method, and gives the totals per payment method. Cancelled payments appear struck through and do not add up; refunds appear as negatives. It exports to Excel and PDF. The permission is needed: «View debt payments».
+
 **Who took the payment.** Every payment stores the user who took it —the one logged in, not whatever is typed anywhere—: the POS sale (with or without an appointment, with any payment method, *Gift* included), collecting a debt or a plan instalment, each part payment, the refund and the sale of a gift card. If you logged in from a *shared station*, the name of the station is stored too, and it reads *Taken by: esther (Front desk)*. What the client pays from a link has no user: it shows as *Online payment*. A sale left owing has no collector until someone settles it; a bill paid in part payments says who took each one. It is shown in the *till closing breakdown* (payments and *Given away*), in *View part payments* and, in the visit history of the client's record, under the amount of each paid visit —only to those who can see amounts—. What was collected before this was stored says *Not recorded*: we do not make up who took what was already taken.
 
 **The discount and vouchers do not apply to a part payment: the discount is applied when paying the rest**, on what is left to collect. An account that already has part payments does not accept a voucher either, and what is left is paid in money. The invoice is still a single one, for the sale total: part payments do not generate new invoices, and the invoice and points follow their usual course when the whole account is settled.
@@ -1366,6 +1378,9 @@ A permission is **delicate** when it takes the data of many people out of the ce
 
 - “Export the clients list”: takes away the whole list of clients with their contact details.
 - “Adjust points by hand”: allows giving or taking away points with no purchase behind them.
+- «View debt payments»: shows the payments and receipts of debts, with the amounts of each payment.
+- «Void payments»: cancels a payment of a debt and reopens it.
+- «Refund payments»: gives money back from a payment of a debt and takes it out of today's till.
 - “Export the working-time register”: takes out the working-time register of the whole staff.
 - “Give access to the working-time register”: opens the working-time register to people outside the centre through a link.
 - “Give access to the maintenance book”: opens the maintenance book to people outside the centre through a link.
@@ -1467,6 +1482,9 @@ Go to a module: Agenda · Customers · Clinical record and consent forms · Till
 | **See the till on the Home screen** | Shows on the Home screen the card with what has been charged today and this month, by payment method. It does not open the point of sale or the point-of-sale report: that stays under “Charge at the point of sale” and “Daily totals”. | Reception, Management, Till |
 | **See pending payments** | Opens the outstanding payments screen and shows which services each debt is for. Settling a debt is a separate permission: “Settle a debt”. | Reception, Management, Till |
 | **Settle a debt** | Allows using the button to settle a debt. | Reception, Management, Till |
+| **View debt payments** | Shows the «Payments» button in the customer history and in the pending payments, with the receipt of each payment, the statement and the «Debt payments» report. It does not allow cancelling or refunding. | **Delicate:** only the System administrator |
+| **Void payments** | Voids the last payment of a debt that was recorded by mistake and reopens it. No money moves, and who voided it and why is recorded. | **Delicate:** only the System administrator |
+| **Refund payments** | Gives money back from a debt payment with a negative receipt. The money leaves today's cash and the service stays done. | **Delicate:** only the System administrator |
 | **Balance and close the till** | Opens the day’s till to count the cash and the card slips, and allows closing it. | Reception, Management, Till |
 | **Reopen a closed till** | Allows reopening the till of a day that was already closed, in order to correct it. Who reopened it is recorded. | Management, Till |
 | **See the visits charged** | Shows the visits already charged and their detail. | Management, Till |
@@ -2083,11 +2101,11 @@ Module role, for whoever handles work calendars, the working-time register and i
 
 ##### System administrator
 
-121 permissions
+124 permissions
 
 System role
 
-For whoever answers for the whole centre: it carries everything, including the delicate permissions. It carries **all 121 permissions** and is the only built-in role that carries the 13 delicatepermissions. A new permission reaches it by itself.
+For whoever answers for the whole centre: it carries everything, including the delicate permissions. It carries **all 124 permissions** and is the only factory role that carries the 16 delicatepermissions. A new permission reaches it by itself.
 
 So as not to repeat the whole table, only the delicate ones are listed here. All the others are in the table by module.
 
@@ -2100,6 +2118,12 @@ So as not to repeat the whole table, only the delicate ones are listed here. All
 ###### Clinical record and consent forms · 1
 
 - Who opened which recorddelicateShows who opened each person’s record or clinical record, and when.
+
+###### Till · 3
+
+- View debt paymentsdelicateShows the «Payments» button in the customer history and in the pending payments, with the receipt of each payment, the statement and the «Debt payments» report. It does not allow cancelling or refunding.
+- Void paymentsdelicateVoids the last payment of a debt that was recorded by mistake and reopens it. No money moves, and who voided it and why is recorded.
+- Refund paymentsdelicateGives money back from a debt payment with a negative receipt. The money leaves today's cash and the service stays done.
 
 ###### Invoicing · 2
 
@@ -2130,15 +2154,15 @@ So as not to repeat the whole table, only the delicate ones are listed here. All
 
 #### Additional permissions: the ones no built-in role carries
 
-Of the 121 permissions, **14** are carried by no built-in role, only by the System administrator. If someone needs them, **create a custom role** with those permissions (how a role is created) and give it to that person in **Administration → Users**. The delicate ones carry the badge and should be given only to whoever runs the centre.
+Of the 124 permissions, **17** are carried by no built-in role, only by the System administrator. If someone needs them, **create a custom role** with those permissions (how a role is created) and give it to that person in **Administration → Users**. The delicate ones carry the badge and should be given only to whoever runs the centre.
 
 ##### Additional permissions
 
-14 permissions
+17 permissions
 
 No role carries them
 
-13 are delicate permissions and one other is an ordinary permission of a module that has no role of its own.
+16 are delicate permissions and one other is an ordinary permission of a module that has no role of its own.
 
 ###### Customers · 3
 
@@ -2149,6 +2173,12 @@ No role carries them
 ###### Clinical record and consent forms · 1
 
 - Who opened which recorddelicateShows who opened each person’s record or clinical record, and when.
+
+###### Till · 3
+
+- View debt paymentsdelicateShows the «Payments» button in the customer history and in the pending payments, with the receipt of each payment, the statement and the «Debt payments» report. It does not allow cancelling or refunding.
+- Void paymentsdelicateVoids the last payment of a debt that was recorded by mistake and reopens it. No money moves, and who voided it and why is recorded.
+- Refund paymentsdelicateGives money back from a debt payment with a negative receipt. The money leaves today's cash and the service stays done.
 
 ###### Invoicing · 2
 
@@ -2236,6 +2266,9 @@ All the permissions in one table. A tick (✓) means that the role of that colum
 | See the till on the Home screen | ✓ |  | ✓ |  |  |  | Till |
 | See pending payments | ✓ |  | ✓ |  |  |  | Till |
 | Settle a debt | ✓ |  | ✓ |  |  |  | Till |
+| View debt payments |  |  |  |  |  |  | *delicate* |
+| Void payments |  |  |  |  |  |  | *delicate* |
+| Refund payments |  |  |  |  |  |  | *delicate* |
 | Balance and close the till | ✓ |  | ✓ |  |  |  | Till |
 | Reopen a closed till |  |  | ✓ |  |  |  | Till |
 | See the visits charged |  |  | ✓ |  |  |  | Till |
