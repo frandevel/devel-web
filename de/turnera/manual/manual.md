@@ -1,4 +1,4 @@
-<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-12-09 -->
+<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-12-10 -->
 
 # Turnera-Handbuch
 
@@ -502,9 +502,9 @@ An der Kasse sind Punkte eine weitere Zahlungsart, mit dem Namen des Betriebs da
 
 #### Punkte von Hand geben oder abziehen
 
-Mit *Punkte anpassen* werden sie gegeben oder abgezogen, positiv oder negativ, und **der Grund ist Pflicht**: er wird wörtlich gespeichert und im Verlauf angezeigt. Erforderlich ist die Berechtigung **Administrator**, denn Punkte zu verschenken heißt Geld zu verschenken und ist keine Aufgabe des Empfangs.
+Mit *Punkte anpassen* öffnet sich ein Fenster mit zwei Optionen: **Punkte geben** oder **Punkte abziehen**. Im Feld steht immer eine positive Zahl, und die gewählte Option entscheidet, ob addiert oder abgezogen wird. Der Grund ist Pflicht: er wird so gespeichert und im Verlauf angezeigt. Dafür braucht es die Berechtigung **Administrator**, denn Punkte zu verschenken heißt Geld zu verschenken und ist keine Aufgabe des Empfangs.
 
-Der Saldo kann nicht unter null fallen: beim Versuch, mehr abzuziehen als vorhanden ist, sagt Turnera das und tut nichts.
+Um Punkte abzuziehen, wähle *Punkte abziehen*: unter dem Feld erscheint der aktuelle Kontostand des Kunden, und es kann nicht mehr abgezogen werden, als er hat. Ist der Kontostand null, ist *Punkte abziehen* deaktiviert. Der Kontostand fällt nie unter null: wird es versucht, sagt Turnera es und tut nichts.
 
 #### Bericht über Punktekorrekturen
 

@@ -1,4 +1,4 @@
-<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-09 -->
+<!-- Turnera user manual, the same text as the website without screenshots. https://devel.es/en/turnera/manual · 2026-12-10 -->
 
 # The Turnera manual
 
@@ -502,9 +502,9 @@ At the point of sale, points are one more way to pay, with the centre's own name
 
 #### Adding or taking away points by hand
 
-With *Adjust points* they are given or taken away, positive or negative, and **the reason is compulsory**: it is stored as written and shown in the history. It needs the **administrator**permission, because giving points away is giving money away and is not a counter task.
+With *Adjust points* opens a window with two options: **Give points** or **Take points**. The field always takes a positive number, and the option chosen decides whether it is added or subtracted. The reason is mandatory: it is saved as written and shown in the history. It requires the **administrator**permission, because giving points away is giving money away and is not a counter task.
 
-The balance cannot go below zero: if you try to take away more than they have, Turnera says so and does nothing.
+To take points away, choose *Take points*: the customer's current balance appears below the field and you cannot take more than they have. If the balance is zero, *Take points* is disabled. The balance never goes below zero: if you try, Turnera says so and does nothing.
 
 #### Points adjustments report
 

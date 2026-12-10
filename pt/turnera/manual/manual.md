@@ -1,4 +1,4 @@
-<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-12-09 -->
+<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-12-10 -->
 
 # Manual do Turnera
 
@@ -502,9 +502,9 @@ No TPV os pontos são mais uma forma de pagamento, com o nome comercial do centr
 
 #### Dar ou retirar pontos manualmente
 
-Com *Ajustar pontos* dão-se ou retiram-se, em positivo ou em negativo, e **o motivo é obrigatório**: guarda-se tal e qual e vê-se no histórico. É precisa a permissão de **administrador**, porque oferecer pontos é oferecer dinheiro e não é uma tarefa de balcão.
+Com *Ajustar pontos* abre-se a janela com duas opções: **Dar pontos** ou **Retirar pontos**. No campo escreve-se sempre um número positivo, e a opção escolhida decide se soma ou subtrai. O motivo é obrigatório: guarda-se tal como está e vê-se no histórico. É necessária a permissão de **administrador**, porque oferecer pontos é oferecer dinheiro e não é uma tarefa de balcão.
 
-O saldo não pode ficar abaixo de zero: se se tentar retirar mais do que tem, o Turnera avisa e não faz nada.
+Para retirar pontos, escolha *Retirar pontos*: por baixo do campo aparece o saldo atual do cliente e não se pode retirar mais do que tem. Se o saldo for zero, *Retirar pontos* aparece desativado. O saldo nunca fica abaixo de zero: se se tentar, o Turnera avisa e não faz nada.
 
 #### Relatório de ajustes de pontos
 

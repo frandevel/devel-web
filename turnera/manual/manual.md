@@ -1,4 +1,4 @@
-<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-12-09 -->
+<!-- Manual de usuario de Turnera, el mismo texto que la web sin capturas de pantalla. https://devel.es/turnera/manual · 2026-12-10 -->
 
 # Manual de Turnera
 
@@ -502,9 +502,9 @@ En el TPV los puntos son una forma de pago más, con el nombre comercial del cen
 
 #### Poner o quitar puntos a mano
 
-Con *Ajustar puntos* se dan o se quitan, en positivo o en negativo, y **el motivo es obligatorio**: se guarda tal cual y se ve en el histórico. Hace falta el permiso de **administrador**, porque regalar puntos es regalar dinero y no es una tarea de mostrador.
+Con *Ajustar puntos* se abre la ventana con dos opciones: **Dar puntos** o **Quitar puntos**. En el campo se escribe siempre un número positivo, y la opción elegida decide si se suma o se resta. El motivo es obligatorio: se guarda tal cual y se ve en el histórico. Hace falta el permiso de **administrador**, porque regalar puntos es regalar dinero y no es una tarea de mostrador.
 
-El saldo no puede quedar por debajo de cero: si se intenta quitar más de los que tiene, Turnera lo dice y no hace nada.
+Para quitar puntos, elige *Quitar puntos*: debajo del campo aparece el saldo actual del cliente y no se puede quitar más de lo que tiene. Si el saldo es cero, *Quitar puntos* aparece desactivado. El saldo nunca queda por debajo de cero: si se intenta, Turnera lo dice y no hace nada.
 
 #### Informe de ajustes de puntos
 
