@@ -1,4 +1,4 @@
-<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-12-10 -->
+<!-- Benutzerhandbuch von Turnera, derselbe Text wie auf der Website, ohne Bildschirmfotos. https://devel.es/de/turnera/manual · 2026-12-11 -->
 
 # Turnera-Handbuch
 

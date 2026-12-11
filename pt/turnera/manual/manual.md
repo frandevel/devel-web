@@ -1,4 +1,4 @@
-<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-12-10 -->
+<!-- Manual do utilizador do Turnera, o mesmo texto da página web, sem capturas de ecrã. https://devel.es/pt/turnera/manual · 2026-12-11 -->
 
 # Manual do Turnera
 

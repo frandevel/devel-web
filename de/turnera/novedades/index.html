@@ -679,6 +679,7 @@ footer{
   <h2>Neuigkeiten in Turnera</h2>
   <p>Das Neueste zuerst</p>
   <ol>
+    <li><a href="#2026-12-11">11. Dezember 2026</a></li>
     <li><a href="#2026-12-10">10. Dezember 2026</a></li>
     <li><a href="#2026-12-09">9. Dezember 2026</a></li>
     <li><a href="#2026-12-08">8. Dezember 2026</a></li>
@@ -744,10 +745,52 @@ footer{
   <li class="grupo--arreglo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span><span><strong>Behobene Fehler</strong>: was nicht funktionierte und jetzt funktioniert.</span></li>
 </ul>
 
+<section id="2026-12-11" class="version">
+  <div class="version__cabecera">
+    <h2>11. Dezember 2026</h2>
+    <span class="version__sello">Neueste Version</span>
+  </div>
+  <p class="version__numero">Version <span translate="no">1.21.0-abf0e0c</span></p>
+
+  <div class="grupo grupo--nuevo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"></path></svg></span>Neue Funktionen</h3>
+    <h4>Eine Schuld in mehreren Zahlungen kassieren</h4>
+    <ul>
+      <li>Eine Schuld lässt sich in mehreren Zahlungen kassieren oder auf einmal begleichen. Vor dem Kassieren zeigt das Programm, was kassiert wird und was offen bleibt, und bittet um Bestätigung.</li>
+      <li>Jede Zahlung auf eine Schuld hat ihre eigene Quittung über eine Anzahlung, mit eigener Nummerierung. Sie lässt sich als PDF herunterladen oder als Bon bzw. auf A4 drucken; wird sie erneut gedruckt, trägt sie den Vermerk «DUPLIKAT».</li>
+      <li>Die Schaltfläche «Zahlungen (N)» im Kundenverlauf und in Offene Zahlungen klappt die Zahlungen jedes Besuchs auf, mit ihren Quittungen und einem Beleg über alles Kassierte.</li>
+      <li>Eine irrtümlich erfasste Zahlung lässt sich mit Angabe des Grundes stornieren, und eine Zahlung lässt sich mit einer negativen Quittung erstatten. Wer es getan hat, wann und warum, wird festgehalten.</li>
+      <li>Neuer Bericht «Schuldenzahlungen», mit Filter nach Datum, Kunde und Zahlungsart, Summen je Zahlungsart und Export nach Excel und PDF.</li>
+      <li>Drei neue Berechtigungen zur Steuerung: «Schuldenzahlungen ansehen», «Zahlungen stornieren» und «Zahlungen erstatten». Ab Werk hat sie nur der Systemadministrator.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--mejora">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span>Verbesserungen</h3>
+    <h4>Angenehmere Bildschirme</h4>
+    <ul>
+      <li>Auf dem Handy werden Offene Zahlungen und der Kundenverlauf als Karten angezeigt, ohne die Tabelle seitlich schieben zu müssen.</li>
+      <li>Auf Laptops und Tablets wird Offene Zahlungen vollständig angezeigt, mit allen Schaltflächen im Blick.</li>
+    </ul>
+    <h4>Handbuch auf Englisch</h4>
+    <ul>
+      <li>Die Bildschirmfotos des englischen Handbuchs zu Aufenthalten, Gesamtbericht, Gehaltsabrechnungen und dunklem Design zeigen die Anwendung jetzt auf Englisch.</li>
+    </ul>
+  </div>
+
+  <div class="grupo grupo--arreglo">
+    <h3 class="grupo__titulo"><span class="grupo__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"></rect><path d="M9.5 6.5L8 4M14.5 6.5L16 4M12 10v10M3 13h5M16 13h5M4 8l4 2.5M20 8l-4 2.5M4 19l4-2.5M20 19l-4-2.5"></path></svg></span>Behobene Fehler</h3>
+    <ul>
+      <li>Ein von Hand eingegebener Rabatt von 100 % an der Kasse setzt den Verkauf auf 0,00 €, statt ihn voll zu berechnen.</li>
+      <li>Auf Bildschirmen mit 1024 px Breite passt die obere Leiste jetzt vollständig hinein und die Schaltfläche «Abmelden» lässt sich anklicken.</li>
+      <li>Verlaufseinträge der Krankenakte, die im selben Moment geschrieben wurden, erscheinen immer in derselben Reihenfolge.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="2026-12-10" class="version">
   <div class="version__cabecera">
     <h2>10. Dezember 2026</h2>
-    <span class="version__sello">Neueste Version</span>
   </div>
   <p class="version__numero">Version <span translate="no">1.21.0-478d53e</span></p>
 
