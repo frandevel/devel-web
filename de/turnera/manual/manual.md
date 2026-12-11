@@ -333,7 +333,7 @@ Im Kalender tragen die Termine einer Serie ein **Symbol mit Kreispfeilen** neben
 
 **Der Status des Termins ist der Balken am linken Rand** — wartend, in Behandlung, erledigt, nicht erschienen —, in den gewohnten Farben. Mit dem dunklen Thema werden dieselben Status heller dargestellt, und «nicht erschienen», das auf hellem Grund fast schwarz ist, wird fast weiß. Vor dem Namen steht die **Kundennummer**.
 
-**Ein rot umrandeter Termin ist schon vorbei und wurde noch nicht kassiert.** Am Ende des Tages sollte keiner übrig sein: Entweder wird er kassiert oder als nicht erschienen markiert. Stornierte werden nicht markiert. Über der Farbe gibt es außerdem diese Zeichen:
+**Ein rot umrandeter Termin ist schon vorbei und wurde noch nicht kassiert.** Am Ende des Tages sollte keiner übrig sein: Entweder wird er kassiert oder als nicht erschienen markiert. Stornierte werden nicht markiert. Ebenso wenig der aus einem anderen Programm übernommene Verlauf (Termine, deren Tag beim Import schon vorbei war und die dort kassiert wurden); ein importierter Termin, der noch bevorstand, wird dagegen markiert, wenn er hier wahrgenommen und nicht kassiert wird. Über der Farbe gibt es außerdem diese Zeichen:
 
 | Zeichen | Was es bedeutet |
 | --- | --- |
@@ -576,7 +576,11 @@ Jede Leistung wird verbucht **auf den Namen dessen, der sie erbracht hat** (die 
 
 **Wertkarten und Zahlungsart.** Hat der Kunde Wertkarten, die einen Teil des Bons bezahlen, steht als Zahlungsart *Gutschein*. Die Wahl von *Karte* oder *Bargeld* entfernt die Wertkarten nicht: Sie bezahlen weiter ihre Sitzungen, und diese Zahlungsart gilt für den Rest, wie darunter mit dem Betrag angezeigt. Soll eine Wertkarte für eine Sitzung nicht verwendet werden, wird sie in ihrer Zeile abgewählt.
 
-**Geschenk.** Wählt man die Zahlungsart *Geschenk* (oder eine andere mit eigenem Rabatt), steht der Rabatt des Bons von selbst auf 100 % und der Betrag auf null, und so wird es gebucht. Wird danach eine andere Zahlungsart gewählt, geht der Rabatt wieder auf null.
+**Geschenk.** Wählt man die Zahlungsart *Geschenk* (oder eine andere mit eigenem Rabatt), steht der Rabatt des Bons von selbst auf 100 % und der Betrag auf null, und so wird es gebucht. Das Rabattfeld (und der *Endpreis*) wird gesperrt, und darunter steht der Grund. Wird danach eine andere Zahlungsart gewählt, kommt der Rabatt oder Endpreis zurück, der vor der Wahl von *Geschenk* eingegeben war; war keiner eingegeben, geht er wieder auf null.
+
+**Wertkarte, die den ganzen Verkauf bezahlt.** Deckt die Wertkarte des Kunden alle Positionen ab, bleibt nichts zu rabattieren: Das Rabattfeld wird gesperrt, darunter steht der Grund, und Turnera lehnt in diesem Fall einen Verkauf mit Rabatt oder Endpreis ab. Für einen Rabatt muss die Wertkarte aus den Positionen genommen und mit einer anderen Zahlungsart kassiert werden.
+
+**Von Hand eingegebener Rabatt von 100 %.** Der Verkauf steht auf 0 € und wird mit der gewählten Zahlungsart gespeichert (Karte, Überweisung, Finanzierung, Bizum…), nicht mit Bargeld; in die Kasse kommt nichts.
 
 **Fehlende Einwilligungen.** Fehlt dem Kunden eine Einwilligung, weist die Kasse beim Kassieren darauf hin und markiert es unter «Zu kassieren». Das Kassieren wird nicht verhindert. Der Hinweis wird ein- und ausgeschaltet unter *Verwaltung → Einstellungen → Zahlungen und Kundenbindung → Einwilligungen an der Kasse*; ab Werk ist er eingeschaltet.
 
@@ -1095,7 +1099,7 @@ Menü → Kassenabschluss
 
 Am Ende jedes Tages wird abgeglichen, was in der Kasse liegt und was über das Kartenterminal eingegangen ist, mit dem, was laut Turnera kassiert wurde. Der Einstieg ist die **Kassensuche**: ein Tag pro Zeile, mit Einnahmen, Differenz, Entnahme und Status —*Geschlossen*, *Offen* oder *Nicht geschlossen*, das sind die Tage, an denen etwas kassiert und die Kasse nicht geschlossen wurde—. *Heutige Kasse* öffnet die heutige; jede andere per Klick auf ihre Zeile.
 
-- **Was Turnera kassiert hat**, links: die Summe jeder Zahlungsart. *Aufschlüsselung ansehen* zeigt die Zahlungen einzeln —Uhrzeit, Beleg, Kunde, Betrag und *wer kassiert hat*—, um die zu finden, die nicht stimmt, und zu wissen, wen man fragen muss.
+- **Was Turnera kassiert hat**, links: die Summe jeder Zahlungsart. Die *Gesamtsumme kassiert* zählt nur das Geld, das wirklich eingenommen wurde: Was mit Geschenkkarte, Guthaben des Kunden, Clubpunkten, Geschenkgutschein oder Wertkarte bezahlt wurde, steht in seiner Zeile, wird aber nicht mitgezählt, weil dieses Geld schon beim Verkauf kassiert wurde. Dasselbe gilt für die Summe der Tageskasse und für das heute und in diesem Monat Kassierte auf der Startseite. *Aufschlüsselung ansehen* zeigt die Zahlungen einzeln —Uhrzeit, Beleg, Kunde, Betrag und *wer kassiert hat*—, um die zu finden, die nicht stimmt, und zu wissen, wen man fragen muss.
 - **Karte**: Man trägt ein, was die Belege des Kartenterminals oder die Bank sagen, und die Kartendifferenz erscheint.
 - **Bizum und Überweisung** liegen weder in der Kasse noch im Kartenterminal: sie erscheinen in ihrer eigenen Zeile des Kassierten und werden mit dem Kontoauszug abgeglichen.
 - **Bargeld**: der Anfangsbestand —vorgeschlagen wird, was der letzte Abschluss hinterlassen hat—, plus die Bareinnahmen, minus die *Auszahlungen aus der Kasse* (der Kurier, der Blumenladen), ist das, was *in der Kasse liegen sollte*. Man trägt die Zählung ein, und die Bardifferenz erscheint. Was zur Bank geht, kommt in *entnommener Betrag*, und was bleibt, ist der Anfangsbestand des nächsten Tages.

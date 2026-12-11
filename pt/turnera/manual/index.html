@@ -1502,9 +1502,7 @@ footer{
     claro é quase preto, passa a ser quase branco. À frente do nome vai o <strong>número de cliente</strong>.
   </p>
   <p>
-    <strong>Uma marcação rodeada de vermelho já terminou e não passou pela caixa.</strong> No fim do dia não
-    deveria ficar nenhuma: ou se cobra, ou se assinala que não veio. As anuladas não se assinalam. Acima da cor
-    há ainda estes sinais:
+    <strong>Uma marcação rodeada de vermelho já terminou e não passou pela caixa.</strong> No fim do dia não deveria ficar nenhuma: ou se cobra, ou se assinala que não veio. As anuladas não se assinalam. Também não se assinala o histórico trazido de outro programa (as marcações cujo dia já tinha passado ao importá-las, que foram cobradas lá); em contrapartida, uma marcação importada que ainda estava por vir é assinalada se for atendida aqui e não for cobrada. Acima da cor há ainda estes sinais:
   </p>
 
   <div class="tabla-envoltorio">
@@ -2031,7 +2029,15 @@ footer{
   </p>
 
   <p>
-    <strong>Oferta.</strong> Ao escolher a forma de pagamento <em>Oferta</em> (ou qualquer outra com desconto próprio), o desconto do talão fica sozinho a 100 % e o total a zero, que é o que se regista. Se depois se escolher outra forma de pagamento, o desconto volta a zero.
+    <strong>Oferta.</strong> Ao escolher a forma de pagamento <em>Oferta</em> (ou qualquer outra com desconto próprio), o desconto do talão fica sozinho a 100 % e o total a zero, que é o que se regista. O campo de desconto (e o <em>Preço final</em>) fica bloqueado e diz isso por baixo. Se depois se escolher outra forma de pagamento, volta o desconto ou o preço final que se tinha escrito antes de escolher <em>Oferta</em>; se não se tinha escrito nenhum, volta a zero.
+  </p>
+
+  <p>
+    <strong>Pacote de sessões que paga toda a venda.</strong> Se o pacote de sessões do cliente cobre todas as linhas, não fica nada para descontar: o campo de desconto fica bloqueado e diz isso por baixo, e o Turnera rejeita uma venda com desconto ou preço final nesse caso. Para dar um desconto é preciso tirar o pacote das linhas e cobrá-las com outra forma de pagamento.
+  </p>
+
+  <p>
+    <strong>Desconto de 100 % escrito à mão.</strong> A venda fica a 0 € e é guardada com a forma de pagamento escolhida (cartão, transferência, financiamento, Bizum…), não com numerário; não entra nada na caixa.
   </p>
 
   <p>
@@ -3090,7 +3096,8 @@ footer{
     clicando na sua linha.
   </p>
   <ul>
-    <li><strong>O que o Turnera cobrou</strong>, à esquerda: o total de cada forma de pagamento. <em>Ver
+    <li><strong>O que o Turnera cobrou</strong>, à esquerda: o total de cada forma de pagamento. O
+      <em>total cobrado</em> soma só o dinheiro que entrou de verdade: o pago com cartão-oferta, saldo do cliente, pontos do clube, cheque-oferta ou pacote de sessões aparece na sua linha, mas não se soma, porque esse dinheiro já foi cobrado quando se vendeu. O mesmo vale para o total da Caixa diária e para o cobrado hoje e este mês no início. <em>Ver
       detalhe</em> mostra as cobranças uma a uma —hora, talão, cliente, montante e <em>quem a cobrou</em>—, para
       encontrar a que não bate certo e saber a quem perguntar.</li>
     <li><strong>Cartão</strong>: escreve-se o que dizem os talões do terminal de pagamento ou o banco, e aparece a

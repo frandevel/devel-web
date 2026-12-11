@@ -333,7 +333,7 @@ Na agenda, as marcações de uma série têm um **ícone de setas em círculo** 
 
 **O estado da marcação é a barra do lado esquerdo** — a aguardar, em curso, atendida, não veio —, com as cores habituais. Com o tema escuro os mesmos estados pintam-se mais claros, e o de «não veio», que sobre fundo claro é quase preto, passa a ser quase branco. À frente do nome vai o **número de cliente**.
 
-**Uma marcação rodeada de vermelho já terminou e não passou pela caixa.** No fim do dia não deveria ficar nenhuma: ou se cobra, ou se assinala que não veio. As anuladas não se assinalam. Acima da cor há ainda estes sinais:
+**Uma marcação rodeada de vermelho já terminou e não passou pela caixa.** No fim do dia não deveria ficar nenhuma: ou se cobra, ou se assinala que não veio. As anuladas não se assinalam. Também não se assinala o histórico trazido de outro programa (as marcações cujo dia já tinha passado ao importá-las, que foram cobradas lá); em contrapartida, uma marcação importada que ainda estava por vir é assinalada se for atendida aqui e não for cobrada. Acima da cor há ainda estes sinais:
 
 | Sinal | O que significa |
 | --- | --- |
@@ -576,7 +576,11 @@ Cada serviço fica **em nome de quem o fez** (a linha diz *Quem faz: …*), pelo
 
 **Pacotes de sessões e forma de pagamento.** Se o cliente tem pacotes de sessões que pagam algo do talão, a forma de pagamento aparece como *Pacote de sessões*. Escolher *Cartão* ou *Numerário* não retira os pacotes de sessões: continuam a pagar as suas sessões e essa forma de pagamento é para o resto, como se avisa por baixo com o valor. Para não gastar um pacote numa sessão, desmarca-se na sua linha.
 
-**Oferta.** Ao escolher a forma de pagamento *Oferta* (ou qualquer outra com desconto próprio), o desconto do talão fica sozinho a 100 % e o total a zero, que é o que se regista. Se depois se escolher outra forma de pagamento, o desconto volta a zero.
+**Oferta.** Ao escolher a forma de pagamento *Oferta* (ou qualquer outra com desconto próprio), o desconto do talão fica sozinho a 100 % e o total a zero, que é o que se regista. O campo de desconto (e o *Preço final*) fica bloqueado e diz isso por baixo. Se depois se escolher outra forma de pagamento, volta o desconto ou o preço final que se tinha escrito antes de escolher *Oferta*; se não se tinha escrito nenhum, volta a zero.
+
+**Pacote de sessões que paga toda a venda.** Se o pacote de sessões do cliente cobre todas as linhas, não fica nada para descontar: o campo de desconto fica bloqueado e diz isso por baixo, e o Turnera rejeita uma venda com desconto ou preço final nesse caso. Para dar um desconto é preciso tirar o pacote das linhas e cobrá-las com outra forma de pagamento.
+
+**Desconto de 100 % escrito à mão.** A venda fica a 0 € e é guardada com a forma de pagamento escolhida (cartão, transferência, financiamento, Bizum…), não com numerário; não entra nada na caixa.
 
 **Consentimentos por assinar.** Se ao cliente falta assinar algum consentimento, o TPV avisa ao cobrar e marca-o em «Por cobrar». Não impede de cobrar. O aviso liga-se e desliga-se em *Administração → Preferências → Cobranças e fidelização → Consentimentos no TPV*; vem ligado.
 
@@ -1095,7 +1099,7 @@ Menu → Fecho de caixa
 
 No fim de cada dia acerta-se o que há na caixa e o que entrou pelo terminal de pagamento com o que o Turnera diz que foi cobrado. O ecrã de entrada é o **pesquisa de caixas**: um dia por linha, com o cobrado, a diferença, o retirado e o estado —*Fechada*, *Aberta* ou *Por fechar*, que são os dias em que se cobrou algo e ninguém fechou a caixa—. *Caixa de hoje* abre a do dia; qualquer outro, clicando na sua linha.
 
-- **O que o Turnera cobrou**, à esquerda: o total de cada forma de pagamento. *Ver detalhe* mostra as cobranças uma a uma —hora, talão, cliente, montante e *quem a cobrou*—, para encontrar a que não bate certo e saber a quem perguntar.
+- **O que o Turnera cobrou**, à esquerda: o total de cada forma de pagamento. O *total cobrado* soma só o dinheiro que entrou de verdade: o pago com cartão-oferta, saldo do cliente, pontos do clube, cheque-oferta ou pacote de sessões aparece na sua linha, mas não se soma, porque esse dinheiro já foi cobrado quando se vendeu. O mesmo vale para o total da Caixa diária e para o cobrado hoje e este mês no início. *Ver detalhe* mostra as cobranças uma a uma —hora, talão, cliente, montante e *quem a cobrou*—, para encontrar a que não bate certo e saber a quem perguntar.
 - **Cartão**: escreve-se o que dizem os talões do terminal de pagamento ou o banco, e aparece a diferença de cartão.
 - **Bizum e transferência** não estão nem na gaveta nem no terminal: aparecem na sua linha do cobrado, e confirmam-se com o extrato do banco.
 - **Numerário**: a caixa inicial —propõe-se o que deixou o fecho anterior—, mais o cobrado em numerário, menos os *pagamentos por caixa* (o estafeta, a florista), é o que *devia haver na caixa*. Escreve-se a contagem e aparece a diferença de numerário. O que se leva ao banco vai em *quantia retirada*, e o que fica é a caixa inicial do dia seguinte.

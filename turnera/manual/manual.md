@@ -333,7 +333,7 @@ En la agenda, las citas de una serie llevan un **icono de flechas en círculo** 
 
 **El estado de la cita es la barra del canto izquierdo** — esperando, en curso, atendida, no vino —, con los colores de siempre. Con el tema oscuro los mismos estados se pintan más claros, y el de «no vino», que sobre fondo claro es casi negro, pasa a ser casi blanco. Delante del nombre va el **número de cliente**.
 
-**Una cita rodeada de rojo ya ha terminado y no ha pasado por caja.** Al final del día no debería quedar ninguna: o se cobra, o se marca como que no vino. Las anuladas no se marcan. Encima del color hay además estas señales:
+**Una cita rodeada de rojo ya ha terminado y no ha pasado por caja.** Al final del día no debería quedar ninguna: o se cobra, o se marca como que no vino. Las anuladas no se marcan. Tampoco se marca el histórico traído de otro programa (las citas cuyo día ya había pasado al importarlas, que se cobraron allí); en cambio, una cita importada que todavía estaba por venir sí se marca si se atiende aquí y no se cobra. Encima del color hay además estas señales:
 
 | Señal | Qué significa |
 | --- | --- |
@@ -576,7 +576,11 @@ Cada servicio queda **a nombre de quien lo hizo** (la línea dice *Lo hace: …*
 
 **Bonos y forma de pago.** Si el cliente tiene bonos que pagan algo del ticket, la forma de pago sale como *Bono*. Elegir *Tarjeta* o *Efectivo* no quita los bonos: los bonos siguen pagando sus sesiones y esa forma de pago es para el resto, como se avisa debajo con el importe. Para no gastar un bono en una sesión, se desmarca en su línea.
 
-**Regalo.** Al elegir la forma de pago *Regalo* (o cualquiera que tenga su propio descuento), el descuento del ticket se pone solo al 100 % y el total queda en cero, que es lo que se registra. Si después se elige otra forma de pago, el descuento vuelve a cero.
+**Regalo.** Al elegir la forma de pago *Regalo* (o cualquiera que tenga su propio descuento), el descuento del ticket se pone solo al 100 % y el total queda en cero, que es lo que se registra. El campo de descuento (y el *Precio final*) se bloquea y lo dice debajo. Si después se elige otra forma de pago, vuelve el descuento o el precio final que se había escrito antes de elegir *Regalo*; si no se había escrito ninguno, vuelve a cero.
+
+**Bono que paga toda la venta.** Si el bono del cliente cubre todas las líneas, no queda nada a lo que rebajar: el campo de descuento se bloquea y lo dice debajo, y Turnera rechaza una venta con descuento o precio final en ese caso. Para dar un descuento hay que quitar el bono de las líneas y cobrarlas con otra forma de pago.
+
+**Descuento del 100 % escrito a mano.** La venta queda en 0 € y se guarda con la forma de pago que se eligió (tarjeta, transferencia, financiación, Bizum…), no con efectivo; no entra nada en la caja.
 
 **Consentimientos sin firmar.** Si al cliente le falta algún consentimiento por firmar, el TPV lo avisa al cobrarle y lo marca en «Por cobrar». No impide cobrar. El aviso se apaga y se enciende en *Administración → Preferencias → Cobros y fidelización → Consentimientos en el TPV*; viene encendido.
 
@@ -1095,7 +1099,7 @@ Menú → Cierre de caja
 
 Al final de cada día se cuadra lo que hay en la caja y lo que ha entrado por el datáfono con lo que Turnera dice que se ha cobrado. La pantalla de entrada es el **buscador de cajas**: un día por fila, con lo cobrado, el descuadre, lo retirado y el estado —*Cerrada*, *Abierta* o *Sin cerrar*, que son los días en que se cobró algo y nadie cerró la caja—. *Caja de hoy* abre la del día; cualquier otro, pulsando su fila.
 
-- **Lo que ha cobrado Turnera**, a la izquierda: el total de cada forma de pago. *Ver desglose* enseña los cobros uno a uno —hora, ticket, cliente, importe y *quién lo cobró*—, para encontrar el que no cuadra y saber a quién preguntar.
+- **Lo que ha cobrado Turnera**, a la izquierda: el total de cada forma de pago. El *total cobrado* suma solo el dinero que ha entrado de verdad: lo pagado con tarjeta regalo, saldo del cliente, puntos del club, cheque regalo o bono sale en su fila, pero no se suma, porque ese dinero ya se cobró cuando se vendió. Lo mismo vale para el total de la Caja diaria y para lo cobrado hoy y este mes en el inicio. *Ver desglose* enseña los cobros uno a uno —hora, ticket, cliente, importe y *quién lo cobró*—, para encontrar el que no cuadra y saber a quién preguntar.
 - **Tarjeta**: se escribe lo que dicen los resguardos del datáfono o el banco, y sale el descuadre de tarjeta.
 - **Bizum y transferencia** no están ni en el cajón ni en el datáfono: salen en su línea de lo cobrado, y se comprueban con el extracto del banco.
 - **Efectivo**: la caja inicial —se propone lo que dejó el cierre anterior—, más lo cobrado en efectivo, menos los *pagos por caja* (el mensajero, la floristería), es lo que *debería haber en la caja*. Se escribe el recuento y sale el descuadre de efectivo. Lo que se lleva al banco va en *cantidad retirada*, y lo que queda es la caja inicial del día siguiente.

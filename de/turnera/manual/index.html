@@ -1434,7 +1434,7 @@ footer{
     <a href="#tema">dunklen Thema</a> werden dieselben Status heller dargestellt, und «nicht erschienen», das auf hellem Grund fast schwarz ist, wird fast weiß. Vor dem Namen steht die <strong>Kundennummer</strong>.
   </p>
   <p>
-    <strong>Ein rot umrandeter Termin ist schon vorbei und wurde noch nicht kassiert.</strong> Am Ende des Tages sollte keiner übrig sein: Entweder wird er kassiert oder als nicht erschienen markiert. Stornierte werden nicht markiert. Über der Farbe gibt es außerdem diese Zeichen:
+    <strong>Ein rot umrandeter Termin ist schon vorbei und wurde noch nicht kassiert.</strong> Am Ende des Tages sollte keiner übrig sein: Entweder wird er kassiert oder als nicht erschienen markiert. Stornierte werden nicht markiert. Ebenso wenig der aus einem anderen Programm übernommene Verlauf (Termine, deren Tag beim Import schon vorbei war und die dort kassiert wurden); ein importierter Termin, der noch bevorstand, wird dagegen markiert, wenn er hier wahrgenommen und nicht kassiert wird. Über der Farbe gibt es außerdem diese Zeichen:
   </p>
 
   <div class="tabla-envoltorio">
@@ -1895,7 +1895,15 @@ footer{
   </p>
 
   <p>
-    <strong>Geschenk.</strong> Wählt man die Zahlungsart <em>Geschenk</em> (oder eine andere mit eigenem Rabatt), steht der Rabatt des Bons von selbst auf 100 % und der Betrag auf null, und so wird es gebucht. Wird danach eine andere Zahlungsart gewählt, geht der Rabatt wieder auf null.
+    <strong>Geschenk.</strong> Wählt man die Zahlungsart <em>Geschenk</em> (oder eine andere mit eigenem Rabatt), steht der Rabatt des Bons von selbst auf 100 % und der Betrag auf null, und so wird es gebucht. Das Rabattfeld (und der <em>Endpreis</em>) wird gesperrt, und darunter steht der Grund. Wird danach eine andere Zahlungsart gewählt, kommt der Rabatt oder Endpreis zurück, der vor der Wahl von <em>Geschenk</em> eingegeben war; war keiner eingegeben, geht er wieder auf null.
+  </p>
+
+  <p>
+    <strong>Wertkarte, die den ganzen Verkauf bezahlt.</strong> Deckt die Wertkarte des Kunden alle Positionen ab, bleibt nichts zu rabattieren: Das Rabattfeld wird gesperrt, darunter steht der Grund, und Turnera lehnt in diesem Fall einen Verkauf mit Rabatt oder Endpreis ab. Für einen Rabatt muss die Wertkarte aus den Positionen genommen und mit einer anderen Zahlungsart kassiert werden.
+  </p>
+
+  <p>
+    <strong>Von Hand eingegebener Rabatt von 100 %.</strong> Der Verkauf steht auf 0 € und wird mit der gewählten Zahlungsart gespeichert (Karte, Überweisung, Finanzierung, Bizum…), nicht mit Bargeld; in die Kasse kommt nichts.
   </p>
 
   <p>
@@ -2847,7 +2855,8 @@ footer{
     Am Ende jedes Tages wird abgeglichen, was in der Kasse liegt und was über das Kartenterminal eingegangen ist, mit dem, was laut Turnera kassiert wurde. Der Einstieg ist die <strong>Kassensuche</strong>: ein Tag pro Zeile, mit Einnahmen, Differenz, Entnahme und Status —<em>Geschlossen</em>, <em>Offen</em> oder <em>Nicht geschlossen</em>, das sind die Tage, an denen etwas kassiert und die Kasse nicht geschlossen wurde—. <em>Heutige Kasse</em> öffnet die heutige; jede andere per Klick auf ihre Zeile.
   </p>
   <ul>
-    <li><strong>Was Turnera kassiert hat</strong>, links: die Summe jeder Zahlungsart. <em>Aufschlüsselung ansehen</em> zeigt die Zahlungen einzeln —Uhrzeit, Beleg, Kunde, Betrag und <em>wer kassiert hat</em>—, um
+    <li><strong>Was Turnera kassiert hat</strong>, links: die Summe jeder Zahlungsart. Die
+      <em>Gesamtsumme kassiert</em> zählt nur das Geld, das wirklich eingenommen wurde: Was mit Geschenkkarte, Guthaben des Kunden, Clubpunkten, Geschenkgutschein oder Wertkarte bezahlt wurde, steht in seiner Zeile, wird aber nicht mitgezählt, weil dieses Geld schon beim Verkauf kassiert wurde. Dasselbe gilt für die Summe der Tageskasse und für das heute und in diesem Monat Kassierte auf der Startseite. <em>Aufschlüsselung ansehen</em> zeigt die Zahlungen einzeln —Uhrzeit, Beleg, Kunde, Betrag und <em>wer kassiert hat</em>—, um
       die zu finden, die nicht stimmt, und zu wissen, wen man fragen muss.</li>
     <li><strong>Karte</strong>: Man trägt ein, was die Belege des Kartenterminals oder die Bank sagen, und die Kartendifferenz erscheint.</li>
     <li><strong>Bizum und Überweisung</strong> liegen weder in der Kasse noch im Kartenterminal: sie erscheinen in ihrer eigenen Zeile des Kassierten und werden mit dem Kontoauszug abgeglichen.</li>

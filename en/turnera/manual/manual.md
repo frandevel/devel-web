@@ -333,7 +333,7 @@ In the agenda, the appointments of a series carry a **circular arrows icon** nex
 
 **The status of the appointment is the bar on the left edge** — waiting, in progress, attended, no-show —, with the usual colours. With the dark theme the same statuses are painted lighter, and the «no-show» one, which is almost black on a light background, becomes almost white. In front of the name comes the **customer number**.
 
-**An appointment outlined in red has already finished and has not gone through the till.** At the end of the day there should be none left: either it is charged or it is marked as a no-show. Cancelled ones are not marked. On top of the colour there are also these signs:
+**An appointment outlined in red has already finished and has not gone through the till.** At the end of the day there should be none left: either it is charged or it is marked as a no-show. Cancelled ones are not marked. Nor is the history brought over from another program (appointments whose day had already passed when they were imported, which were charged there); an imported appointment that was still upcoming, however, is marked if it is attended here and not charged. On top of the colour there are also these signs:
 
 | Signal | What it means |
 | --- | --- |
@@ -576,7 +576,11 @@ Each service is recorded **in the name of whoever did it** (the line says *Done 
 
 **Vouchers and payment method.** If the customer has vouchers that pay for part of the ticket, the payment method shows as *Voucher*. Choosing *Card* or *Cash* does not remove the vouchers: the vouchers keep paying for their sessions and that payment method is for the rest, as the amount shown below says. To avoid using a voucher for a session, untick it on its line.
 
-**Gift.** When you choose the payment method *Gift* (or any other with its own discount), the ticket discount is set to 100 % by itself and the total is zero, which is what gets recorded. If another payment method is chosen afterwards, the discount goes back to zero.
+**Gift.** When you choose the payment method *Gift* (or any other with its own discount), the ticket discount is set to 100 % by itself and the total is zero, which is what gets recorded. The discount field (and the *Final price*) is locked and says so underneath. If another payment method is chosen afterwards, the discount or final price that had been typed before choosing *Gift* comes back; if none had been typed, it goes back to zero.
+
+**Voucher that pays for the whole sale.** If the customer's voucher covers all the lines, there is nothing left to reduce: the discount field is locked and says so underneath, and Turnera rejects a sale with a discount or final price in that case. To give a discount, take the voucher off the lines and charge them with another payment method.
+
+**100 % discount typed by hand.** The sale is left at €0 and is saved with the payment method that was chosen (card, transfer, financing, Bizum…), not with cash; nothing goes into the till.
 
 **Unsigned consents.** If the customer still has a consent to sign, the till warns about it when charging and marks it in «To charge». It does not stop the charge. The notice is switched off and on in *Administration → Preferences → Payments and loyalty → Consents at the till*; it comes switched on.
 
@@ -1095,7 +1099,7 @@ Menu → Cash closing
 
 At the end of each day, what is in the till and what has come in through the card terminal is balanced against what Turnera says has been charged. The entry screen is the **cash search**: one day per row, with what was charged, the difference, what was withdrawn and the status —*Closed*, *Open* or *Not closed*, which are the days on which something was charged and nobody closed the cash—. *Today's cash* opens today's; any other one, by clicking its row.
 
-- **What Turnera has charged**, on the left: the total of each payment method. *See breakdown* shows the payments one by one —time, ticket, client, amount and *who took it*—, to find the one that does not add up and know whom to ask.
+- **What Turnera has charged**, on the left: the total of each payment method. The *total collected* adds up only the money that really came in: what was paid with a gift card, customer credit, club points, a gift cheque or a voucher appears on its own row but is not added, because that money was already collected when it was sold. The same goes for the Daily till total and for what was collected today and this month on the Home screen. *See breakdown* shows the payments one by one —time, ticket, client, amount and *who took it*—, to find the one that does not add up and know whom to ask.
 - **Card**: you type what the card terminal receipts or the bank say, and the card difference appears.
 - **Bizum and bank transfer** are neither in the drawer nor in the card terminal: they appear on their own line of what was collected, and are checked against the bank statement.
 - **Cash**: the opening cash —what the previous closing left is suggested—, plus what was charged in cash, minus the *payments out of the till* (the courier, the florist), is what *should be in the till*. You type the count and the cash difference appears. What goes to the bank goes in *amount withdrawn*, and what is left is the opening cash of the next day.

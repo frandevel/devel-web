@@ -1655,7 +1655,9 @@ footer{
   </p>
   <p>
     <strong>Una cita rodeada de rojo ya ha terminado y no ha pasado por caja.</strong> Al final del día no
-    debería quedar ninguna: o se cobra, o se marca como que no vino. Las anuladas no se marcan. Encima del color
+    debería quedar ninguna: o se cobra, o se marca como que no vino. Las anuladas no se marcan. Tampoco se marca el
+    histórico traído de otro programa (las citas cuyo día ya había pasado al importarlas, que se cobraron allí); en
+    cambio, una cita importada que todavía estaba por venir sí se marca si se atiende aquí y no se cobra. Encima del color
     hay además estas señales:
   </p>
 
@@ -2349,8 +2351,21 @@ footer{
 
   <p>
     <strong>Regalo.</strong> Al elegir la forma de pago <em>Regalo</em> (o cualquiera que tenga su propio descuento),
-    el descuento del ticket se pone solo al 100 % y el total queda en cero, que es lo que se registra. Si después se
-    elige otra forma de pago, el descuento vuelve a cero.
+    el descuento del ticket se pone solo al 100 % y el total queda en cero, que es lo que se registra. El campo de
+    descuento (y el <em>Precio final</em>) se bloquea y lo dice debajo. Si después se elige otra forma de pago, vuelve
+    el descuento o el precio final que se había escrito antes de elegir <em>Regalo</em>; si no se había escrito
+    ninguno, vuelve a cero.
+  </p>
+
+  <p>
+    <strong>Bono que paga toda la venta.</strong> Si el bono del cliente cubre todas las líneas, no queda nada a lo
+    que rebajar: el campo de descuento se bloquea y lo dice debajo, y Turnera rechaza una venta con descuento o precio
+    final en ese caso. Para dar un descuento hay que quitar el bono de las líneas y cobrarlas con otra forma de pago.
+  </p>
+
+  <p>
+    <strong>Descuento del 100 % escrito a mano.</strong> La venta queda en 0 € y se guarda con la forma de pago que se
+    eligió (tarjeta, transferencia, financiación, Bizum…), no con efectivo; no entra nada en la caja.
   </p>
 
   <p>
@@ -3604,7 +3619,11 @@ footer{
     pulsando su fila.
   </p>
   <ul>
-    <li><strong>Lo que ha cobrado Turnera</strong>, a la izquierda: el total de cada forma de pago. <em>Ver
+    <li><strong>Lo que ha cobrado Turnera</strong>, a la izquierda: el total de cada forma de pago. El
+      <em>total cobrado</em> suma solo el dinero que ha entrado de verdad: lo pagado con tarjeta regalo, saldo del
+      cliente, puntos del club, cheque regalo o bono sale en su fila, pero no se suma, porque ese dinero ya se
+      cobró cuando se vendió. Lo mismo vale para el total de la Caja diaria y para lo cobrado hoy y este mes en el
+      inicio. <em>Ver
       desglose</em> enseña los cobros uno a uno —hora, ticket, cliente, importe y <em>quién lo cobró</em>—, para
       encontrar el que no cuadra y saber a quién preguntar.</li>
     <li><strong>Tarjeta</strong>: se escribe lo que dicen los resguardos del datáfono o el banco, y sale el
